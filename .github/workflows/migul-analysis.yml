@@ -10,7 +10,7 @@ permissions:
 
 env:
   IPA_PAGE: 'https://www.mediafire.com/file/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa/file'
-  IPA_URL: 'https://download2265.mediafire.com/gkrz80tj8v5g7hwRjfOrlfC9dPbki8-BAdsUF2ETjOdLRI_04BzHjZqyobM4gQPJqoaHtFhC6r__sbhHOi1MGfEU08Yn1NdawZIfHmDerIvFotVWSqpekcpSLWQnOXSkdACKaIUAcipvWL6jtim70C7c7306FKZsYExJAs-LJoB6/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa'
+  IPA_URL: 'https://download2268.mediafire.com/7x581ac0ffxg6pYSbi_La2xwD4iEb608vkjiBRpql2-gojij_Yy752g_nh4RgfrUok8mMrR_F_OhzQ7xRGeZYE1LTTJi9xGpaq4yQphG6BbIXzse7dcMDewM5RHYXlNXsNbckOPou73SAGasXdgxj2WXSBvb4L1_YFmUUKmOK00oOA/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa'
 
 jobs:
   inspect:
