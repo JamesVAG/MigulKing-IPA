@@ -21,9 +21,22 @@ jobs:
       - name: Resolve the direct link
         run: |
           set -euo pipefail
-          DIRECT="$(python3 migul/resolve.py "$IPA_PAGE" | tr -d '\r' | head -n 1)"
-          [[ "$DIRECT" =~ ^https://[^[:space:]]+$ ]] || { echo "resolve.py returned junk: $DIRECT"; exit 1; }
+          DIRECT=""
+          if DIRECT="$(python3 migul/resolve.py "$IPA_PAGE" 2>resolve.err | tr -d '\r' | head -n 1)" \
+             && [[ "$DIRECT" =~ ^https://[^[:space:]]+$ ]]; then
+            echo "resolved via python"
+          else
+            cat resolve.err || true
+            echo "python resolve failed; trying curl"
+            curl -sSL --compressed --max-time 120 \
+              -A 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15' \
+              -c cj.txt -b cj.txt "$IPA_PAGE" -o page.html || true
+            ls -l page.html || true
+            DIRECT="$(grep -oE 'https://download[0-9]+\.mediafire\.com/[^"]+' page.html | head -n 1 || true)"
+          fi
+          [[ "$DIRECT" =~ ^https://[^[:space:]]+$ ]] || { echo "no direct link found"; exit 1; }
           printf 'DIRECT=%s\n' "$DIRECT" >> "$GITHUB_ENV"
+          echo "direct link resolved"
 
       - name: Download the IPA
         run: |
