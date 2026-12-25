@@ -111,6 +111,9 @@ def main(argv: list[str]) -> int:
 
     # find adrp+add pairs pointing at any target in the interesting window
     xrefs: dict[int, list[int]] = {t: [] for t in TARGETS}
+    adrp_total = 0
+    pair_total = 0
+    samples: list[str] = []
     for s in sections:
         if s["name"] != "__text" or not s["size"]:
             continue
@@ -121,6 +124,7 @@ def main(argv: list[str]) -> int:
             w = struct.unpack_from("<I", blob, off + i)[0]
             if (w & 0x9F000000) != 0x90000000:
                 continue
+            adrp_total += 1
             rd = w & 0x1F
             immlo = (w >> 29) & 3
             immhi = (w >> 5) & 0x7FFFF
@@ -136,14 +140,36 @@ def main(argv: list[str]) -> int:
                 w2 = struct.unpack_from("<I", blob, off + idx)[0]
                 if (w2 & 0xFF800000) != 0x91000000:
                     continue
-                rd2 = w2 & 0x1F
                 rn = (w2 >> 5) & 0x1F
-                if rd2 != rd or rn != rd:
+                if rn != rd:
                     continue
+                pair_total += 1
                 imm12 = (w2 >> 10) & 0xFFF
-                target = page + imm12
+                shift = (w2 >> 22) & 1
+                target = page + (imm12 << (12 * shift))
+                if len(samples) < 12:
+                    samples.append(f"{base + idx:#x} -> {target:#x} {tok_at(target)!r}")
                 if target in xrefs:
                     xrefs[target].append(base + idx)
+
+    say("")
+    say(f"adrp instructions: {adrp_total}, adrp+add pairs: {pair_total}")
+    for line in samples:
+        say(f"  sample {line}")
+
+    say("")
+    say("== raw pointer occurrences of target addresses ==")
+    for t, label in TARGETS.items():
+        needle = struct.pack("<Q", t)
+        hits = []
+        start = 0
+        while True:
+            k = blob.find(needle, start)
+            if k < 0:
+                break
+            hits.append(k)
+            start = k + 1
+        say(f"{label} @ {t:#x}: {len(hits)} pointers " + " ".join(f"{h:#x}" for h in hits[:10]))
 
     say("")
     say("== xrefs ==")
@@ -198,9 +224,10 @@ def main(argv: list[str]) -> int:
                     w2 = struct.unpack_from("<I", code, idx)[0]
                     if (w2 & 0xFF800000) != 0x91000000:
                         continue
-                    if (w2 & 0x1F) != rd or ((w2 >> 5) & 0x1F) != rd:
+                    if ((w2 >> 5) & 0x1F) != rd:
                         continue
-                    tgt = page + ((w2 >> 10) & 0xFFF)
+                    shift = (w2 >> 22) & 1
+                    tgt = page + (((w2 >> 10) & 0xFFF) << (12 * shift))
                     text = tok_at(tgt)
                     if text:
                         annot[va + idx] = text
