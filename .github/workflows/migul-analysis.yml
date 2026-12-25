@@ -1,0 +1,64 @@
+name: migul-analysis
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  IPA_PAGE: 'https://www.mediafire.com/file/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa/file'
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve the direct link
+        run: |
+          set -euo pipefail
+          DIRECT="$(python3 migul/resolve.py "$IPA_PAGE" | tr -d '\r' | head -n 1)"
+          [[ "$DIRECT" =~ ^https://[^[:space:]]+$ ]] || { echo "resolve.py returned junk: $DIRECT"; exit 1; }
+          printf 'DIRECT=%s\n' "$DIRECT" >> "$GITHUB_ENV"
+
+      - name: Download the IPA
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 -o app.ipa "$DIRECT"
+          ls -l app.ipa
+          test "$(head -c 2 app.ipa)" = "PK" || { echo "not a zip"; head -c 200 app.ipa; exit 1; }
+          SIZE=$(stat -c %s app.ipa)
+          echo "IPA_SIZE=$SIZE" >> "$GITHUB_ENV"
+          echo "IPA_SHA256=$(sha256sum app.ipa | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          test "$SIZE" -gt 500000000 || { echo "suspiciously small: $SIZE"; exit 1; }
+
+      - name: Unpack
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          unzip -q app.ipa -d work
+          find work/Payload -maxdepth 2 -type d | head -n 40
+
+      - name: Static inspection
+        run: |
+          python3 migul/analyze.py work/Payload out/report
+
+      - name: Publish the report to the report branch
+        if: always()
+        run: |
+          set -euo pipefail
+          [ -d out/report ] || { echo "no report to publish"; exit 0; }
+          rm -rf report
+          mkdir -p report
+          cp -f out/report/* report/
+          echo "run ${GITHUB_RUN_ID} on ${GITHUB_SHA}" > report/RUN
+          git config user.name "migul-analysis"
+          git config user.email "migul-analysis@users.noreply.github.com"
+          git add -A report
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "migul: static report for ${GITHUB_SHA}"
+          git push origin HEAD:report --force
