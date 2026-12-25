@@ -10,6 +10,7 @@ permissions:
 
 env:
   IPA_PAGE: 'https://www.mediafire.com/file/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa/file'
+  IPA_URL: 'https://download2265.mediafire.com/gkrz80tj8v5g7hwRjfOrlfC9dPbki8-BAdsUF2ETjOdLRI_04BzHjZqyobM4gQPJqoaHtFhC6r__sbhHOi1MGfEU08Yn1NdawZIfHmDerIvFotVWSqpekcpSLWQnOXSkdACKaIUAcipvWL6jtim70C7c7306FKZsYExJAs-LJoB6/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa'
 
 jobs:
   inspect:
@@ -21,22 +22,18 @@ jobs:
       - name: Resolve the direct link
         run: |
           set -euo pipefail
-          DIRECT=""
-          if DIRECT="$(python3 migul/resolve.py "$IPA_PAGE" 2>resolve.err | tr -d '\r' | head -n 1)" \
-             && [[ "$DIRECT" =~ ^https://[^[:space:]]+$ ]]; then
-            echo "resolved via python"
-          else
-            cat resolve.err || true
-            echo "python resolve failed; trying curl"
-            curl -sSL --compressed --max-time 120 \
-              -A 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15' \
-              -c cj.txt -b cj.txt "$IPA_PAGE" -o page.html || true
-            ls -l page.html || true
-            DIRECT="$(grep -oE 'https://download[0-9]+\.mediafire\.com/[^"]+' page.html | head -n 1 || true)"
+          DIRECT="$IPA_URL"
+          if [[ ! "$DIRECT" =~ ^https://download[0-9]+\.mediafire\.com/ ]]; then
+            if DIRECT="$(python3 migul/resolve.py "$IPA_PAGE" 2>resolve.err | tr -d '\r' | head -n 1)"; then
+              echo "resolved via python"
+            else
+              cat resolve.err || true
+              DIRECT=""
+            fi
           fi
           [[ "$DIRECT" =~ ^https://[^[:space:]]+$ ]] || { echo "no direct link found"; exit 1; }
           printf 'DIRECT=%s\n' "$DIRECT" >> "$GITHUB_ENV"
-          echo "direct link resolved"
+          echo "direct link ready"
 
       - name: Download the IPA
         run: |
