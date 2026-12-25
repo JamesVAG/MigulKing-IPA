@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fourth pass: section map, selector dump, string xrefs and code around them.
+"""Fourth pass (v2): xrefs to licence/boot strings and to their pointer slots.
 
 Usage: inspect4.py <Payload-dir> <outdir>
 """
@@ -75,33 +75,15 @@ def main(argv: list[str]) -> int:
     def say(text: str = "") -> None:
         lines.append(text)
 
-    say(f"binary: {len(blob)} bytes; capstone: {'yes' if capstone else 'no'}")
-    say("")
-    say("== sections ==")
-    for s in sections:
-        if s["size"]:
-            say(f"{s['seg']}/{s['name']} addr={s['addr']:#x} size={s['size']:#x} off={s['offset']:#x}")
+    cs_sec = next((s for s in sections if s["name"] == "__cstring" and s["size"]), None)
+    cs_lo = cs_sec["addr"] if cs_sec else 0
+    cs_hi = cs_lo + cs_sec["size"] if cs_sec else 0
 
-    # selectors
-    sels: list[str] = []
-    for s in sections:
-        if s["name"] == "__objc_methname":
-            raw = blob[s["offset"] : s["offset"] + s["size"]]
-            sels = [t.decode("ascii", "replace") for t in raw.split(b"\0") if t]
-    (out / "wine_selectors.txt").write_text("\n".join(sels) + "\n", encoding="utf-8")
-    say("")
-    say(f"selectors: {len(sels)} (full list in wine_selectors.txt)")
-    inter = [s for s in sels if re.search(r"(?i)(url|http|request|session|key|auth|sub|token|json|header|device|licen)", s)]
-    say("selectors touching network/key terms:")
-    for s in inter[:200]:
-        say(f"  sel {s}")
-
-    # token map for annotation
     tok_starts: list[int] = []
     tok_texts: list[str] = []
     for m in re.finditer(rb"[\x20-\x7e]{4,}", blob):
         tok_starts.append(m.start())
-        tok_texts.append(m.group(0)[:160].decode("ascii", "replace"))
+        tok_texts.append(m.group(0)[:200].decode("ascii", "replace"))
 
     def tok_at(addr: int) -> str | None:
         i = bisect.bisect_right(tok_starts, addr) - 1
@@ -109,57 +91,12 @@ def main(argv: list[str]) -> int:
             return tok_texts[i]
         return None
 
-    # find adrp+add pairs pointing at any target in the interesting window
-    xrefs: dict[int, list[int]] = {t: [] for t in TARGETS}
-    adrp_total = 0
-    pair_total = 0
-    samples: list[str] = []
-    for s in sections:
-        if s["name"] != "__text" or not s["size"]:
-            continue
-        base = s["addr"]
-        off = s["offset"]
-        size = s["size"]
-        for i in range(0, size - 8, 4):
-            w = struct.unpack_from("<I", blob, off + i)[0]
-            if (w & 0x9F000000) != 0x90000000:
-                continue
-            adrp_total += 1
-            rd = w & 0x1F
-            immlo = (w >> 29) & 3
-            immhi = (w >> 5) & 0x7FFFF
-            imm = (immhi << 2) | immlo
-            if imm & (1 << 20):
-                imm -= 1 << 21
-            pc = base + i
-            page = (pc & ~0xFFF) + (imm << 12)
-            for j in range(1, 5):
-                idx = i + j * 4
-                if idx + 4 > size:
-                    break
-                w2 = struct.unpack_from("<I", blob, off + idx)[0]
-                if (w2 & 0xFF800000) != 0x91000000:
-                    continue
-                rn = (w2 >> 5) & 0x1F
-                if rn != rd:
-                    continue
-                pair_total += 1
-                imm12 = (w2 >> 10) & 0xFFF
-                shift = (w2 >> 22) & 1
-                target = page + (imm12 << (12 * shift))
-                if len(samples) < 12:
-                    samples.append(f"{base + idx:#x} -> {target:#x} {tok_at(target)!r}")
-                if target in xrefs:
-                    xrefs[target].append(base + idx)
+    def is_cstring_ptr(v: int) -> bool:
+        return cs_lo <= v < cs_hi and tok_at(v) is not None
 
-    say("")
-    say(f"adrp instructions: {adrp_total}, adrp+add pairs: {pair_total}")
-    for line in samples:
-        say(f"  sample {line}")
-
-    say("")
-    say("== raw pointer occurrences of target addresses ==")
-    for t, label in TARGETS.items():
+    # pointer slots in data that point at the target strings
+    slots: dict[int, list[int]] = {}
+    for t in TARGETS:
         needle = struct.pack("<Q", t)
         hits = []
         start = 0
@@ -169,44 +106,104 @@ def main(argv: list[str]) -> int:
                 break
             hits.append(k)
             start = k + 1
-        say(f"{label} @ {t:#x}: {len(hits)} pointers " + " ".join(f"{h:#x}" for h in hits[:10]))
+        slots[t] = hits
+
+    say(f"binary: {len(blob)} bytes; cstring {cs_lo:#x}..{cs_hi:#x}; capstone: {'yes' if capstone else 'no'}")
+    say("")
+    say("== pointer slots ==")
+    for t, label in TARGETS.items():
+        say(f"{label} @ {t:#x}: slots " + " ".join(f"{h:#x}" for h in slots[t][:10]))
+
+    watch = set(TARGETS) | {h for v in slots.values() for h in v}
+
+    # disassemble-style scan of adrp+add / adrp+ldr across __text
+    refs: dict[int, list[tuple[str, int]]] = {}
+
+    def scan_region(base_va: int, code: bytes, watch_set: set[int]):
+        out_pairs = []
+        n = len(code)
+        for i in range(0, n - 8, 4):
+            w = struct.unpack_from("<I", code, i)[0]
+            if (w & 0x9F000000) != 0x90000000:
+                continue
+            rd = w & 0x1F
+            immlo = (w >> 29) & 3
+            immhi = (w >> 5) & 0x7FFFF
+            imm = (immhi << 2) | immlo
+            if imm & (1 << 20):
+                imm -= 1 << 21
+            pc = base_va + i
+            page = (pc & ~0xFFF) + (imm << 12)
+            for j in range(1, 5):
+                idx = i + j * 4
+                if idx + 4 > n:
+                    break
+                w2 = struct.unpack_from("<I", code, idx)[0]
+                if (w2 & 0xFF800000) == 0x91000000 and ((w2 >> 5) & 0x1F) == rd:
+                    shift = (w2 >> 22) & 1
+                    tgt = page + (((w2 >> 10) & 0xFFF) << (12 * shift))
+                    if tgt in watch_set:
+                        out_pairs.append((tgt, "add", base_va + idx))
+                elif (w2 & 0xFFC00000) == 0xF9400000 and ((w2 >> 5) & 0x1F) == rd:
+                    tgt = page + ((w2 >> 10) & 0xFFF) * 8
+                    if tgt in watch_set:
+                        out_pairs.append((tgt, "ldr", base_va + idx))
+        return out_pairs
+
+    for s in sections:
+        if s["name"] != "__text" or not s["size"]:
+            continue
+        code = blob[s["offset"] : s["offset"] + s["size"]]
+        for tgt, kind, pc in scan_region(s["addr"], code, watch):
+            refs.setdefault(tgt, []).append((kind, pc))
 
     say("")
-    say("== xrefs ==")
-    for t, label in TARGETS.items():
-        pcs = xrefs[t]
-        say(f"{label} @ {t:#x}: {len(pcs)} xrefs " + " ".join(f"{pc:#x}" for pc in pcs[:12]))
+    say("== xrefs to strings and slots ==")
+    for addr in sorted(set(TARGETS) | watch):
+        label = TARGETS.get(addr, "slot")
+        tlist = refs.get(addr, [])
+        say(f"{addr:#x} ({label}): {len(tlist)} " + " ".join(f"{k}@{pc:#x}" for k, pc in tlist[:10]))
 
-    if not capstone:
-        say("")
-        say("capstone not installed: disassembly skipped")
-        (out / "INSPECT4.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        print("\n".join(lines))
-        return 0
+    say("")
+    say("== table around the boot slots ==")
+    if slots.get(0x112330):
+        centre = slots[0x112330][0]
+        base = centre - 0x100
+        for k in range(base, base + 0x200, 8):
+            v = struct.unpack_from("<Q", blob, k)[0]
+            tag = f" <{tok_at(v)}>" if is_cstring_ptr(v) else ""
+            say(f"  {k:#x}: {v:#018x}{tag}")
 
-    text_secs = [s for s in sections if s["name"] == "__text" and s["size"]]
+    if capstone:
+        md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
+        md.detail = False
+        text_secs = [s for s in sections if s["name"] == "__text" and s["size"]]
 
-    def file_off(addr: int):
-        for s in text_secs:
-            if s["addr"] <= addr < s["addr"] + s["size"]:
-                return s["offset"] + (addr - s["addr"]), addr
-        return None
+        def file_off(addr: int):
+            for s in text_secs:
+                if s["addr"] <= addr < s["addr"] + s["size"]:
+                    return s["offset"] + (addr - s["addr"])
+            return None
 
-    md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
-    md.detail = False
-
-    for t, label in TARGETS.items():
-        for pc in xrefs[t][:2]:
-            start = pc - 0xA0
-            fo = file_off(start)
-            if not fo:
+        done = 0
+        for addr in sorted(watch):
+            if done >= 10:
+                break
+            tlist = refs.get(addr, [])
+            if not tlist:
                 continue
-            off, va = fo
+            pc = tlist[0][1]
+            off = file_off(pc - 0xA0)
+            if off is None:
+                continue
+            va = pc - 0xA0
             code = blob[off : off + 128 * 4]
-            # annotate adrp+add targets inside this window
             annot: dict[int, str] = {}
-            for k in range(0, len(code) - 8, 4):
-                w = struct.unpack_from("<I", code, k)[0]
+            for tgt, kind, ipc in scan_region(va, code, watch | set(tok_starts)):
+                pass
+            # annotate any adrp+add/ldr within the window pointing at strings/slots
+            for i in range(0, len(code) - 8, 4):
+                w = struct.unpack_from("<I", code, i)[0]
                 if (w & 0x9F000000) != 0x90000000:
                     continue
                 rd = w & 0x1F
@@ -215,30 +212,35 @@ def main(argv: list[str]) -> int:
                 imm = (immhi << 2) | immlo
                 if imm & (1 << 20):
                     imm -= 1 << 21
-                ipc = va + k
+                ipc = va + i
                 page = (ipc & ~0xFFF) + (imm << 12)
-                for j in range(1, 4):
-                    idx = k + j * 4
+                for j in range(1, 5):
+                    idx = i + j * 4
                     if idx + 4 > len(code):
                         break
                     w2 = struct.unpack_from("<I", code, idx)[0]
-                    if (w2 & 0xFF800000) != 0x91000000:
+                    if (w2 & 0xFF800000) == 0x91000000 and ((w2 >> 5) & 0x1F) == rd:
+                        shift = (w2 >> 22) & 1
+                        tgt = page + (((w2 >> 10) & 0xFFF) << (12 * shift))
+                    elif (w2 & 0xFFC00000) == 0xF9400000 and ((w2 >> 5) & 0x1F) == rd:
+                        tgt = page + ((w2 >> 10) & 0xFFF) * 8
+                    else:
                         continue
-                    if ((w2 >> 5) & 0x1F) != rd:
-                        continue
-                    shift = (w2 >> 22) & 1
-                    tgt = page + (((w2 >> 10) & 0xFFF) << (12 * shift))
-                    text = tok_at(tgt)
+                    text = TARGETS.get(tgt) or tok_at(tgt)
                     if text:
                         annot[va + idx] = text
             say("")
-            say(f"== around 0x{pc:x} ({label}) ==")
+            say(f"== around {tlist[0][0]}@{pc:#x} -> {addr:#x} ({TARGETS.get(addr, 'slot')}) ==")
             for ins in md.disasm(code, va):
                 if ins.address > pc + 0x60:
                     break
                 note = annot.get(ins.address)
-                tail = f"   ; \"{note}\"" if note else ""
+                tail = f'   ; "{note}"' if note else ""
                 say(f"  {ins.address:#x}: {ins.mnemonic} {ins.op_str}{tail}")
+            done += 1
+    else:
+        say("")
+        say("capstone not installed: disassembly skipped")
 
     (out / "INSPECT4.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
