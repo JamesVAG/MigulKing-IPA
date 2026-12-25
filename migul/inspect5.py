@@ -65,8 +65,8 @@ def main(argv: list[str]) -> int:
 
     say(f"binary: {len(blob)} bytes, capstone: {'yes' if capstone else 'no'}")
     say("load command ids: " + " ".join(f"{c:#x}" for c in cmds if c not in (LC_SEGMENT_64,)))
-    say("has LC_DYLD_CHAINED_FIXUPS(0x80000034):", 0x80000034 in cmds)
-    say("has LC_DYLD_INFO(_ONLY 0x22/0x80000022):", 0x22 in cmds or 0x80000022 in cmds)
+    say(f"has LC_DYLD_CHAINED_FIXUPS(0x80000034): {0x80000034 in cmds}")
+    say(f"has LC_DYLD_INFO(_ONLY 0x22/0x80000022): {0x22 in cmds or 0x80000022 in cmds}")
 
     tok_starts: list[int] = []
     tok_texts: list[str] = []
