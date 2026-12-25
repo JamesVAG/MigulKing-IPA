@@ -57,6 +57,10 @@ jobs:
         run: |
           python3 migul/analyze.py work/Payload out/report
 
+      - name: Second pass (wine payload and resources)
+        run: |
+          python3 migul/inspect2.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
