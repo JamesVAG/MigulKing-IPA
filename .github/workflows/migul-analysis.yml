@@ -73,6 +73,10 @@ jobs:
         run: |
           python3 migul/inspect4.py work/Payload out/report
 
+      - name: Fifth pass (table references)
+        run: |
+          python3 migul/inspect5.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
