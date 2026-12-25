@@ -65,6 +65,14 @@ jobs:
         run: |
           python3 migul/inspect3.py work/Payload out/report
 
+      - name: Install capstone
+        run: |
+          python3 -m pip install --quiet --break-system-packages capstone || python3 -m pip install --quiet --user capstone
+
+      - name: Fourth pass (xrefs and disassembly)
+        run: |
+          python3 migul/inspect4.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
