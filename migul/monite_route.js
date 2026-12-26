@@ -143,7 +143,11 @@ async function moniteAuth(req, env) {
     offsets_enabled: offsets_enabled,
     offset_revision: offset_revision,
     offsets: {},
-    features: { guest_reset: true, menu_gesture: true, running_badge: true, telemetry_ingest: true },
+    // Lista completa de opciones que el menu del juego consulta por nombre
+    // (aimbot, esp, lines, box, ..., streamproof, guest_reset, ...); se construye
+    // con moniteFeatures(env) a partir de settings.mod (panel -> /api/mod).
+    // Un nombre con {state:"disabled"} oculta la opcion; {state:"paused"} la bloquea.
+    features: await moniteFeatures(env),
     disabled: [],
     state: "ACTIVE",
     plan: "ACTIVE",
