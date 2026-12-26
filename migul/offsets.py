@@ -36,28 +36,43 @@ TARGETS = [
 UNITY_CLASSES = ["Transform", "Component", "GameObject", "RenderSettings", "Camera", "Physics",
                  "Time", "Screen", "Application", "Input", "QualitySettings", "Behaviour"]
 
-# (declaring type, method name) chosen by hand from the candidate report
-PICK = {
-    "Camera_get_aspect": ("UnityEngine.Camera", "get_aspect"),
-    "Camera_set_aspect": ("UnityEngine.Camera", "set_aspect"),
-    "RenderSettings_get_fog": ("UnityEngine.RenderSettings", "get_fog"),
-    "RenderSettings_set_fog": ("UnityEngine.RenderSettings", "set_fog"),
-    "RenderSettings_get_fogDensity": ("UnityEngine.RenderSettings", "get_fogDensity"),
-    "RenderSettings_set_fogDensity": ("UnityEngine.RenderSettings", "set_fogDensity"),
-    "RenderSettings_get_fogEndDist": ("UnityEngine.RenderSettings", "get_fogEndDist"),
-    "RenderSettings_set_fogEndDist": ("UnityEngine.RenderSettings", "set_fogEndDist"),
-    "LocalPlayerUserID": ("COW.GameFacade", "LocalPlayerUserID"),
-    "GetWeaponType": ("COW.GamePlay.Player", "GetWeaponType"),
-    "GetWeaponSubType": ("COW.GamePlay.Player", "GetWeaponSubType"),
-    "GetAimRotation": ("COW.GamePlay.Player", "GetAimRotation"),
-    "GetMaxHP": ("COW.GamePlay.Player", "GetMaxHP"),
-    "GetIsVisible": ("COW.GamePlay.Player", "GetIsVisible"),
-    "GetGameObject": ("COW.GamePlay.Player", "GetGameObject"),
-    "PlayerUserID": ("COW.GamePlay.Player", "PlayerUserID"),
-    "HeadTF": ("COW.GamePlay.Player", "GetHeadTF"),
-    "HipTF": ("COW.GamePlay.Player", "GetHipTF"),
-    "RootTF": ("COW.GamePlay.Player", "RootTF"),
-    "BeforeCCTUpdate": ("COW.GamePlay.Player", "COW.GamePlay.IPhysicalCharacter.BeforeCCTUpdate"),
+# method index in the metadata methods table, chosen from candidate reports
+PICK_IDX = {
+    "Camera_get_aspect": 326582,
+    "Camera_set_aspect": 326583,
+    "ComponentGetTransform": 329268,
+    "GameObjectActiveInHierarchy": 329372,
+    "TransformGetRotation": 329774,
+    "TransformGetPosition": 329760,
+    "TransformGetLocalRotation": 329776,
+    "TransformSetLocalRotation": 329777,
+    "UnityFrameCount": 329696,
+    "WorldToViewpoint": 326627,
+    "RenderSettings_get_fog": 327384,
+    "RenderSettings_set_fog": 327385,
+    "RenderSettings_get_fogDensity": 327394,
+    "RenderSettings_set_fogDensity": 327395,
+    "RenderSettings_get_fogEndDist": 327388,
+    "RenderSettings_set_fogEndDist": 327389,
+    "LocalPlayerUserID": 38050,
+    "GetWeaponType": 225362,
+    "GetWeaponSubType": 225363,
+    "GetAimRotation": 225025,
+    "GetMaxHP": 227444,
+    "GetIsVisible": 224682,
+    "GetIsFiring": 225347,
+    "PlayerIsFiring": 225347,
+    "BeforeCCTUpdate": 224294,
+    "HeadTF": 225266,
+    "HipTF": 225267,
+    "RootTF": 224497,
+    "GetGameObject": 224870,
+    "PlayerUserID": 224356,
+    "GetForward": 329772,
+    "PlayerIsInVehicle": 225442,
+    "PlayerGetHeadCollider": 224499,
+    "GetWeaponOnHand1": 224782,
+    "Name": 224380,
 }
 
 PREF = ("COW.GamePlay.", "COW.Gameplay.", "COW.GameFacade", "COW.MatchGame", "UnityEngine.",
@@ -275,6 +290,7 @@ def main(argv):
     by_name = {}
     lower = {}
     unq = {}
+    mlow = [x.lower() for x in mnames]
     for i, nm in enumerate(mnames):
         by_name.setdefault(nm, []).append(i)
         lower.setdefault(nm.lower(), []).append(i)
@@ -330,6 +346,11 @@ def main(argv):
     amb = {}
     missing = []
     for T in TARGETS:
+        if T in PICK_IDX:
+            i = PICK_IDX[T]
+            if method_ptr(i):
+                resolved[T] = i
+                continue
         variants = [T, T.lower(), "get_" + T, "get_" + T.lower(), "get" + T, "set_" + T.lower()]
         if T.startswith("Get") and len(T) > 3:
             rest = T[3:]
@@ -366,20 +387,6 @@ def main(argv):
                     for i in by_name.get(v, []) + lower.get(v.lower(), []):
                         if mtype(i) == "UnityEngine." + c:
                             seen.add(i)
-        # explicit picks
-        if T in PICK:
-            t, nm = PICK[T]
-            pv = [nm, nm.rsplit(".", 1)[-1], nm.lower()]
-            if nm.rsplit(".", 1)[-1][:1].isupper():
-                pv += ["get_" + nm, "get_" + nm.rsplit(".", 1)[-1], "get_" + nm.rsplit(".", 1)[-1].lower()]
-            hits = []
-            for v in pv:
-                for i in method_by_type_name(t, v):
-                    if i not in hits:
-                        hits.append(i)
-            if hits:
-                resolved[T] = hits[0]
-                continue
         cands = [i for i in seen if method_ptr(i)]
         if len(cands) == 1:
             resolved[T] = cands[0]
@@ -392,14 +399,15 @@ def main(argv):
     for k, v in sorted(resolved.items()):
         print(f"  R {k} = {ptr_hex(v)} ({v}) {mtype(v)} :: {mnames[v]}")
     print("ambiguous (gameplay/unity candidates):")
+    SHOW_ALL = {"GetCamera", "GetLocalPlayer", "GetIsLocalTeam", "GetHp", "GetPosition", "SetAim",
+                "Name", "OnBtnDown", "OnBtnUp", "GarenaResetGuest", "ResetGuest", "PlayerIsInVehicle",
+                "PlayerGetHeadCollider", "GetHeadPositions"}
     for k, v in sorted(amb.items()):
         sel = [i for i in v if is_pref(i)]
+        show = v if k in SHOW_ALL else (sel if sel else v)
         print(f"  A {k}: total {len(v)} pref {len(sel)}")
-        for i in (sel if sel else v)[:25]:
+        for i in show[:30]:
             print(f"      {info(i)}")
-        if not sel:
-            for i in v[:8]:
-                print(f"      all {info(i)}")
     print("missing candidates:")
     for T in missing:
         cands = []
@@ -410,6 +418,75 @@ def main(argv):
         sel = [i for i in cands if is_pref(i)]
         print(f"  M {T}: pref {len(sel)} total {len(cands)}")
         for i in (sel if sel else cands)[:15]:
+            print(f"      {info(i)}")
+
+    # keyword diagnostics
+    print("keyword diagnostics:")
+    by_type = {}
+    for i in range(n):
+        ti = type_of_method[i]
+        if ti >= 0:
+            by_type.setdefault(tn(ti), []).append(i)
+
+    def dump_type_kw(full, pat, cap=120):
+        idxs = by_type.get(full, [])
+        rx = re.compile(pat, re.I)
+        print(f"== type {full} methods {len(idxs)} ==")
+        shown = 0
+        for i in idxs:
+            if rx.search(mnames[i]):
+                print(f"    {i} {mnames[i]} pc{pcounts[i]} {ptr_hex(i)}")
+                shown += 1
+                if shown >= cap:
+                    break
+        print(f"    shown {shown}")
+
+    dump_type_kw("COW.GamePlay.Player", r"hp|health|nick|name|aim|head|spine|camera|forward|position|team|vehicle|recoil|collider", 160)
+    dump_type_kw("COW.GameFacade", r"player|camera|match|active|local|aim", 80)
+    dump_type_kw("COW.MatchGame", r"player|camera|active|local|alive", 80)
+
+    SUB = {
+        "GetHp": ["hp"], "SetAim": ["setaim", "aim"],
+        "GetCamera": ["getmain", "maincamera", "getcamera"],
+        "GetPosition": ["playerposition", "getposition"],
+        "GetForward": ["getforward"],
+        "NoRecoilBase": ["recoil"], "NoRecoilDerived": ["recoil"],
+        "OnCalcDamage": ["calcdamage", "calc_damage", "oncalcdamage"],
+        "MatchGetActivePlayers": ["activeplayer", "getactiveplayers"],
+        "SpineTF": ["spinetf", "spine"],
+        "ShowPopupNoAnim": ["popupnoanim", "showpopup"],
+        "AimStartPosition": ["aimstart"],
+        "GetITransformNode": ["transformnode"],
+        "GetHeadPositions": ["headposition"],
+        "PlayerIsInVehicle": ["invehicle"],
+        "OnBtnDown": ["onbtndown"], "OnBtnUp": ["onbtnup"],
+        "RendererEnabled": ["rendererenabled", "setenabled"],
+        "SilentMethod_LHNJLFOINDO": ["lhnjlfoindo"], "SilentMethod_CIHHEOKFADJ": ["cihheokfadj"],
+        "SilentMethod_MOHAJFPNAAD": ["mohajfpnaad"], "SilentMethod_CHBHFOIAMDE": ["chbhfoiamde"],
+    }
+    for T, cores in SUB.items():
+        if T in resolved:
+            continue
+        hits = []
+        for i in range(n):
+            nl = mlow[i]
+            for c in cores:
+                if c in nl:
+                    if len(c) <= 4 and not ("_" + c in nl or nl.startswith(c) or c in ("setaim",)):
+                        continue
+                    if is_pref(i) and method_ptr(i):
+                        hits.append(i)
+                    break
+        # also scan type names for obfuscated tokens
+        tnames_hit = []
+        for ti in range(tcnt):
+            name = tn(ti).lower()
+            for c in cores:
+                if len(c) >= 6 and c in name:
+                    tnames_hit.append((ti, tn(ti)))
+                    break
+        print(f"  SUB {T}: {len(hits)} hits" + (f" types {tnames_hit[:5]}" if tnames_hit else ""))
+        for i in hits[:12]:
             print(f"      {info(i)}")
 
     print("OFFSETS_JSON=" + json.dumps({k: method_ptr(v) for k, v in sorted(resolved.items()) if method_ptr(v)}))
