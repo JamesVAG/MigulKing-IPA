@@ -99,6 +99,10 @@ jobs:
         run: |
           python3 migul/inspect6.py work/Payload out/report
 
+      - name: Seventh pass (const pool used by the auth request)
+        run: |
+          python3 migul/inspect7.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
