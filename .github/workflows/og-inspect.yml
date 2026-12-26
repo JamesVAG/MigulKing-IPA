@@ -1,0 +1,51 @@
+name: og-inspect
+
+on:
+  push:
+    paths:
+      - ".github/workflows/og-inspect.yml"
+      - "migul/og_inspect.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download OG-ASSEMBLE IPA
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --max-time 300 \
+            -H "Cookie: accountToken=jy0oaAA255ldS3WecZ9CGEAferPBahQ3" \
+            -H "User-Agent: Mozilla/5.0" \
+            -o og.ipa "https://store5.gofile.io/download/web/96d51d8e-482d-442e-b3dc-4916fbc94111/OG-ASSEMBLE_5.6_1798129952.ipa" || \
+          curl -fL --retry 3 --max-time 300 -o og.ipa "https://store5.gofile.io/download/web/96d51d8e-482d-442e-b3dc-4916fbc94111/OG-ASSEMBLE_5.6_1798129952.ipa"
+          ls -l og.ipa
+          test "$(head -c 2 og.ipa)" = "PK"
+
+      - name: Inspect IPA
+        run: |
+          mkdir -p out/report
+          python3 migul/og_inspect.py og.ipa 2>&1 | tee out/report/OG_INSPECT.txt | head -n 200
+
+      - name: Publish report
+        if: always()
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin report 2>/dev/null || true
+          if git cat-file -e origin/report:report 2>/dev/null; then
+            git checkout origin/report -- report 2>/dev/null || true
+          fi
+          mkdir -p report
+          cp -f out/report/* report/ 2>/dev/null || true
+          echo "og run ${GITHUB_RUN_ID} on ${GITHUB_SHA}" > report/OG_RUN
+          git config user.name "og-inspect"
+          git config user.email "og-inspect@users.noreply.github.com"
+          git add -A report
+          git commit -m "og: inspect report for ${GITHUB_SHA}" || echo "nothing to publish"
+          git push origin HEAD:report --force
