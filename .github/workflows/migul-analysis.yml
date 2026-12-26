@@ -115,6 +115,10 @@ jobs:
         run: |
           python3 migul/inspect10.py work/Payload out/report
 
+      - name: Eleventh pass (auth response verification xrefs)
+        run: |
+          python3 migul/inspect11.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
