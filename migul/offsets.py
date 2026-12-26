@@ -6,6 +6,7 @@ Usage: offsets.py [root-dir]
 from __future__ import annotations
 
 import json
+import re
 import struct
 import sys
 import zipfile
@@ -28,9 +29,12 @@ TARGETS = [
     "RenderSettings_get_fogDensity", "Camera_set_aspect", "Camera_get_aspect", "AimStartPosition",
     "PlayerIsFiring", "UnityFrameCount", "BeforeCCTUpdate", "MatchGetActivePlayers",
     "GameObjectActiveInHierarchy", "RendererEnabled", "OnCalcDamage", "SilentMethod_LHNJLFOINDO",
-    "SilentMethod_CIHHEKOFADJ", "SilentMethod_MOHAJFPNAAD", "SilentMethod_CHBHFOIAMDE", "NoRecoilBase",
+    "SilentMethod_CIHHEOKFADJ", "SilentMethod_MOHAJFPNAAD", "SilentMethod_CHBHFOIAMDE", "NoRecoilBase",
     "NoRecoilDerived", "PlayerGetBadgeInfoInGame", "GarenaResetGuest", "ResetGuest",
 ]
+
+UNITY_CLASSES = ["Transform", "Component", "GameObject", "RenderSettings", "Camera", "Physics",
+                 "Time", "Screen", "Application", "Input", "QualitySettings", "Behaviour"]
 
 
 def find_ipa(root: Path):
@@ -75,7 +79,6 @@ def main(argv):
                 return fo + (v - va)
         return None
 
-    # metadata header
     hdr = list(struct.unpack_from("<80i", md, 0))
     print("magic", hex(hdr[0] & 0xFFFFFFFF), "version", hdr[1])
     pairs = []
@@ -90,75 +93,241 @@ def main(argv):
     for i, nm in enumerate(names_pairs):
         if i < len(pairs):
             H[nm] = pairs[i]
-            print(f"  {nm}: off {pairs[i][0]} size {pairs[i][1]}")
 
     m_off, m_size = H["methods"]
     s_off, s_size = H["string"]
-    print("methods bytes per entry candidates:", m_size / 28, m_size / 32)
-
-    def cstr(rel):
-        end = md.find(b"\0", s_off + rel)
-        return md[s_off + rel : end].decode("utf-8", "replace")
-
     esz = 32
     n = m_size // esz
-    exact = {}
-    like = {}
-    TL = [t.lower() for t in TARGETS]
-    for i in range(n):
-        q = m_off + i * esz
-        name_idx = struct.unpack_from("<i", md, q)[0]
-        if not (0 <= name_idx < s_size):
+    print("methods", n, "stringTable", s_size)
+
+    def cstr(rel):
+        if not (0 <= rel < s_size):
+            return None
+        end = md.find(b"\0", s_off + rel)
+        if end < 0:
+            end = s_off + s_size
+        return md[s_off + rel : end].decode("utf-8", "replace")
+
+    # ---- images ----
+    i_off, i_size = H["images"]
+    best_stride = None
+    for stride in (40, 32, 48):
+        if i_size % stride:
             continue
-        nm = cstr(name_idx)
-        if nm in TARGETS:
-            exact.setdefault(nm, []).append(i)
-        low = nm.lower()
-        for t in TL:
-            if t in low:
-                like.setdefault(t, []).append((nm, i))
+        cnt = i_size // stride
+        ok = 0
+        for k in range(cnt):
+            ni = struct.unpack_from("<i", md, i_off + k * stride)[0]
+            s = cstr(ni)
+            if s and s.endswith(".dll"):
+                ok += 1
+        print(f"images stride {stride}: {cnt} entries, {ok} valid")
+        if ok == cnt and cnt > 0:
+            best_stride = stride
+            break
+    images = []
+    stride = best_stride or 40
+    for k in range(i_size // stride):
+        ni, ai, ts, tc, ets, etc, ep, tok = struct.unpack_from("<8i", md, i_off + k * stride)
+        images.append({"idx": k, "name": cstr(ni), "typeStart": ts, "typeCount": tc})
+    print("images:", len(images))
+
+    # ---- type definitions ----
+    t_off, t_size = H["typeDefinitions"]
+    best_ts = None
+    for stride in (88, 92, 84):
+        if t_size % stride:
+            continue
+        cnt = t_size // stride
+        ok = 0
+        lim = min(cnt, 500)
+        for k in range(lim):
+            q = t_off + k * stride
+            ni, nsi = struct.unpack_from("<ii", md, q)
+            ms, = struct.unpack_from("<i", md, q + 40)
+            mc, = struct.unpack_from("<H", md, q + 68)
+            if cstr(ni) is not None and -1 <= nsi < s_size and 0 <= ms <= n and mc < 60000:
+                ok += 1
+        print(f"types stride {stride}: {cnt} entries, {ok}/{lim} valid")
+        if best_ts is None or ok > best_ts[1]:
+            best_ts = (stride, ok)
+    tstride = best_ts[0]
+    tcnt = t_size // tstride
+    types = []
+    for k in range(tcnt):
+        q = t_off + k * tstride
+        ni, nsi = struct.unpack_from("<ii", md, q)
+        ms, = struct.unpack_from("<i", md, q + 40)
+        mc, = struct.unpack_from("<H", md, q + 68)
+        types.append((ni, nsi, ms, mc))
+    print("types:", tcnt, "first:", [(cstr(t[0]), cstr(t[1]) if t[1] >= 0 else None, t[2], t[3]) for t in types[:4]])
+
+    # ---- method names ----
+    mnames = [""] * n
+    for i in range(n):
+        ni = struct.unpack_from("<i", md, m_off + i * esz)[0]
+        s = cstr(ni)
+        mnames[i] = s if s is not None else ""
+
+    # ---- map methods to images via types ----
+    type_of_method = [-1] * n
+    method_image = [-1] * n
+    for k, im in enumerate(images):
+        ts, tc = im["typeStart"], im["typeCount"]
+        if ts < 0 or tc < 0 or ts + tc > tcnt:
+            im["ok"] = False
+            continue
+        cnt = 0
+        first = None
+        last = None
+        overlap = 0
+        for ti in range(ts, ts + tc):
+            _, _, ms, mc = types[ti]
+            if mc <= 0 or ms < 0 or ms + mc > n:
+                continue
+            for mi in range(ms, ms + mc):
+                if type_of_method[mi] != -1:
+                    overlap += 1
+                else:
+                    type_of_method[mi] = ti
+                    method_image[mi] = k
+            cnt += mc
+            first = ms if first is None else min(first, ms)
+            last = ms + mc if last is None else max(last, ms + mc)
+        im["first"] = first
+        im["last"] = last
+        im["mcount"] = cnt
+        im["overlap"] = overlap
+        im["ok"] = True
+    covered = sum(1 for x in type_of_method if x != -1)
+    print("methods covered by types:", covered, "of", n)
+    for im in images:
+        print(f"  image[{im['idx']:2}] {im['name']}: types {im['typeStart']}+{im['typeCount']} "
+              f"methods {im.get('first')}..{im.get('last')} cnt {im.get('mcount')} ovl {im.get('overlap')}")
+
+    # ---- find codegen module for every image ----
+    def find_modules(im):
+        name = im["name"]
+        if not name:
+            return []
+        pat = re.compile(re.escape(name.encode()) + b"\0")
+        out = []
+        for mo in pat.finditer(uf):
+            va = off2va(mo.start())
+            if va is None:
+                continue
+            pref = struct.pack("<Q", va)
+            pos = 0
+            while True:
+                r = uf.find(pref, pos)
+                if r < 0:
+                    break
+                pos = r + 1
+                if r + 24 > len(uf):
+                    continue
+                cnt = struct.unpack_from("<I", uf, r + 8)[0]
+                ptrs = struct.unpack_from("<Q", uf, r + 16)[0]
+                po = va2off(ptrs)
+                if po is None or cnt == 0 or cnt > 2000000:
+                    continue
+                if po + 8 > len(uf):
+                    continue
+                out.append({"strva": va, "mod": r, "count": cnt, "ptrs": ptrs, "po": po})
+        return out
+
+    for im in images:
+        im["mod"] = None
+        if not im.get("ok"):
+            continue
+        cands = find_modules(im)
+        good = [c for c in cands if c["count"] == im.get("mcount") and (im.get("first") or 0) + c["count"] <= (im.get("last") or 0) + 1]
+        if not good:
+            good = cands
+        if good:
+            im["mod"] = good[0]
+        if cands:
+            print(f"module[{im['idx']:2}] {im['name']}: cands " +
+                  ", ".join(f"@{c['mod']:#x} cnt {c['count']} ptrs {c['ptrs']:#x}" for c in cands[:4]))
+
+    def method_ptr(i):
+        k = method_image[i]
+        if k < 0:
+            return None
+        im = images[k]
+        mod = im.get("mod")
+        if not mod or im.get("first") is None:
+            return None
+        j = i - im["first"]
+        if not (0 <= j < mod["count"]):
+            return None
+        return struct.unpack_from("<Q", uf, mod["po"] + j * 8)[0]
+
+    # sanity table
+    for nm in ("CurrentMatch", "GetCamera", "SetAim"):
+        for i, v in enumerate(mnames):
+            if v == nm:
+                print(f"sanity {nm} idx {i} img {images[method_image[i]]['name'] if method_image[i] >= 0 else '?'} "
+                      f"ptr {method_ptr(i) if method_ptr(i) is None else hex(method_ptr(i))}")
                 break
-    print("exact matched:", sorted(exact.keys()))
-    print("exact counts:", {k: len(v) for k, v in exact.items()})
-    print("like counts:", {k: len(v) for k, v in like.items()})
-    for k in sorted(like.keys()):
-        if k not in exact:
-            print("  like", k, like[k][:4])
 
-    # module struct
-    mod_str = b"Assembly-CSharp.dll\0"
-    o = uf.find(mod_str)
-    va = off2va(o)
-    pat = struct.pack("<Q", va)
-    mod = uf.find(pat)
-    cnt = struct.unpack_from("<I", uf, mod + 8)[0]
-    mp = struct.unpack_from("<Q", uf, mod + 0x10)[0]
-    mp_off = va2off(mp)
-    print(f"module @ {mod:#x}: count {cnt} ptrs {mp:#x} off {mp_off:#x}")
-
-    def ptr(k):
-        if 0 <= k < cnt:
-            return struct.unpack_from("<Q", uf, mp_off + k * 8)[0]
-        return None
-
-    for name, idxs in sorted(exact.items()):
-        for i in idxs[:3]:
-            v = struct.unpack_from("<6i4H", md, m_off + i * esz)
-            tok = v[5]
-            c1 = ptr(i)
-            print(f"  {name} idx {i} token {tok:#x} ptr[i]={c1 if c1 is None else hex(c1)}")
-
-    # fuzzy resolution for every Wine name
-    name_idx = {}
-    for i in range(cnt):
-        q = m_off + i * esz
-        ni = struct.unpack_from("<i", md, q)[0]
-        if 0 <= ni < s_size:
-            nm = cstr(ni)
-            name_idx.setdefault(nm, []).append(i)
+    # ---- index names ----
+    by_name = {}
     lower = {}
-    for nm, idxs in name_idx.items():
-        lower.setdefault(nm.lower(), []).extend(idxs)
+    for i, nm in enumerate(mnames):
+        by_name.setdefault(nm, []).append(i)
+        lower.setdefault(nm.lower(), []).append(i)
+
+    def tname(ti):
+        if ti is None or ti < 0 or ti >= tcnt:
+            return "?"
+        ni, nsi = types[ti][0], types[ti][1]
+        nm = cstr(ni) or "?"
+        ns = cstr(nsi) if nsi >= 0 else None
+        return (ns + "." + nm) if ns else nm
+
+    def info(i):
+        k = method_image[i]
+        inm = images[k]["name"] if k >= 0 else "?"
+        tv = type_of_method[i]
+        pv = method_ptr(i)
+        return f"{i}:{inm.split('.')[0]}:{tname(tv)}:{hex(pv) if pv else pv}"
+
+    def candidates_for(variants, cls=None):
+        seen = {}
+        for v in variants:
+            for i in by_name.get(v, []):
+                seen[i] = True
+            for i in lower.get(v.lower(), []):
+                seen[i] = True
+        if cls:
+            out = []
+            for i in seen:
+                tv = type_of_method[i]
+                if tv >= 0:
+                    tn = tname(tv)
+                    if tn == cls or tn.endswith("." + cls):
+                        out.append(i)
+            return out
+        return list(seen)
+
+    def class_variants(target):
+        for c in UNITY_CLASSES:
+            if target.startswith(c) and len(target) > len(c):
+                rest = target[len(c):]
+                vs = [rest, rest.lower()]
+                if rest.startswith("Get") and len(rest) > 3:
+                    x = rest[3:]
+                    vs += ["get_" + x, "get_" + x.lower(), "get" + x, x, x.lower()]
+                if rest.startswith("Set") and len(rest) > 3:
+                    x = rest[3:]
+                    vs += ["set_" + x, "set_" + x.lower(), "set" + x, x, x.lower()]
+                if "_" in rest:
+                    pre, _, x = rest.partition("_")
+                    vs += [pre + "_" + x[0].lower() + x[1:]]
+                if rest[0].isupper() and not rest.startswith("Get") and not rest.startswith("Set"):
+                    vs += ["get_" + rest[0].lower() + rest[1:], "get" + rest]
+                return c, vs
+        return None, []
 
     resolved = {}
     amb = {}
@@ -174,31 +343,62 @@ def main(argv):
         if T.startswith("Player") and len(T) > 6:
             rest = T[6:]
             variants += ["get_" + rest, "get_" + rest.lower(), "get_Is" + rest]
-        seen = {}
-        for v in variants:
-            if v in name_idx:
-                for i in name_idx[v]:
-                    seen[i] = v
-            else:
-                for i in lower.get(v.lower(), []):
-                    seen[i] = v
+        if "_" in T:
+            head, _, tail = T.partition("_")
+            variants += [tail, tail.lower(), "get_" + tail, "Do" + tail]
+        seen = candidates_for(variants)
+        cls, cvs = class_variants(T)
+        if cls:
+            seen += [i for i in candidates_for(cvs, cls) if i not in seen]
         if len(seen) == 1:
-            i = list(seen)[0]
-            p = ptr(i)
-            if p:
-                resolved[T] = p
+            pv = method_ptr(seen[0])
+            if pv:
+                resolved[T] = pv
         elif len(seen) > 1:
-            amb[T] = [(i, hex(ptr(i) or 0)) for i in list(seen)[:8]]
+            amb[T] = seen
         else:
             missing.append(T)
+
     print("resolved:", len(resolved))
     for k, v in sorted(resolved.items()):
         print(f"  R {k} = {v:#x}")
     print("ambiguous:")
     for k, v in sorted(amb.items()):
-        print(f"  A {k}: {v}")
-    print("missing:", missing)
-    print("OFFSETS_JSON=" + json.dumps({k: v for k, v in sorted(resolved.items())}))
+        print(f"  A {k}: " + ", ".join(info(i) for i in v[:12]))
+
+    # substring hints for missing names
+    print("missing hints:")
+    for T in missing:
+        hints = []
+        tl = T.lower()
+        cores = {tl}
+        if T.startswith("Get"):
+            cores.add(T[3:].lower())
+        if T.startswith("Is"):
+            cores.add(T[2:].lower())
+        if "_" in T:
+            cores.add(T.partition("_")[2].lower())
+        for i, nm in enumerate(mnames):
+            nl = nm.lower()
+            for c in cores:
+                if len(c) >= 4 and c in nl and len(hints) < 8:
+                    hints.append(info(i))
+                    break
+        # raw string table lookup
+        raw_hit = None
+        if len(tl) >= 5:
+            raw = md[s_off : s_off + s_size]
+            pos = raw.lower().find(tl.encode())
+            if pos >= 0:
+                st = raw.rfind(b"\0", 0, pos) + 1
+                en = raw.find(b"\0", pos)
+                raw_hit = raw[st:en].decode("utf-8", "replace")
+        print(f"  M {T} raw={raw_hit!r} hints={hints[:6]}")
+
+    out = {}
+    for k, v in sorted(resolved.items()):
+        out[k] = v
+    print("OFFSETS_JSON=" + json.dumps(out))
     return 0
 
 

@@ -48,7 +48,7 @@ jobs:
 
       - name: Compute offsets
         run: |
-          python3 migul/offsets.py . 2>&1 | tee out/report/OFFSETS.txt | head -n 250
+          python3 migul/offsets.py . 2>&1 | tee out/report/OFFSETS.txt | head -n 400
 
       - name: Publish the report to the report branch
         if: always()
