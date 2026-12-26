@@ -167,6 +167,10 @@ jobs:
         run: |
           python3 migul/inspect23.py work/Payload out/report
 
+      - name: Twenty-fourth pass (VM programs and constants)
+        run: |
+          python3 migul/inspect24.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
