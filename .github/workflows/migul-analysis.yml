@@ -183,6 +183,10 @@ jobs:
         run: |
           python3 migul/inspect27.py work/Payload out/report
 
+      - name: Twenty-eighth pass (label ADR xrefs and offset global users)
+        run: |
+          python3 migul/inspect28.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
