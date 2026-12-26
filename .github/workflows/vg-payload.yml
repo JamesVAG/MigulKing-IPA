@@ -1,0 +1,64 @@
+name: vg-payload
+
+on:
+  push:
+    paths:
+      - ".github/workflows/vg-payload.yml"
+      - "migul/vg_payload.c"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld make git g++ libplist-dev libssl-dev pkg-config
+
+      - name: Build payload dylib
+        run: |
+          set -euo pipefail
+          clang --target=arm64-apple-ios14.0 -dynamiclib -nostdlib -fuse-ld=lld \
+            -Wl,-platform_version,ios,14.0,14.0 \
+            -Wl,-install_name,@rpath/VanguardiaPayload.dylib \
+            -o VanguardiaPayload.dylib migul/vg_payload.c
+          ls -l VanguardiaPayload.dylib
+          file VanguardiaPayload.dylib || true
+          python3 - <<'PY'
+          import struct
+          d=open('VanguardiaPayload.dylib','rb').read()
+          print('magic',hex(struct.unpack_from('<I',d,0)[0]),'size',len(d))
+          PY
+
+      - name: Sign payload
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/ProcursusTeam/ldid.git ldid-src
+          make -C ldid-src -j"$(nproc)"
+          ./ldid-src/ldid -S VanguardiaPayload.dylib && echo signed || echo "ldid failed"
+          ls -l VanguardiaPayload.dylib
+
+      - name: Publish payload
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin report 2>/dev/null || true
+          if git cat-file -e origin/report:report 2>/dev/null; then
+            git checkout origin/report -- report 2>/dev/null || true
+          fi
+          mkdir -p report
+          base64 -w0 VanguardiaPayload.dylib > report/vg_payload.b64
+          sha256sum VanguardiaPayload.dylib | cut -d' ' -f1 > report/vg_payload.sha256
+          printf 'size=%s\n' "$(stat -c %s VanguardiaPayload.dylib)" > report/vg_payload_info.txt
+          git config user.name "vg-payload"
+          git config user.email "vg-payload@users.noreply.github.com"
+          git add -A report
+          git commit -m "vg: payload dylib for ${GITHUB_SHA}" || echo "nothing"
+          git push origin HEAD:report --force
