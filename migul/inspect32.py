@@ -129,7 +129,7 @@ def main(argv):
         print("\n".join(lines))
         return 0
 
-    md = capstone.Cs(capstone.CS_ARCH_AARCH64, capstone.CS_MODE_LITTLE_ENDIAN)
+    md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
     md.detail = True
 
     for dest in sorted(dest_to_name, key=lambda d: dest_to_name[d]):

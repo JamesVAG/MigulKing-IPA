@@ -73,6 +73,18 @@ PICK_IDX = {
     "PlayerGetHeadCollider": 224499,
     "GetWeaponOnHand1": 224782,
     "Name": 224380,
+    "SetAim": 224547,
+    "SpineTF": 224646,
+    "AimStartPosition": 225039,
+    "GetLocalPlayer": 38052,
+}
+
+PENDING = {
+    "GetHeadPositions", "GetCamera", "GetHp", "GetPosition", "GetIsLocalTeam", "PhysicsRaycast",
+    "RendererEnabled", "OnBtnDown", "OnBtnUp", "MatchGetActivePlayers", "GetITransformNode",
+    "NoRecoilBase", "NoRecoilDerived", "OnCalcDamage", "ShowPopupNoAnim", "SilentMethod_LHNJLFOINDO",
+    "SilentMethod_CIHHEOKFADJ", "SilentMethod_MOHAJFPNAAD", "SilentMethod_CHBHFOIAMDE",
+    "GarenaResetGuest", "ResetGuest",
 }
 
 PREF = ("COW.GamePlay.", "COW.Gameplay.", "COW.GameFacade", "COW.MatchGame", "UnityEngine.",
@@ -388,6 +400,12 @@ def main(argv):
                         if mtype(i) == "UnityEngine." + c:
                             seen.add(i)
         cands = [i for i in seen if method_ptr(i)]
+        if T in PENDING:
+            if cands:
+                amb[T] = cands
+            else:
+                missing.append(T)
+            continue
         if len(cands) == 1:
             resolved[T] = cands[0]
         elif len(cands) > 1:
@@ -441,9 +459,25 @@ def main(argv):
                     break
         print(f"    shown {shown}")
 
-    dump_type_kw("COW.GamePlay.Player", r"hp|health|nick|name|aim|head|spine|camera|forward|position|team|vehicle|recoil|collider", 160)
-    dump_type_kw("COW.GameFacade", r"player|camera|match|active|local|aim", 80)
-    dump_type_kw("COW.MatchGame", r"player|camera|active|local|alive", 80)
+    def dump_kw(full, pat, cap=60):
+        idxs = by_type.get(full, [])
+        rx = re.compile(pat, re.I)
+        hits = [i for i in idxs if rx.search(mnames[i])]
+        print(f"== {full} /{pat}/: {len(hits)} ==")
+        for i in hits[:cap]:
+            print(f"    {i} {mnames[i]} pc{pcounts[i]} {ptr_hex(i)}")
+
+    for pat in [r"position", r"forward", r"hp", r"team", r"head", r"camera", r"recoil", r"damage", r"aim"]:
+        dump_kw("COW.GamePlay.Player", pat)
+    dump_kw("COW.GameFacade", r"player|camera")
+    dump_kw("COW.MatchGame", r"player|camera|list")
+    dump_kw("UnityEngine.Camera", r"main|current")
+    for tok in ("lhnjlfoindo", "cihheokfadj", "mohajfpnaad", "chbhfoiamde"):
+        hm = [i for i in range(n) if tok in mlow[i]]
+        ht = [(ti, tn(ti)) for ti in range(tcnt) if tok in tn(ti).lower()]
+        print(f"TOKEN {tok}: methods {[(i, mnames[i], mtype(i), ptr_hex(i)) for i in hm[:8]]} types {ht[:5]}")
+    hits = [i for i in range(n) if "resetguest" in mlow[i] or "garenaresetguest" in mlow[i]]
+    print("RESETGUEST methods:", [(i, mnames[i], mtype(i), ptr_hex(i)) for i in hits[:20]])
 
     SUB = {
         "GetHp": ["hp"], "SetAim": ["setaim", "aim"],
