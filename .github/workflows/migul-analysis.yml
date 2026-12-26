@@ -107,6 +107,10 @@ jobs:
         run: |
           python3 migul/inspect8.py work/Payload out/report
 
+      - name: Ninth pass (decrypt obfuscated strings)
+        run: |
+          python3 migul/inspect9.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
