@@ -80,10 +80,12 @@ PICK_IDX = {
     "GetCamera": 326637,
     "GarenaResetGuest": 290079,
     "ResetGuest": 289846,
+    "GetHp": 227442,
+    "GetPosition": 225453,
 }
 
 PENDING = {
-    "GetHeadPositions", "GetHp", "GetPosition", "GetIsLocalTeam", "PhysicsRaycast",
+    "GetHeadPositions", "GetIsLocalTeam", "PhysicsRaycast",
     "RendererEnabled", "OnBtnDown", "OnBtnUp", "MatchGetActivePlayers", "GetITransformNode",
     "NoRecoilBase", "NoRecoilDerived", "OnCalcDamage", "ShowPopupNoAnim", "SilentMethod_LHNJLFOINDO",
     "SilentMethod_CIHHEOKFADJ", "SilentMethod_MOHAJFPNAAD", "SilentMethod_CHBHFOIAMDE",
