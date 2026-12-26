@@ -1,0 +1,82 @@
+name: migul-build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'migul/patch_wine.py'
+      - '.github/workflows/migul-build.yml'
+  workflow_dispatch:
+
+env:
+  IPA_DIRECT: 'https://download2265.mediafire.com/56pl53grgzngAXp8TaTjrBQJ760G1KXNhy-BjqwKxMFmoPR7SxGPJR-W_d6RbPzjYip3M1NGucnialgoGXdxGheedXF4AKnky0caXWcHygUltHU5pD8y1_1lcjAI-iHcQI11msmHNLhXR608h2xXuHWsYlI-8BaeYXo66Tw5UjeqeA/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa'
+  NEW_URL: 'https://fluorite-bot.vanguardia.workers.dev/monite/'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip unzip curl clang lld make g++ git \
+            libplist-dev libssl-dev pkg-config
+
+      - name: Build ldid
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/ProcursusTeam/ldid.git ldid-src
+          make -C ldid-src -j"$(nproc)"
+          sudo install -m 0755 ldid-src/ldid /usr/local/bin/ldid
+          ldid 2>&1 | head -2 || true
+
+      - name: Download IPA
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 -o app.ipa "$IPA_DIRECT"
+          ls -l app.ipa
+          test "$(head -c 2 app.ipa)" = "PK" || { echo "not a zip"; exit 1; }
+
+      - name: Unpack
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          unzip -q app.ipa -d work
+          ls work/Payload/FreeFire.app/Frameworks/Wine.framework/
+
+      - name: Patch Wine URL
+        run: |
+          set -euo pipefail
+          python3 migul/patch_wine.py \
+            work/Payload/FreeFire.app/Frameworks/Wine.framework/Wine "$NEW_URL"
+
+      - name: Sign
+        run: |
+          set -euo pipefail
+          WINE=work/Payload/FreeFire.app/Frameworks/Wine.framework/Wine
+          if command -v ldid >/dev/null; then
+            ldid -S "$WINE"
+            ldid -S work/Payload/FreeFire.app/Frameworks/UnityFramework.framework/UnityFramework || true
+            ldid -S work/Payload/FreeFire.app/FreeFire || true
+          else
+            echo "ldid missing: signatures left as-is"
+          fi
+
+      - name: Repack
+        run: |
+          set -euo pipefail
+          rm -f FreeFire-Vanguardia.ipa
+          cd work
+          zip -qry ../FreeFire-Vanguardia.ipa Payload
+          cd ..
+          ls -l FreeFire-Vanguardia.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FreeFire-Vanguardia-ipa
+          path: FreeFire-Vanguardia.ipa
+          if-no-files-found: error
+          retention-days: 14
