@@ -5,6 +5,7 @@ Usage: inspect6.py <Payload-dir> <outdir>
 """
 from __future__ import annotations
 
+import bisect
 import re
 import struct
 import sys
