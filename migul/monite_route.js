@@ -211,7 +211,7 @@ async function moniteAuth(req, env) {
     .sort()
     .map(function (k) { return k + ":0x" + BigInt(moniteOffsets[k]).toString(16).toUpperCase(); })
     .join(";");
-  const bypass_enabled = false;
+  const bypass_enabled = true;
   const offsets_enabled = true;
   const offset_revision = 1;
   const msg = "FLv2|" + key + "|" + hwid + "|" + String(exp) + "|" + (bypass_enabled ? "1" : "0") + "|" +
