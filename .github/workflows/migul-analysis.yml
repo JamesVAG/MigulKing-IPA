@@ -163,6 +163,10 @@ jobs:
         run: |
           python3 migul/inspect22.py work/Payload out/report
 
+      - name: Twenty-third pass (check routine and its table)
+        run: |
+          python3 migul/inspect23.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
