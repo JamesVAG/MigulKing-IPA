@@ -175,6 +175,10 @@ jobs:
         run: |
           python3 migul/inspect25.py work/Payload out/report
 
+      - name: Twenty-sixth pass (offset name tables, keychain helpers)
+        run: |
+          python3 migul/inspect26.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
