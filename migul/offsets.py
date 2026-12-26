@@ -248,12 +248,14 @@ def main(argv):
     mnames = [""] * n
     tokens = [0] * n
     pcounts = [0] * n
+    mflags = [0] * n
     for i in range(n):
         q = m_off + i * esz
         ni = struct.unpack_from("<i", md, q)[0]
         s = cstr(ni)
         mnames[i] = s if s is not None else ""
         tokens[i] = struct.unpack_from("<I", md, q + 28)[0]
+        mflags[i] = struct.unpack_from("<H", md, q + 32)[0]
         pcounts[i] = struct.unpack_from("<H", md, q + 38)[0]
 
     # module lookup
@@ -419,7 +421,7 @@ def main(argv):
 
     print("resolved:", len(resolved))
     for k, v in sorted(resolved.items()):
-        print(f"  R {k} = {ptr_hex(v)} ({v}) {mtype(v)} :: {mnames[v]}")
+        print(f"  R {k} = {ptr_hex(v)} ({v}) {'static' if mflags[v] & 0x10 else 'inst'} {mtype(v)} :: {mnames[v]}")
     print("ambiguous (gameplay/unity candidates):")
     SHOW_ALL = {"GetCamera", "GetLocalPlayer", "GetIsLocalTeam", "GetHp", "GetPosition", "SetAim",
                 "Name", "OnBtnDown", "OnBtnUp", "GarenaResetGuest", "ResetGuest", "PlayerIsInVehicle",

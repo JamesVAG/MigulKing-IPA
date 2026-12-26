@@ -203,6 +203,10 @@ jobs:
         run: |
           python3 migul/inspect32.py work/Payload out/report
 
+      - name: Thirty-third pass (API struct init and thunks)
+        run: |
+          python3 migul/inspect33.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
