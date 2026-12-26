@@ -12,9 +12,11 @@ from pathlib import Path
 
 try:
     import capstone
-    from capstone import arm64 as cs_arm64
 except Exception:  # noqa: BLE001
     capstone = None
+
+# capstone arm64 operand type ids (stable across v4/v5): 1 reg, 2 imm, 3 mem
+OP_REG, OP_IMM, OP_MEM = 1, 2, 3
 
 MASK = (1 << 64) - 1
 STATE0 = 0x9E3779B97F4A7C15
@@ -201,7 +203,7 @@ def main(argv):
             mem_disp = None
             mem_base = None
             for op in ops:
-                if op.type == cs_arm64.AARCH64_OP_MEM:
+                if op.type == OP_MEM:
                     mem_base = op.mem.base
                     mem_disp = op.mem.disp
                     break
@@ -232,14 +234,14 @@ def main(argv):
                 if imm & (1 << 20):
                     imm -= 1 << 21
                 state[rd] = (addr & ~0xFFF) + (imm << 12)
-            elif mne == "add" and len(ops) >= 3 and ops[2].type == cs_arm64.AARCH64_OP_IMM:
+            elif mne == "add" and len(ops) >= 3 and ops[2].type == OP_IMM:
                 rd = ins.reg_name(ops[0].reg)
                 rn = ins.reg_name(ops[1].reg)
                 if rn in state:
                     state[rd] = (state[rn] + ops[2].imm) & MASK
                 else:
                     state.pop(rd, None)
-            elif mne in ("mov",) and len(ops) >= 2 and ops[1].type == cs_arm64.AARCH64_OP_REG:
+            elif mne in ("mov",) and len(ops) >= 2 and ops[1].type == OP_REG:
                 rd = ins.reg_name(ops[0].reg)
                 rs = ins.reg_name(ops[1].reg)
                 if rs in state:
