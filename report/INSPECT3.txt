@@ -1,0 +1,1589 @@
+binary: 36190832 bytes, tokens: 432992
+
+== kingredients @ 0x12d422 ==
+  0x12ce57: !sbykMFWW4(3u?
+  0x12ce96:  qS8nB
+  0x12ceb2: d0_>@}+k|
+  0x12cebe: k5X#O
+  0x12cece: X1e?u,
+  0x12cedc: ~8Q&E
+  0x12cef6: }4kP
+  0x12cefd: Z4S"C 
+  0x12cf1a: &HloPHC
+  0x12cf2d: }xa{R
+  0x12cf4f: h4^p+=;4
+  0x12cf6f: e'kmhQKB
+  0x12d013: >ff&@ff
+  0x12d021: Ga>)\
+  0x12d032: w~qtI
+  0x12d05f: ?333333
+  0x12d077: ?ffffff
+  0x12d0e7: ?333333
+  0x12d166: p@)\
+  0x12d17e: b@q=
+  0x12d197: ?333333
+  0x12d1bd: Tar\
+  0x12d22c: IHDR
+  0x12d244: ~caBX
+  0x12d24c: ~jumb
+  0x12d255: jumdc2pa
+  0x12d26a: c2pa
+  0x12d272: Xjumb
+  0x12d27a: Gjumdc2ma
+  0x12d290: urn:c2pa:020e0f05-7730-4518-afbb-2091a6a337a8
+  0x12d2c2: jumb
+  0x12d2c9: )jumdc2as
+  0x12d2df: c2pa.assertions
+  0x12d2f3: jumb
+  0x12d2fa: Djumdcbor
+  0x12d310: c2pa.ingredient.v3
+  0x12d327: c2shG
+  0x12d33e: lcbor
+  0x12d344: idc:formatiimage/pngjinstanceIDx,xmp:iid:31fc2326-835a-4675-8f4c-d488e5a6dda7lrelationshiphparentOf
+  0x12d3ab: jumb
+  0x12d3b2: Ajumdcbor
+  0x12d3c8: c2pa.actions.v2
+  0x12d3dc: c2sh
+  0x12d3e2: auU(Y
+  0x12d3f4: cbor
+  0x12d3f9: gactions
+  0x12d403: factionkc2pa.openedjparameters
+  0x12d422: kingredients
+  0x12d430: curlx-self#jumbf=c2pa.assertions/c2pa.ingredient.v3dhashX bU
+  0x12d478: `sG[b
+  0x12d48b: factionx
+  0x12d494: com.anthropic.claude.providedjparameters
+  0x12d4bf: com.anthropic.origin-confidencegunknownkdescriptionxfClaude provided this file at the request of a user and may have created or modified the file contents.msoftwareAgent
+  0x12d569: dnamefClauderallActionsIncluded
+  0x12d58d: jumb
+  0x12d594: @jumdcbor
+  0x12d5aa: c2pa.hash.data
+  0x12d5bd: c2shp(
+  0x12d5d5: cbor
+  0x12d5da: calgfsha256cpadM
+  0x12d5f7: dhashX 9
+  0x12d61d: +dnamenjumbf manifestjexclusions
+  0x12d63f: estart
+  0x12d646: !flength
+  0x12d654: >jumb
+  0x12d65c: 'jumdc2cl
+  0x12d672: c2pa.claim.v2
+  0x12d684: cbor
+  0x12d689: calgfsha256isignaturexMself#jumbf=/c2pa/urn:c2pa:020e0f05-7730-4518-afbb-2091a6a337a8/c2pa.signaturejinstanceIDx,xmp:iid:5e46298e-c356-4ab9-8886-e9dc52939089rcreated_assertions
+  0x12d73b: curlx-self#jumbf=c2pa.assertions/c2pa.ingredient.v3dhashX bU
+  0x12d783: `sG[b
+  0x12d796: curlx*self#jumbf=c2pa.assertions/c2pa.actions.v2dhashX 
+  0x12d7ee: curlx)self#jumbf=c2pa.assertions/c2pa.hash.datadhashX 
+  0x12d844: tclaim_generator_info
+  0x12d85a: dnameoAnthropic Filesgversione1.0.0kspecVersione2.4.0
+  0x12d892: 8jumb
+  0x12d89a: (jumdc2cs
+  0x12d8b0: c2pa.signature
+  0x12d8c3: cbor
+  0x12d910: Anthropic, PBC1.0,
+  0x12d928: %Anthropic Content Credentials Root CA0
+  0x12d952: 260807184356Z
+  0x12d961: 280806194356Z0D1
+  0x12d97b: Anthropic, PBC1)0'
+  0x12d993:  Anthropic Claude Content Signing0Y0
+  0x12d9ef: 3wdw
+  0x12d9fc: .:}}?
+
+== boot2_auth @ 0x112330 ==
+  0x111d53: guest
+  0x111d59: msdk_guest
+  0x111d64: garena_guest
+  0x111d71: msdk_guest.dat
+  0x111d80: msdk_guest_account.dat
+  0x111d97: %s/%s/%s
+  0x111da0: msdkguest
+  0x111daa: il2cpp_class_get_method_from_name
+  0x111dcc: il2cpp_object_get_virtual_method
+  0x111df0: GetHeadTF
+  0x111dfa: IsVisible
+  0x111e04: Waiting for SDK
+  0x111e14: None
+  0x111e19: SDK unavailable
+  0x111e29: No current match
+  0x111e3a: Local player is not alive
+  0x111e54: No local player
+  0x111e64: Live local player resolved
+  0x111e7f: Resolving new match
+  0x111e93: Waiting for match
+  0x111ea5: Player dictionary unavailable
+  0x111ec3: get_IsAvatarInitialized
+  0x111edb: Always
+  0x111ee2: Shooting
+  0x111eeb: Aiming
+  0x111ef2: Shooting or aiming
+  0x111f05: Head
+  0x111f0a: Neck
+  0x111f0f: Hips
+  0x111f14: Spine
+  0x111f1a: Nearest
+  0x111f22: Randomized
+  0x111f2d: Cycle
+  0x111f3b: Left arm
+  0x111f44: Right arm
+  0x111f4e: Left forearm
+  0x111f5b: Right forearm
+  0x111f69: Left hand
+  0x111f73: Right hand
+  0x111f7e: Left leg
+  0x111f87: Right leg
+  0x111f91: Left foot
+  0x111f9b: Right foot
+  0x111fa6: Fire
+  0x111fab: Scope
+  0x111fb1: Fire & Scope
+  0x111fbe: Aim 360
+  0x111fc8: Aim 180
+  0x111fd2: AimFov
+  0x111fd9: Global
+  0x111fe0: Fist
+  0x111fe5: Rifle
+  0x111feb: Sniper
+  0x111ff2: Pistol
+  0x111ffd: Shotgun
+  0x11200d: Melee
+  0x112013: Vectored
+  0x11201c: Silent Aimbot
+  0x11202a: Invisible
+  0x112034: Knocked
+  0x11203c: Vehicle
+  0x112044: Closest by distance
+  0x112058: Closest to crosshair
+  0x11206d: Lowest health
+  0x11207b: Full-Auto Spray
+  0x11208b: Burst Fire
+  0x112096: Tap / Winchester
+  0x1120a7: English
+  0x1120be: Espa
+  0x1120c7: Portugu
+  0x1120db: f5Q#J!
+  0x1120f3: =]!J y
+  0x1120fa: Waiting for live local player
+  0x112118: Local player knocked
+  0x11212d: Waiting for master switch, weapon config or trigger
+  0x112161: Silent: target locked in FOV
+  0x11217e: Silent: waiting for target inside FOV
+  0x1121a4: Silent: redirected hit
+  0x1121bb: Waiting for eligible target inside FOV
+  0x1121e2: Vectored: tracking selected hitbox
+  0x112205: LateUpdate
+  0x112210: Waiting for frame
+  0x112222: Silent mode active
+  0x112235: ESP master switch is off
+  0x11224e: No active camera
+  0x11225f: No camera transform
+  0x112273: Active-player list is empty
+  0x11228f: Scanning active players
+  0x1122a7: Player
+  0x1122ae: ESP projection active
+  0x1122c4: No projected enemies
+  0x1122d9: ESP update raised an exception
+  0x112300: UIWindowScene
+  0x11230e: continuous
+  0x112319: v12@?0B8
+  0x112322: boot1_pending
+  0x112330: boot2_auth
+  0x11233b: v16@?0@"NSNotification"8
+  0x112354: v28@?0B8@"NSString"12@"NSString"20
+  0x112377: boot2_active
+  0x112384: auth_error
+  0x11238f: transform.rotation.z
+  0x1123a4: spin
+  0x1123a9: boot1_extracting
+  0x1123ba: boot1_done
+  0x1123c5: staged.full
+  0x1123d1: [Wine] Renderer initialization requires the main thread
+  0x112409: [Wine] Renderer init: creating Metal device
+  0x112435: [Wine] Renderer init: creating dedicated ImGui context
+  0x11246c: 1.91.7 WIP
+  0x112477: [Wine] Renderer init: registering menu fonts
+  0x1124a4: [Wine] Renderer init: building font atlas
+  0x1124ce: [Wine] Renderer init: font atlas build failed
+  0x1124fc: [Wine] Renderer init: initializing Metal backend
+  0x11252d: [Wine] Renderer init: complete
+  0x11254c: Aimbot
+  0x112553: Visuals
+  0x11255b: Misc
+  0x112560: Settings
+  0x112579: ##theme
+  0x112589: ##close
+  0x112595: Appearance
+  0x1125a0: General
+  0x1125a8: Info
+  0x1125ad: ##set_hdr
+  0x1125b7: set_seg
+  0x1125bf: ##page
+  0x1125c6: Keep {Aimbot} usage {moderate.}
+  0x1125e6: Avoid repeated {headshots} to minimize {detection} risks.
+  0x112620: aimbot
+  0x112627: aim_enabled
+  0x112633: Aiming Types
+  0x112640: aim_type
+  0x112649: Target Bone
+  0x112655: aim_hitbox
+  0x112660: Ignore checks
+  0x11266e: ignore_types_arr
+  0x11267f: Target Priority
+  0x11268f: target_priority
+  0x11269f: Aim When
+  0x1126a8: aim_when
+  0x1126b1: force_lock
+  0x1126bc: fov_circle
+  0x1126c7: aim_fov
+  0x1126cf: max_distance
+  0x1126dc: hit_chance
+  0x1126e7: aim_speed
+  0x1126f5: lines
+  0x1126ff: health
+  0x112706: name
+
+== auth_error @ 0x112384 ==
+  0x111da0: msdkguest
+  0x111daa: il2cpp_class_get_method_from_name
+  0x111dcc: il2cpp_object_get_virtual_method
+  0x111df0: GetHeadTF
+  0x111dfa: IsVisible
+  0x111e04: Waiting for SDK
+  0x111e14: None
+  0x111e19: SDK unavailable
+  0x111e29: No current match
+  0x111e3a: Local player is not alive
+  0x111e54: No local player
+  0x111e64: Live local player resolved
+  0x111e7f: Resolving new match
+  0x111e93: Waiting for match
+  0x111ea5: Player dictionary unavailable
+  0x111ec3: get_IsAvatarInitialized
+  0x111edb: Always
+  0x111ee2: Shooting
+  0x111eeb: Aiming
+  0x111ef2: Shooting or aiming
+  0x111f05: Head
+  0x111f0a: Neck
+  0x111f0f: Hips
+  0x111f14: Spine
+  0x111f1a: Nearest
+  0x111f22: Randomized
+  0x111f2d: Cycle
+  0x111f3b: Left arm
+  0x111f44: Right arm
+  0x111f4e: Left forearm
+  0x111f5b: Right forearm
+  0x111f69: Left hand
+  0x111f73: Right hand
+  0x111f7e: Left leg
+  0x111f87: Right leg
+  0x111f91: Left foot
+  0x111f9b: Right foot
+  0x111fa6: Fire
+  0x111fab: Scope
+  0x111fb1: Fire & Scope
+  0x111fbe: Aim 360
+  0x111fc8: Aim 180
+  0x111fd2: AimFov
+  0x111fd9: Global
+  0x111fe0: Fist
+  0x111fe5: Rifle
+  0x111feb: Sniper
+  0x111ff2: Pistol
+  0x111ffd: Shotgun
+  0x11200d: Melee
+  0x112013: Vectored
+  0x11201c: Silent Aimbot
+  0x11202a: Invisible
+  0x112034: Knocked
+  0x11203c: Vehicle
+  0x112044: Closest by distance
+  0x112058: Closest to crosshair
+  0x11206d: Lowest health
+  0x11207b: Full-Auto Spray
+  0x11208b: Burst Fire
+  0x112096: Tap / Winchester
+  0x1120a7: English
+  0x1120be: Espa
+  0x1120c7: Portugu
+  0x1120db: f5Q#J!
+  0x1120f3: =]!J y
+  0x1120fa: Waiting for live local player
+  0x112118: Local player knocked
+  0x11212d: Waiting for master switch, weapon config or trigger
+  0x112161: Silent: target locked in FOV
+  0x11217e: Silent: waiting for target inside FOV
+  0x1121a4: Silent: redirected hit
+  0x1121bb: Waiting for eligible target inside FOV
+  0x1121e2: Vectored: tracking selected hitbox
+  0x112205: LateUpdate
+  0x112210: Waiting for frame
+  0x112222: Silent mode active
+  0x112235: ESP master switch is off
+  0x11224e: No active camera
+  0x11225f: No camera transform
+  0x112273: Active-player list is empty
+  0x11228f: Scanning active players
+  0x1122a7: Player
+  0x1122ae: ESP projection active
+  0x1122c4: No projected enemies
+  0x1122d9: ESP update raised an exception
+  0x112300: UIWindowScene
+  0x11230e: continuous
+  0x112319: v12@?0B8
+  0x112322: boot1_pending
+  0x112330: boot2_auth
+  0x11233b: v16@?0@"NSNotification"8
+  0x112354: v28@?0B8@"NSString"12@"NSString"20
+  0x112377: boot2_active
+  0x112384: auth_error
+  0x11238f: transform.rotation.z
+  0x1123a4: spin
+  0x1123a9: boot1_extracting
+  0x1123ba: boot1_done
+  0x1123c5: staged.full
+  0x1123d1: [Wine] Renderer initialization requires the main thread
+  0x112409: [Wine] Renderer init: creating Metal device
+  0x112435: [Wine] Renderer init: creating dedicated ImGui context
+  0x11246c: 1.91.7 WIP
+  0x112477: [Wine] Renderer init: registering menu fonts
+  0x1124a4: [Wine] Renderer init: building font atlas
+  0x1124ce: [Wine] Renderer init: font atlas build failed
+  0x1124fc: [Wine] Renderer init: initializing Metal backend
+  0x11252d: [Wine] Renderer init: complete
+  0x11254c: Aimbot
+  0x112553: Visuals
+  0x11255b: Misc
+  0x112560: Settings
+  0x112579: ##theme
+  0x112589: ##close
+  0x112595: Appearance
+  0x1125a0: General
+  0x1125a8: Info
+  0x1125ad: ##set_hdr
+  0x1125b7: set_seg
+  0x1125bf: ##page
+  0x1125c6: Keep {Aimbot} usage {moderate.}
+  0x1125e6: Avoid repeated {headshots} to minimize {detection} risks.
+  0x112620: aimbot
+  0x112627: aim_enabled
+  0x112633: Aiming Types
+  0x112640: aim_type
+  0x112649: Target Bone
+  0x112655: aim_hitbox
+  0x112660: Ignore checks
+  0x11266e: ignore_types_arr
+  0x11267f: Target Priority
+  0x11268f: target_priority
+  0x11269f: Aim When
+  0x1126a8: aim_when
+  0x1126b1: force_lock
+  0x1126bc: fov_circle
+  0x1126c7: aim_fov
+  0x1126cf: max_distance
+  0x1126dc: hit_chance
+  0x1126e7: aim_speed
+  0x1126f5: lines
+  0x1126ff: health
+  0x112706: name
+  0x11270b: distance
+  0x112714: skeleton
+  0x11271d: skeleton_thickness
+  0x112730: enemycount
+  0x11273b: counter_color
+  0x112749: counter_size
+
+== [Wine] @ 0x1123d1 ==
+  0x111df0: GetHeadTF
+  0x111dfa: IsVisible
+  0x111e04: Waiting for SDK
+  0x111e14: None
+  0x111e19: SDK unavailable
+  0x111e29: No current match
+  0x111e3a: Local player is not alive
+  0x111e54: No local player
+  0x111e64: Live local player resolved
+  0x111e7f: Resolving new match
+  0x111e93: Waiting for match
+  0x111ea5: Player dictionary unavailable
+  0x111ec3: get_IsAvatarInitialized
+  0x111edb: Always
+  0x111ee2: Shooting
+  0x111eeb: Aiming
+  0x111ef2: Shooting or aiming
+  0x111f05: Head
+  0x111f0a: Neck
+  0x111f0f: Hips
+  0x111f14: Spine
+  0x111f1a: Nearest
+  0x111f22: Randomized
+  0x111f2d: Cycle
+  0x111f3b: Left arm
+  0x111f44: Right arm
+  0x111f4e: Left forearm
+  0x111f5b: Right forearm
+  0x111f69: Left hand
+  0x111f73: Right hand
+  0x111f7e: Left leg
+  0x111f87: Right leg
+  0x111f91: Left foot
+  0x111f9b: Right foot
+  0x111fa6: Fire
+  0x111fab: Scope
+  0x111fb1: Fire & Scope
+  0x111fbe: Aim 360
+  0x111fc8: Aim 180
+  0x111fd2: AimFov
+  0x111fd9: Global
+  0x111fe0: Fist
+  0x111fe5: Rifle
+  0x111feb: Sniper
+  0x111ff2: Pistol
+  0x111ffd: Shotgun
+  0x11200d: Melee
+  0x112013: Vectored
+  0x11201c: Silent Aimbot
+  0x11202a: Invisible
+  0x112034: Knocked
+  0x11203c: Vehicle
+  0x112044: Closest by distance
+  0x112058: Closest to crosshair
+  0x11206d: Lowest health
+  0x11207b: Full-Auto Spray
+  0x11208b: Burst Fire
+  0x112096: Tap / Winchester
+  0x1120a7: English
+  0x1120be: Espa
+  0x1120c7: Portugu
+  0x1120db: f5Q#J!
+  0x1120f3: =]!J y
+  0x1120fa: Waiting for live local player
+  0x112118: Local player knocked
+  0x11212d: Waiting for master switch, weapon config or trigger
+  0x112161: Silent: target locked in FOV
+  0x11217e: Silent: waiting for target inside FOV
+  0x1121a4: Silent: redirected hit
+  0x1121bb: Waiting for eligible target inside FOV
+  0x1121e2: Vectored: tracking selected hitbox
+  0x112205: LateUpdate
+  0x112210: Waiting for frame
+  0x112222: Silent mode active
+  0x112235: ESP master switch is off
+  0x11224e: No active camera
+  0x11225f: No camera transform
+  0x112273: Active-player list is empty
+  0x11228f: Scanning active players
+  0x1122a7: Player
+  0x1122ae: ESP projection active
+  0x1122c4: No projected enemies
+  0x1122d9: ESP update raised an exception
+  0x112300: UIWindowScene
+  0x11230e: continuous
+  0x112319: v12@?0B8
+  0x112322: boot1_pending
+  0x112330: boot2_auth
+  0x11233b: v16@?0@"NSNotification"8
+  0x112354: v28@?0B8@"NSString"12@"NSString"20
+  0x112377: boot2_active
+  0x112384: auth_error
+  0x11238f: transform.rotation.z
+  0x1123a4: spin
+  0x1123a9: boot1_extracting
+  0x1123ba: boot1_done
+  0x1123c5: staged.full
+  0x1123d1: [Wine] Renderer initialization requires the main thread
+  0x112409: [Wine] Renderer init: creating Metal device
+  0x112435: [Wine] Renderer init: creating dedicated ImGui context
+  0x11246c: 1.91.7 WIP
+  0x112477: [Wine] Renderer init: registering menu fonts
+  0x1124a4: [Wine] Renderer init: building font atlas
+  0x1124ce: [Wine] Renderer init: font atlas build failed
+  0x1124fc: [Wine] Renderer init: initializing Metal backend
+  0x11252d: [Wine] Renderer init: complete
+  0x11254c: Aimbot
+  0x112553: Visuals
+  0x11255b: Misc
+  0x112560: Settings
+  0x112579: ##theme
+  0x112589: ##close
+  0x112595: Appearance
+  0x1125a0: General
+  0x1125a8: Info
+  0x1125ad: ##set_hdr
+  0x1125b7: set_seg
+  0x1125bf: ##page
+  0x1125c6: Keep {Aimbot} usage {moderate.}
+  0x1125e6: Avoid repeated {headshots} to minimize {detection} risks.
+  0x112620: aimbot
+  0x112627: aim_enabled
+  0x112633: Aiming Types
+  0x112640: aim_type
+  0x112649: Target Bone
+  0x112655: aim_hitbox
+  0x112660: Ignore checks
+  0x11266e: ignore_types_arr
+  0x11267f: Target Priority
+  0x11268f: target_priority
+  0x11269f: Aim When
+  0x1126a8: aim_when
+  0x1126b1: force_lock
+  0x1126bc: fov_circle
+  0x1126c7: aim_fov
+  0x1126cf: max_distance
+  0x1126dc: hit_chance
+  0x1126e7: aim_speed
+  0x1126f5: lines
+  0x1126ff: health
+  0x112706: name
+  0x11270b: distance
+  0x112714: skeleton
+  0x11271d: skeleton_thickness
+  0x112730: enemycount
+  0x11273b: counter_color
+  0x112749: counter_size
+  0x112756: nickname_size
+  0x112764: nickname_color
+  0x112773: Some {features} may affect account {safety.}
+
+== [Wine] @ 0x112409 ==
+  0x111e29: No current match
+  0x111e3a: Local player is not alive
+  0x111e54: No local player
+  0x111e64: Live local player resolved
+  0x111e7f: Resolving new match
+  0x111e93: Waiting for match
+  0x111ea5: Player dictionary unavailable
+  0x111ec3: get_IsAvatarInitialized
+  0x111edb: Always
+  0x111ee2: Shooting
+  0x111eeb: Aiming
+  0x111ef2: Shooting or aiming
+  0x111f05: Head
+  0x111f0a: Neck
+  0x111f0f: Hips
+  0x111f14: Spine
+  0x111f1a: Nearest
+  0x111f22: Randomized
+  0x111f2d: Cycle
+  0x111f3b: Left arm
+  0x111f44: Right arm
+  0x111f4e: Left forearm
+  0x111f5b: Right forearm
+  0x111f69: Left hand
+  0x111f73: Right hand
+  0x111f7e: Left leg
+  0x111f87: Right leg
+  0x111f91: Left foot
+  0x111f9b: Right foot
+  0x111fa6: Fire
+  0x111fab: Scope
+  0x111fb1: Fire & Scope
+  0x111fbe: Aim 360
+  0x111fc8: Aim 180
+  0x111fd2: AimFov
+  0x111fd9: Global
+  0x111fe0: Fist
+  0x111fe5: Rifle
+  0x111feb: Sniper
+  0x111ff2: Pistol
+  0x111ffd: Shotgun
+  0x11200d: Melee
+  0x112013: Vectored
+  0x11201c: Silent Aimbot
+  0x11202a: Invisible
+  0x112034: Knocked
+  0x11203c: Vehicle
+  0x112044: Closest by distance
+  0x112058: Closest to crosshair
+  0x11206d: Lowest health
+  0x11207b: Full-Auto Spray
+  0x11208b: Burst Fire
+  0x112096: Tap / Winchester
+  0x1120a7: English
+  0x1120be: Espa
+  0x1120c7: Portugu
+  0x1120db: f5Q#J!
+  0x1120f3: =]!J y
+  0x1120fa: Waiting for live local player
+  0x112118: Local player knocked
+  0x11212d: Waiting for master switch, weapon config or trigger
+  0x112161: Silent: target locked in FOV
+  0x11217e: Silent: waiting for target inside FOV
+  0x1121a4: Silent: redirected hit
+  0x1121bb: Waiting for eligible target inside FOV
+  0x1121e2: Vectored: tracking selected hitbox
+  0x112205: LateUpdate
+  0x112210: Waiting for frame
+  0x112222: Silent mode active
+  0x112235: ESP master switch is off
+  0x11224e: No active camera
+  0x11225f: No camera transform
+  0x112273: Active-player list is empty
+  0x11228f: Scanning active players
+  0x1122a7: Player
+  0x1122ae: ESP projection active
+  0x1122c4: No projected enemies
+  0x1122d9: ESP update raised an exception
+  0x112300: UIWindowScene
+  0x11230e: continuous
+  0x112319: v12@?0B8
+  0x112322: boot1_pending
+  0x112330: boot2_auth
+  0x11233b: v16@?0@"NSNotification"8
+  0x112354: v28@?0B8@"NSString"12@"NSString"20
+  0x112377: boot2_active
+  0x112384: auth_error
+  0x11238f: transform.rotation.z
+  0x1123a4: spin
+  0x1123a9: boot1_extracting
+  0x1123ba: boot1_done
+  0x1123c5: staged.full
+  0x1123d1: [Wine] Renderer initialization requires the main thread
+  0x112409: [Wine] Renderer init: creating Metal device
+  0x112435: [Wine] Renderer init: creating dedicated ImGui context
+  0x11246c: 1.91.7 WIP
+  0x112477: [Wine] Renderer init: registering menu fonts
+  0x1124a4: [Wine] Renderer init: building font atlas
+  0x1124ce: [Wine] Renderer init: font atlas build failed
+  0x1124fc: [Wine] Renderer init: initializing Metal backend
+  0x11252d: [Wine] Renderer init: complete
+  0x11254c: Aimbot
+  0x112553: Visuals
+  0x11255b: Misc
+  0x112560: Settings
+  0x112579: ##theme
+  0x112589: ##close
+  0x112595: Appearance
+  0x1125a0: General
+  0x1125a8: Info
+  0x1125ad: ##set_hdr
+  0x1125b7: set_seg
+  0x1125bf: ##page
+  0x1125c6: Keep {Aimbot} usage {moderate.}
+  0x1125e6: Avoid repeated {headshots} to minimize {detection} risks.
+  0x112620: aimbot
+  0x112627: aim_enabled
+  0x112633: Aiming Types
+  0x112640: aim_type
+  0x112649: Target Bone
+  0x112655: aim_hitbox
+  0x112660: Ignore checks
+  0x11266e: ignore_types_arr
+  0x11267f: Target Priority
+  0x11268f: target_priority
+  0x11269f: Aim When
+  0x1126a8: aim_when
+  0x1126b1: force_lock
+  0x1126bc: fov_circle
+  0x1126c7: aim_fov
+  0x1126cf: max_distance
+  0x1126dc: hit_chance
+  0x1126e7: aim_speed
+  0x1126f5: lines
+  0x1126ff: health
+  0x112706: name
+  0x11270b: distance
+  0x112714: skeleton
+  0x11271d: skeleton_thickness
+  0x112730: enemycount
+  0x11273b: counter_color
+  0x112749: counter_size
+  0x112756: nickname_size
+  0x112764: nickname_color
+  0x112773: Some {features} may affect account {safety.}
+  0x1127a0: Use {responsibly} and proceed {carefully.}
+  0x1127cb: no_fog
+  0x1127d2: no_weapon_spread
+  0x1127e3: instant_loot
+  0x1127f0: aspect_ratio
+
+== [Wine] @ 0x112435 ==
+  0x111e54: No local player
+  0x111e64: Live local player resolved
+  0x111e7f: Resolving new match
+  0x111e93: Waiting for match
+  0x111ea5: Player dictionary unavailable
+  0x111ec3: get_IsAvatarInitialized
+  0x111edb: Always
+  0x111ee2: Shooting
+  0x111eeb: Aiming
+  0x111ef2: Shooting or aiming
+  0x111f05: Head
+  0x111f0a: Neck
+  0x111f0f: Hips
+  0x111f14: Spine
+  0x111f1a: Nearest
+  0x111f22: Randomized
+  0x111f2d: Cycle
+  0x111f3b: Left arm
+  0x111f44: Right arm
+  0x111f4e: Left forearm
+  0x111f5b: Right forearm
+  0x111f69: Left hand
+  0x111f73: Right hand
+  0x111f7e: Left leg
+  0x111f87: Right leg
+  0x111f91: Left foot
+  0x111f9b: Right foot
+  0x111fa6: Fire
+  0x111fab: Scope
+  0x111fb1: Fire & Scope
+  0x111fbe: Aim 360
+  0x111fc8: Aim 180
+  0x111fd2: AimFov
+  0x111fd9: Global
+  0x111fe0: Fist
+  0x111fe5: Rifle
+  0x111feb: Sniper
+  0x111ff2: Pistol
+  0x111ffd: Shotgun
+  0x11200d: Melee
+  0x112013: Vectored
+  0x11201c: Silent Aimbot
+  0x11202a: Invisible
+  0x112034: Knocked
+  0x11203c: Vehicle
+  0x112044: Closest by distance
+  0x112058: Closest to crosshair
+  0x11206d: Lowest health
+  0x11207b: Full-Auto Spray
+  0x11208b: Burst Fire
+  0x112096: Tap / Winchester
+  0x1120a7: English
+  0x1120be: Espa
+  0x1120c7: Portugu
+  0x1120db: f5Q#J!
+  0x1120f3: =]!J y
+  0x1120fa: Waiting for live local player
+  0x112118: Local player knocked
+  0x11212d: Waiting for master switch, weapon config or trigger
+  0x112161: Silent: target locked in FOV
+  0x11217e: Silent: waiting for target inside FOV
+  0x1121a4: Silent: redirected hit
+  0x1121bb: Waiting for eligible target inside FOV
+  0x1121e2: Vectored: tracking selected hitbox
+  0x112205: LateUpdate
+  0x112210: Waiting for frame
+  0x112222: Silent mode active
+  0x112235: ESP master switch is off
+  0x11224e: No active camera
+  0x11225f: No camera transform
+  0x112273: Active-player list is empty
+  0x11228f: Scanning active players
+  0x1122a7: Player
+  0x1122ae: ESP projection active
+  0x1122c4: No projected enemies
+  0x1122d9: ESP update raised an exception
+  0x112300: UIWindowScene
+  0x11230e: continuous
+  0x112319: v12@?0B8
+  0x112322: boot1_pending
+  0x112330: boot2_auth
+  0x11233b: v16@?0@"NSNotification"8
+  0x112354: v28@?0B8@"NSString"12@"NSString"20
+  0x112377: boot2_active
+  0x112384: auth_error
+  0x11238f: transform.rotation.z
+  0x1123a4: spin
+  0x1123a9: boot1_extracting
+  0x1123ba: boot1_done
+  0x1123c5: staged.full
+  0x1123d1: [Wine] Renderer initialization requires the main thread
+  0x112409: [Wine] Renderer init: creating Metal device
+  0x112435: [Wine] Renderer init: creating dedicated ImGui context
+  0x11246c: 1.91.7 WIP
+  0x112477: [Wine] Renderer init: registering menu fonts
+  0x1124a4: [Wine] Renderer init: building font atlas
+  0x1124ce: [Wine] Renderer init: font atlas build failed
+  0x1124fc: [Wine] Renderer init: initializing Metal backend
+  0x11252d: [Wine] Renderer init: complete
+  0x11254c: Aimbot
+  0x112553: Visuals
+  0x11255b: Misc
+  0x112560: Settings
+  0x112579: ##theme
+  0x112589: ##close
+  0x112595: Appearance
+  0x1125a0: General
+  0x1125a8: Info
+  0x1125ad: ##set_hdr
+  0x1125b7: set_seg
+  0x1125bf: ##page
+  0x1125c6: Keep {Aimbot} usage {moderate.}
+  0x1125e6: Avoid repeated {headshots} to minimize {detection} risks.
+  0x112620: aimbot
+  0x112627: aim_enabled
+  0x112633: Aiming Types
+  0x112640: aim_type
+  0x112649: Target Bone
+  0x112655: aim_hitbox
+  0x112660: Ignore checks
+  0x11266e: ignore_types_arr
+  0x11267f: Target Priority
+  0x11268f: target_priority
+  0x11269f: Aim When
+  0x1126a8: aim_when
+  0x1126b1: force_lock
+  0x1126bc: fov_circle
+  0x1126c7: aim_fov
+  0x1126cf: max_distance
+  0x1126dc: hit_chance
+  0x1126e7: aim_speed
+  0x1126f5: lines
+  0x1126ff: health
+  0x112706: name
+  0x11270b: distance
+  0x112714: skeleton
+  0x11271d: skeleton_thickness
+  0x112730: enemycount
+  0x11273b: counter_color
+  0x112749: counter_size
+  0x112756: nickname_size
+  0x112764: nickname_color
+  0x112773: Some {features} may affect account {safety.}
+  0x1127a0: Use {responsibly} and proceed {carefully.}
+  0x1127cb: no_fog
+  0x1127d2: no_weapon_spread
+  0x1127e3: instant_loot
+  0x1127f0: aspect_ratio
+  0x1127fd: aspect_ratio_value
+  0x112810: auto_fire
+
+== Menu Transparency @ 0x11286d ==
+  0x11228f: Scanning active players
+  0x1122a7: Player
+  0x1122ae: ESP projection active
+  0x1122c4: No projected enemies
+  0x1122d9: ESP update raised an exception
+  0x112300: UIWindowScene
+  0x11230e: continuous
+  0x112319: v12@?0B8
+  0x112322: boot1_pending
+  0x112330: boot2_auth
+  0x11233b: v16@?0@"NSNotification"8
+  0x112354: v28@?0B8@"NSString"12@"NSString"20
+  0x112377: boot2_active
+  0x112384: auth_error
+  0x11238f: transform.rotation.z
+  0x1123a4: spin
+  0x1123a9: boot1_extracting
+  0x1123ba: boot1_done
+  0x1123c5: staged.full
+  0x1123d1: [Wine] Renderer initialization requires the main thread
+  0x112409: [Wine] Renderer init: creating Metal device
+  0x112435: [Wine] Renderer init: creating dedicated ImGui context
+  0x11246c: 1.91.7 WIP
+  0x112477: [Wine] Renderer init: registering menu fonts
+  0x1124a4: [Wine] Renderer init: building font atlas
+  0x1124ce: [Wine] Renderer init: font atlas build failed
+  0x1124fc: [Wine] Renderer init: initializing Metal backend
+  0x11252d: [Wine] Renderer init: complete
+  0x11254c: Aimbot
+  0x112553: Visuals
+  0x11255b: Misc
+  0x112560: Settings
+  0x112579: ##theme
+  0x112589: ##close
+  0x112595: Appearance
+  0x1125a0: General
+  0x1125a8: Info
+  0x1125ad: ##set_hdr
+  0x1125b7: set_seg
+  0x1125bf: ##page
+  0x1125c6: Keep {Aimbot} usage {moderate.}
+  0x1125e6: Avoid repeated {headshots} to minimize {detection} risks.
+  0x112620: aimbot
+  0x112627: aim_enabled
+  0x112633: Aiming Types
+  0x112640: aim_type
+  0x112649: Target Bone
+  0x112655: aim_hitbox
+  0x112660: Ignore checks
+  0x11266e: ignore_types_arr
+  0x11267f: Target Priority
+  0x11268f: target_priority
+  0x11269f: Aim When
+  0x1126a8: aim_when
+  0x1126b1: force_lock
+  0x1126bc: fov_circle
+  0x1126c7: aim_fov
+  0x1126cf: max_distance
+  0x1126dc: hit_chance
+  0x1126e7: aim_speed
+  0x1126f5: lines
+  0x1126ff: health
+  0x112706: name
+  0x11270b: distance
+  0x112714: skeleton
+  0x11271d: skeleton_thickness
+  0x112730: enemycount
+  0x11273b: counter_color
+  0x112749: counter_size
+  0x112756: nickname_size
+  0x112764: nickname_color
+  0x112773: Some {features} may affect account {safety.}
+  0x1127a0: Use {responsibly} and proceed {carefully.}
+  0x1127cb: no_fog
+  0x1127d2: no_weapon_spread
+  0x1127e3: instant_loot
+  0x1127f0: aspect_ratio
+  0x1127fd: aspect_ratio_value
+  0x112810: auto_fire
+  0x11281a: spin_bot
+  0x112823: spin_bot_speed
+  0x112832: creator_badge
+  0x112840: Dark Mode
+  0x11284a: Accent Color
+  0x112857: Accent palette
+  0x112866: Layout
+  0x11286d: Menu Transparency
+  0x11287f: %.2f
+  0x112884: Menu Size
+  0x11288e: %.2fx
+  0x112894: streamproof
+  0x1128a0: Language
+  0x1128a9: language
+  0x1128b2: Storage
+  0x1128ba: save_config
+  0x1128c6: load_config
+  0x1128d2: guest_reset
+  0x1128de: Subscription remaining: {%llud %lluh %llum}.
+  0x11290b: Subscription status: {%s}.
+  0x112926: Offline
+  0x11292e: Target: {FreeFire 1.135.X} | Build: {Dec 20 2026 Metal}.
+  0x11296b: aimbot_config
+  0x112979: accent_color
+  0x11298a: Vectored/AutoFire
+  0x1129a0: /System/Library/Fonts/Core/Helvetica.ttc
+  0x1129c9: /System/Library/Fonts/Core/AppleSymbols.ttf
+  0x1129f5: /System/Library/Fonts/Core/GeezaPro.ttc
+  0x112a1d: /System/Library/Fonts/Core/Kohinoor.ttc
+  0x112a45: /System/Library/Fonts/Core/KohinoorBangla.ttc
+  0x112a73: /System/Library/Fonts/Core/Thonburi.ttc
+  0x112a9b: /System/Library/Fonts/LanguageSupport/PingFang.ttc
+  0x112ace: /System/Library/Fonts/CoreAddition/PingFang.ttc
+  0x112afe: ZGlzYWJsZVVwZGF0ZU1hc2s=
+  0x112b17: Paused
+  0x112b22: Master Switch
+  0x112b30: aim_modes
+  0x112b3a: aim_bones
+  0x112b44: aim_ignores
+  0x112b50: aim_priority
+  0x112b5d: Force Lock
+  0x112b68: Draw FOV
+  0x112b71: %.0f px
+  0x112b79: Max distance
+  0x112b86: %.0f m
+  0x112b8d: Hit chance
+  0x112b98: %.0f%%
+  0x112b9f: Aim speed
+  0x112ba9: Enemy ESP
+  0x112bb3: Line
+  0x112bbc: Health
+  0x112bc3: Nickname
+  0x112bcc: Distance
+  0x112bd5: Skeleton
+  0x112bde: Skeleton thickness
+  0x112bf1: %.1f
+  0x112bf6: Nearby enemies count
+  0x112c0b: Counter text color
+  0x112c1e: Counter text size
+  0x112c30: %.0f
+  0x112c35: Text size
+  0x112c3f: Text color
+  0x112c4a: No Fog
+  0x112c51: No Weapon Spread
+  0x112c62: Instant Loot
+  0x112c6f: Aspect Ratio
+  0x112c7c: Aspect Value
+  0x112c89: Auto Fire
+  0x112c93: SpinBot
+  0x112c9b: Spin speed
+  0x112ca6: %.0f deg/s
+
+== kSecClassGenericPassword @ 0x2238d07 ==
+  0x2238711: @_OBJC_CLASS_$_NSUserDefaults
+  0x2238733: @_OBJC_EHTYPE_$_NSException
+  0x223875b: @___CFConstantStringClassReference
+  0x2238786: @___NSDictionary0__
+  0x22387a6: @_kCFPreferencesAnyHost
+  0x22387c1: @_kCFPreferencesCurrentApplication
+  0x22387e5: @_kCFPreferencesCurrentUser
+  0x2238803: @_NSFontAttributeName
+  0x2238825: @_NSForegroundColorAttributeName
+  0x2238847: @_NSStrokeColorAttributeName
+  0x2238867: @_NSStrokeWidthAttributeName
+  0x2238885: @_OBJC_CLASS_$_UIApplication
+  0x22388a7: @_OBJC_CLASS_$_UIBezierPath
+  0x22388c7: @_OBJC_CLASS_$_UIBlurEffect
+  0x22388ef: @_OBJC_CLASS_$_UIButton
+  0x223890a: @_OBJC_CLASS_$_UIColor
+  0x223892d: @_OBJC_CLASS_$_UIDevice
+  0x2238951: @_OBJC_CLASS_$_UIFont
+  0x223896b: @_OBJC_CLASS_$_UIImage
+  0x2238985: @_OBJC_CLASS_$_UIImageView
+  0x22389a1: @_OBJC_CLASS_$_UILabel
+  0x22389c4: @_OBJC_CLASS_$_UIPasteboard
+  0x22389e3: @_OBJC_CLASS_$_UIScreen
+  0x22389fe: @_OBJC_CLASS_$_UITapGestureRecognizer
+  0x2238a30: @_OBJC_CLASS_$_UIView
+  0x2238a55: @_OBJC_CLASS_$_UIViewController
+  0x2238a79: @_OBJC_CLASS_$_UIVisualEffectView
+  0x2238aa7: @_OBJC_CLASS_$_UIWindow
+  0x2238acb: @_OBJC_METACLASS_$_UIView
+  0x2238ae9: @_OBJC_METACLASS_$_UIViewController
+  0x2238b11: @_UIApplicationDidBecomeActiveNotification
+  0x2238b48: @_UIFontWeightBold
+  0x2238b5c: @_UIFontWeightHeavy
+  0x2238b71: @_UIFontWeightRegular
+  0x2238b88: @_UIFontWeightSemibold
+  0x2238ba1: @_OBJC_CLASS_$_CABasicAnimation
+  0x2238bc6: @_OBJC_CLASS_$_CAGradientLayer
+  0x2238bf1: @_OBJC_CLASS_$_CAShapeLayer
+  0x2238c10: @_kCALineCapRound
+  0x2238c2f: @_kSecAttrAccessible
+  0x2238c47: @_kSecAttrAccessibleAfterFirstUnlock
+  0x2238c6d: @_kSecAttrAccount
+  0x2238c80: @_kSecAttrKeySizeInBits
+  0x2238c99: @_kSecAttrKeyType
+  0x2238cac: @_kSecAttrKeyTypeECSECPrimeRandom
+  0x2238ccf: @_kSecAttrKeyTypeRSA
+  0x2238ce5: @_kSecAttrService
+  0x2238cf8: @_kSecClass
+  0x2238d05: @_kSecClassGenericPassword
+  0x2238d21: @_kSecMatchLimit
+  0x2238d33: @_kSecMatchLimitOne
+  0x2238d48: @_kSecRandomDefault
+  0x2238d5d: @_kSecReturnData
+  0x2238d6f: @_kSecValueData
+  0x2238d81: @_OBJC_CLASS_$_MTLDepthStencilDescriptor
+  0x2238daf: @_OBJC_CLASS_$_MTLRenderPipelineDescriptor
+  0x2238ddd: @_OBJC_CLASS_$_MTLTextureDescriptor
+  0x2238e0d: @_OBJC_CLASS_$_MTLVertexDescriptor
+  0x2238e35: @_OBJC_CLASS_$_MTKView
+  0x2238e5b: @_OBJC_METACLASS_$_MTKView
+  0x2238e83: @_CGAffineTransformIdentity
+  0x2238eab: @_CGRectZero
+  0x2238eb9: @_CGSizeZero
+  0x2238ec8: @__ZNSt12length_errorD1Ev
+  0x2238ee5: @__ZNSt3__15mutexD1Ev
+  0x2238efc: @__ZTVN10__cxxabiv117__class_type_infoE
+  0x2238f2a: @__ZTVN10__cxxabiv120__si_class_type_infoE
+  0x2238f59: @__ZTVSt12length_error
+  0x2238f7e: @__ZdlPv
+  0x2238f96: @__Znwm
+  0x2238faa: @___gxx_personality_v0
+  0x2238fce: @_CC_SHA256
+  0x2238fe6: @__NSConcreteGlobalBlock
+  0x2239018: @__NSConcreteStackBlock
+  0x223903c: @___stack_chk_guard
+  0x2239053: @__dispatch_main_q
+  0x2239067: @_environ
+  0x2239072: @_mach_task_self_
+  0x2239088: @_realpath$DARWIN_EXTSN
+  0x22390a1: @_vm_page_size
+  0x22390b1: @dyld_stub_binder
+  0x22390c8: @__ZdlPv
+  0x22390e1: @__Znwm
+  0x22390fc: @_CCCrypt
+  0x223910c: @_CCHmac
+  0x223911b: @_CCHmacFinal
+  0x223912f: @_CCHmacInit
+  0x2239142: @_CCHmacUpdate
+  0x2239157: @_CC_SHA256
+  0x2239169: @_CC_SHA256_Final
+  0x2239181: @_CC_SHA256_Init
+  0x2239198: @_CC_SHA256_Update
+  0x22391b1: @_CFAbsoluteTimeGetCurrent
+  0x22391d2: @_CFArrayGetCount
+  0x22391ea: @_CFArrayGetValueAtIndex
+  0x2239209: @_CFDictionaryGetValue
+  0x2239226: @_CFGetTypeID
+  0x223923a: @_CFPreferencesAppSynchronize
+  0x223925e: @_CFPreferencesCopyKeyList
+  0x223927f: @_CFPreferencesSetAppValue
+  0x22392a0: @_CFRelease
+  0x22392b2: @_CFStringFind
+  0x22392c7: @_CFStringGetTypeID
+  0x22392e1: @_CGAffineTransformMakeScale
+
+== kSecClassGenericPassword @ 0x223ecc3 ==
+  0x223e6d7: __ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1ERKS5_
+  0x223e720: __ZNSt3__15mutex4lockEv
+  0x223e738: __ZNSt3__15mutex6unlockEv
+  0x223e752: __ZNSt3__15mutexD1Ev
+  0x223e767: __ZNSt3__19to_stringEi
+  0x223e77e: __ZSt9terminatev
+  0x223e78f: __ZTVN10__cxxabiv117__class_type_infoE
+  0x223e7b6: __ZTVN10__cxxabiv120__si_class_type_infoE
+  0x223e7e0: __ZTVSt12length_error
+  0x223e7f6: __ZdlPv
+  0x223e7fe: __Znwm
+  0x223e805: ___CFConstantStringClassReference
+  0x223e827: ___NSDictionary0__
+  0x223e83a: ___assert_rtn
+  0x223e848: ___cxa_allocate_exception
+  0x223e862: ___cxa_atexit
+  0x223e870: ___cxa_begin_catch
+  0x223e883: ___cxa_end_catch
+  0x223e894: ___cxa_free_exception
+  0x223e8aa: ___cxa_guard_abort
+  0x223e8bd: ___cxa_guard_acquire
+  0x223e8d2: ___cxa_guard_release
+  0x223e8e7: ___cxa_throw
+  0x223e8f4: ___error
+  0x223e8fd: ___gxx_personality_v0
+  0x223e913: ___objc_personality_v0
+  0x223e92a: ___sincosf_stret
+  0x223e93b: ___stack_chk_fail
+  0x223e94d: ___stack_chk_guard
+  0x223e960: __dispatch_main_q
+  0x223e972: __dyld_get_image_header
+  0x223e98a: __dyld_get_image_name
+  0x223e9a0: __dyld_get_image_vmaddr_slide
+  0x223e9be: __dyld_image_count
+  0x223e9d1: __dyld_register_func_for_add_image
+  0x223e9f4: __exit
+  0x223e9fb: __objc_empty_cache
+  0x223ea0e: _abort
+  0x223ea15: _access
+  0x223ea1d: _acosf
+  0x223ea24: _arc4random_uniform
+  0x223ea38: _atan2f
+  0x223ea40: _bzero
+  0x223ea47: _class_getClassMethod
+  0x223ea5d: _class_getInstanceMethod
+  0x223ea76: _close
+  0x223ea7d: _cosf
+  0x223ea83: _dispatch_after
+  0x223ea93: _dispatch_async
+  0x223eaa3: _dispatch_get_global_queue
+  0x223eabe: _dispatch_once
+  0x223eacd: _dispatch_time
+  0x223eadc: _dladdr
+  0x223eae4: _dlsym
+  0x223eaeb: _environ
+  0x223eaf4: _expf
+  0x223eafa: _fclose
+  0x223eb02: _fflush
+  0x223eb0a: _fileno
+  0x223eb12: _fmodf
+  0x223eb19: _fopen
+  0x223eb20: _fread
+  0x223eb27: _free
+  0x223eb2d: _fseek
+  0x223eb34: _fstat
+  0x223eb3b: _ftell
+  0x223eb42: _fwrite
+  0x223eb4a: _getenv
+  0x223eb52: _getpagesize
+  0x223eb5f: _getpid
+  0x223eb67: _getsegmentdata
+  0x223eb77: _inflate
+  0x223eb80: _inflateEnd
+  0x223eb8c: _inflateInit2_
+  0x223eb9b: _kCALineCapRound
+  0x223ebac: _kCFPreferencesAnyHost
+  0x223ebc3: _kCFPreferencesCurrentApplication
+  0x223ebe5: _kCFPreferencesCurrentUser
+  0x223ec00: _kSecAttrAccessible
+  0x223ec14: _kSecAttrAccessibleAfterFirstUnlock
+  0x223ec38: _kSecAttrAccount
+  0x223ec49: _kSecAttrKeySizeInBits
+  0x223ec60: _kSecAttrKeyType
+  0x223ec71: _kSecAttrKeyTypeECSECPrimeRandom
+  0x223ec92: _kSecAttrKeyTypeRSA
+  0x223eca6: _kSecAttrService
+  0x223ecb7: _kSecClass
+  0x223ecc2: _kSecClassGenericPassword
+  0x223ecdc: _kSecMatchLimit
+  0x223ecec: _kSecMatchLimitOne
+  0x223ecff: _kSecRandomDefault
+  0x223ed12: _kSecReturnData
+  0x223ed22: _kSecValueData
+  0x223ed31: _mach_task_self_
+  0x223ed42: _mach_vm_remap
+  0x223ed51: _malloc
+  0x223ed59: _memchr
+  0x223ed61: _memcmp
+  0x223ed69: _memcpy
+  0x223ed71: _memmove
+  0x223ed7a: _memset
+  0x223ed82: _memset_pattern16
+  0x223ed94: _method_getImplementation
+  0x223edae: _method_setImplementation
+  0x223edc8: _mmap
+  0x223edce: _mprotect
+  0x223edd8: _munmap
+  0x223ede0: _objc_alloc
+  0x223edec: _objc_autorelease
+  0x223edfe: _objc_autoreleasePoolPop
+  0x223ee17: _objc_autoreleasePoolPush
+  0x223ee31: _objc_autoreleaseReturnValue
+  0x223ee4e: _objc_begin_catch
+  0x223ee60: _objc_copyWeak
+  0x223ee6f: _objc_destroyWeak
+  0x223ee81: _objc_end_catch
+  0x223ee91: _objc_enumerationMutation
+  0x223eeab: _objc_getClass
+  0x223eeba: _objc_initWeak
+  0x223eec9: _objc_loadWeakRetained
+  0x223eee0: _objc_msgSend
+  0x223eeee: _objc_msgSendSuper2
+  0x223ef02: _objc_release
+  0x223ef10: _objc_retain
+  0x223ef1d: _objc_retainAutorelease
+  0x223ef35: _objc_retainAutoreleaseReturnValue
+  0x223ef58: _objc_retainAutoreleasedReturnValue
+  0x223ef7c: _objc_storeStrong
+  0x223ef8e: _objc_unsafeClaimAutoreleasedReturnValue
+  0x223efb7: _open
+  0x223efbd: _os_unfair_lock_lock
+  0x223efd2: _os_unfair_lock_unlock
+  0x223efe9: _powf
+  0x223efef: _printf
+  0x223eff7: _qsort
+  0x223effe: _realpath$DARWIN_EXTSN
+  0x223f015: _sinf
+  0x223f01b: _snprintf
+  0x223f025: _sscanf
+  0x223f02d: _stat
+  0x223f033: _strcmp
+  0x223f03b: _strdup
+  0x223f043: _strlen
+  0x223f04b: _strncat
+  0x223f054: _strncmp
+  0x223f05d: _strncpy
+  0x223f066: _strstr
+  0x223f06e: _sys_icache_invalidate
+  0x223f085: _sysconf
+  0x223f08e: _sysctl
+
+== NSURLSession @ 0x2222440 ==
+  0x2221e6f: BC%N
+  0x2221e88: &|/1_
+  0x2221e9c: Gb(!
+  0x2221ec6: ' Kj3
+  0x2221f17: X/0B5
+  0x2221f4d: BK!qg
+  0x2221f78: c.X;+
+  0x2221f9a: ^/,L3
+  0x2222056: 5by Tristan GrimmerRegularTTX ProggyCleanTT2004/
+  0x22222f5: unicode#0x0001
+  0x222237c: delete
+  0x2222383: Euro
+  0x2222412: 5?L7
+  0x222242f: ?FLURLTrustProxy
+  0x2222440: NSURLSessionDelegate
+  0x2222455: NSObject
+  0x222245e: flsGyMFITzky
+  0x222246c: flskjntLYJaF
+  0x2222479: flsahJFazReY
+  0x2222486: flsseQyFNJFn
+  0x2222493: MTKViewDelegate
+  0x22224a5: MetalBuffer
+  0x22224b3: FramebufferDescriptor
+  0x22224c9: NSCopying
+  0x22224d3: MetalContext
+  0x22224e2: B24@0:8@16
+  0x22224ed: #16@0:8
+  0x22224f5: @16@0:8
+  0x22224fd: @24@0:8:16
+  0x2222508: @32@0:8:16@24
+  0x2222516: @40@0:8:16@24@32
+  0x2222527: B16@0:8
+  0x222252f: B24@0:8#16
+  0x222253a: B24@0:8:16
+  0x2222545: Vv16@0:8
+  0x222254e: Q16@0:8
+  0x2222556: ^{_NSZone=}16@0:8
+  0x2222568: B24@0:8@"Protocol"16
+  0x222257d: @"NSString"16@0:8
+  0x222258f: v32@0:8@16@24
+  0x222259d: v40@0:8@16@24@?32
+  0x22225af: v24@0:8@16
+  0x22225ba: v32@0:8@"NSURLSession"16@"NSError"24
+  0x22225df: v40@0:8@"NSURLSession"16@"NSURLAuthenticationChallenge"24@?<v@?q@"NSURLCredential">32
+  0x2222635: v24@0:8@"NSURLSession"16
+  0x222264e: @40@0:8{CGPoint=dd}16@32
+  0x2222667: v16@0:8
+  0x222266f: @24@0:8@16
+  0x222267a: @64@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16d48@56
+  0x22226aa: @48@0:8@16@24@32d40
+  0x22226be: v20@0:8i16
+  0x22226c9: @24@0:8d16
+  0x22226d4: v20@0:8B16
+  0x22226df: B40@0:8{CGPoint=dd}16@32
+  0x22226f8: v40@0:8@16{CGSize=dd}24
+  0x2222710: v40@0:8@"MTKView"16{CGSize=dd}24
+  0x2222731: v24@0:8@"MTKView"16
+  0x2222745: @32@0:8@16@24
+  0x2222753: ^{ImGuiContext=BB{ImGuiIO=ii{ImVec2=ff}ff**^v^{ImFontAtlas}fB^{ImFont}{ImVec2=ff}BBBBBBBBBBBBBBBBBffffffBBBBBBBBBB**^v^v^vBBBBBBBfiiii{ImVec2=ff}^{ImGuiContext}{ImVec2=ff}[5B]ffiBBBBi[154{ImGuiKeyData
+
+== NSURLSession @ 0x22225c3 ==
+  0x2222056: 5by Tristan GrimmerRegularTTX ProggyCleanTT2004/
+  0x22222f5: unicode#0x0001
+  0x222237c: delete
+  0x2222383: Euro
+  0x2222412: 5?L7
+  0x222242f: ?FLURLTrustProxy
+  0x2222440: NSURLSessionDelegate
+  0x2222455: NSObject
+  0x222245e: flsGyMFITzky
+  0x222246c: flskjntLYJaF
+  0x2222479: flsahJFazReY
+  0x2222486: flsseQyFNJFn
+  0x2222493: MTKViewDelegate
+  0x22224a5: MetalBuffer
+  0x22224b3: FramebufferDescriptor
+  0x22224c9: NSCopying
+  0x22224d3: MetalContext
+  0x22224e2: B24@0:8@16
+  0x22224ed: #16@0:8
+  0x22224f5: @16@0:8
+  0x22224fd: @24@0:8:16
+  0x2222508: @32@0:8:16@24
+  0x2222516: @40@0:8:16@24@32
+  0x2222527: B16@0:8
+  0x222252f: B24@0:8#16
+  0x222253a: B24@0:8:16
+  0x2222545: Vv16@0:8
+  0x222254e: Q16@0:8
+  0x2222556: ^{_NSZone=}16@0:8
+  0x2222568: B24@0:8@"Protocol"16
+  0x222257d: @"NSString"16@0:8
+  0x222258f: v32@0:8@16@24
+  0x222259d: v40@0:8@16@24@?32
+  0x22225af: v24@0:8@16
+  0x22225ba: v32@0:8@"NSURLSession"16@"NSError"24
+  0x22225df: v40@0:8@"NSURLSession"16@"NSURLAuthenticationChallenge"24@?<v@?q@"NSURLCredential">32
+  0x2222635: v24@0:8@"NSURLSession"16
+  0x222264e: @40@0:8{CGPoint=dd}16@32
+  0x2222667: v16@0:8
+  0x222266f: @24@0:8@16
+  0x222267a: @64@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16d48@56
+  0x22226aa: @48@0:8@16@24@32d40
+  0x22226be: v20@0:8i16
+  0x22226c9: @24@0:8d16
+  0x22226d4: v20@0:8B16
+  0x22226df: B40@0:8{CGPoint=dd}16@32
+  0x22226f8: v40@0:8@16{CGSize=dd}24
+  0x2222710: v40@0:8@"MTKView"16{CGSize=dd}24
+  0x2222731: v24@0:8@"MTKView"16
+  0x2222745: @32@0:8@16@24
+  0x2222753: ^{ImGuiContext=BB{ImGuiIO=ii{ImVec2=ff}ff**^v^{ImFontAtlas}fB^{ImFont}{ImVec2=ff}BBBBBBBBBBBBBBBBBffffffBBBBBBBBBB**^v^v^vBBBBBBBfiiii{ImVec2=ff}^{ImGuiContext}{ImVec2=ff}[5B]ffiBBBBi[154{ImGuiKeyData
+
+== NSURLSession @ 0x22225e8 ==
+  0x2222056: 5by Tristan GrimmerRegularTTX ProggyCleanTT2004/
+  0x22222f5: unicode#0x0001
+  0x222237c: delete
+  0x2222383: Euro
+  0x2222412: 5?L7
+  0x222242f: ?FLURLTrustProxy
+  0x2222440: NSURLSessionDelegate
+  0x2222455: NSObject
+  0x222245e: flsGyMFITzky
+  0x222246c: flskjntLYJaF
+  0x2222479: flsahJFazReY
+  0x2222486: flsseQyFNJFn
+  0x2222493: MTKViewDelegate
+  0x22224a5: MetalBuffer
+  0x22224b3: FramebufferDescriptor
+  0x22224c9: NSCopying
+  0x22224d3: MetalContext
+  0x22224e2: B24@0:8@16
+  0x22224ed: #16@0:8
+  0x22224f5: @16@0:8
+  0x22224fd: @24@0:8:16
+  0x2222508: @32@0:8:16@24
+  0x2222516: @40@0:8:16@24@32
+  0x2222527: B16@0:8
+  0x222252f: B24@0:8#16
+  0x222253a: B24@0:8:16
+  0x2222545: Vv16@0:8
+  0x222254e: Q16@0:8
+  0x2222556: ^{_NSZone=}16@0:8
+  0x2222568: B24@0:8@"Protocol"16
+  0x222257d: @"NSString"16@0:8
+  0x222258f: v32@0:8@16@24
+  0x222259d: v40@0:8@16@24@?32
+  0x22225af: v24@0:8@16
+  0x22225ba: v32@0:8@"NSURLSession"16@"NSError"24
+  0x22225df: v40@0:8@"NSURLSession"16@"NSURLAuthenticationChallenge"24@?<v@?q@"NSURLCredential">32
+  0x2222635: v24@0:8@"NSURLSession"16
+  0x222264e: @40@0:8{CGPoint=dd}16@32
+  0x2222667: v16@0:8
+  0x222266f: @24@0:8@16
+  0x222267a: @64@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16d48@56
+  0x22226aa: @48@0:8@16@24@32d40
+  0x22226be: v20@0:8i16
+  0x22226c9: @24@0:8d16
+  0x22226d4: v20@0:8B16
+  0x22226df: B40@0:8{CGPoint=dd}16@32
+  0x22226f8: v40@0:8@16{CGSize=dd}24
+  0x2222710: v40@0:8@"MTKView"16{CGSize=dd}24
+  0x2222731: v24@0:8@"MTKView"16
+  0x2222745: @32@0:8@16@24
+  0x2222753: ^{ImGuiContext=BB{ImGuiIO=ii{ImVec2=ff}ff**^v^{ImFontAtlas}fB^{ImFont}{ImVec2=ff}BBBBBBBBBBBBBBBBBffffffBBBBBBBBBB**^v^v^vBBBBBBBfiiii{ImVec2=ff}^{ImGuiContext}{ImVec2=ff}[5B]ffiBBBBi[154{ImGuiKeyData
+
+== Wine.framework @ 0x99c ==
+  0x3d0: __got
+  0x3e0: __DATA
+  0x420: __la_symbol_ptr
+  0x430: __DATA
+  0x470: __mod_init_func
+  0x480: __DATA
+  0x4c0: __const
+  0x4d0: __DATA
+  0x510: __cfstring
+  0x520: __DATA
+  0x560: __objc_classlist__DATA
+  0x5b0: __objc_protolist__DATA
+  0x600: __objc_imageinfo__DATA
+  0x650: __objc_const
+  0x660: __DATA
+  0x6a0: __objc_selrefs
+  0x6b0: __DATA
+  0x6f0: __objc_classrefs__DATA
+  0x740: __objc_superrefs__DATA
+  0x790: __objc_ivar
+  0x7a0: __DATA
+  0x7e0: __objc_data
+  0x7f0: __DATA
+  0x830: __data
+  0x840: __DATA
+  0x880: __common
+  0x890: __DATA
+  0x8d0: __bss
+  0x8e0: __DATA
+  0x928: __LINKEDIT
+  0x980: @executable_path/Frameworks/Wine.framework/Wine
+  0xac0: /usr/lib/libobjc.A.dylib
+  0xaf8: /System/Library/Frameworks/Foundation.framework/Foundation
+  0xb50: /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+  0xbb0: /System/Library/Frameworks/UIKit.framework/UIKit
+  0xc00: /System/Library/Frameworks/QuartzCore.framework/QuartzCore
+  0xc58: /System/Library/Frameworks/Security.framework/Security
+  0xca8: /System/Library/Frameworks/Metal.framework/Metal
+  0xcf8: /System/Library/Frameworks/MetalKit.framework/MetalKit
+  0xd48: /System/Library/Frameworks/CoreText.framework/CoreText
+  0xd98: /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+  0xdf0: /System/Library/Frameworks/Accelerate.framework/Accelerate
+  0xe48: /usr/lib/libz.1.dylib
+  0xe78: /usr/lib/libc++.1.dylib
+  0xea8: /usr/lib/libSystem.B.dylib
+
+== activate @ 0x122bdb ==
+  0x1225b4: settings->ColumnsCount == table->ColumnsCount && settings->ColumnsCountMax >= settings->ColumnsCount
+  0x122619: Table
+  0x12261f: TableGcCompactTransientBuffers
+  0x12263e: table->MemoryCompacted == false
+  0x122662: GetColumnOffset
+  0x122672: column_index < columns->Columns.Size
+  0x122697: SetColumnOffset
+  0x1226a7: columns != __null
+  0x1226b9: EndColumns
+  0x1226c4: TableSetupColumnFlags
+  0x1226da: ImIsPowerOfTwo(flags & ImGuiTableColumnFlags_WidthMask_)
+  0x122713: it >= Data && it < DataEnd
+  0x12272e: TableGetColumnAvailSortDirection
+  0x12274f: n < column->SortDirectionsAvailCount
+  0x122774: 0x%08X,%d
+  0x12277e: RefScale=%f
+  0x12278a: Column %d%n
+  0x122796: UserID=0x%08X%n
+  0x1227a6: Width=%d%n
+  0x1227b1: Weight=%f%n
+  0x1227bd: Visible=%d%n
+  0x1227ca: Order=%d%n
+  0x1227d5: Sort=%d%c%n
+  0x1227e1: [%s][0x%08X,%d]
+  0x1227f2: RefScale=%g
+  0x1227ff: Column %-2d
+  0x12280b:  UserID=%08X
+  0x122818:  Weight=%.4f
+  0x122825:  Width=%d
+  0x12282f:  Visible=%d
+  0x12283b:  Order=%d
+  0x122845:  Sort=%d%c
+  0x122854: GetDraggedColumnOffset
+  0x12286b: column_index > 0
+  0x12287c: g.ActiveId == columns->ID + ImGuiID(column_index)
+  0x1228ae: GetIndex
+  0x1228b7: p >= Buf.Data && p < Buf.Data + Buf.Size
+  0x1228e0: ButtonBehavior
+  0x1228ef: imgui_widgets.cpp
+  0x122905: InvisibleButton
+  0x122915: size_arg.x != 0.0f && size_arg.y != 0.0f
+  0x12293e: #SCROLLX
+  0x122947: #SCROLLY
+  0x122950: GetWindowScrollbarRect
+  0x122967: scrollbar_size > 0.0f
+  0x12297d: ScrollbarEx
+  0x122989: ImMax(size_contents_v, size_visible_v) > 0.0f
+  0x1229b7: SeparatorEx
+  0x1229c3: ImIsPowerOfTwo(flags & (ImGuiSeparatorFlags_Horizontal | ImGuiSeparatorFlags_Vertical))
+  0x122a1b: thickness > 0.0f
+  0x122a2f: --------------------------------
+  0x122a51: BeginCombo
+  0x122a5c: (flags & (ImGuiComboFlags_NoArrowButton | ImGuiComboFlags_NoPreview)) != (ImGuiComboFlags_NoArrowButton | ImGuiComboFlags_NoPreview)
+  0x122ae1: (flags & (ImGuiComboFlags_NoPreview | (ImGuiComboFlags)ImGuiComboFlags_CustomPreview)) == 0
+  0x122b3d: ##ComboPopup
+  0x122b4a: preview_value == __null || preview_value[0] == 0
+  0x122b7f: BeginComboPopup
+  0x122b8f: ImIsPowerOfTwo(flags & ImGuiComboFlags_HeightMask_)
+  0x122bc3: ##Combo_%02d
+  0x122bd0: InputTextDeactivateHook
+  0x122be8: state->TextA.Data != 0
+  0x122bff: state->TextA[state->TextLen] == 0
+  0x122c21: TreePop
+  0x122c29: data->ID == window->IDStack.back()
+  0x122c4c: window->IDStack.Size > 1
+  0x122c65: EndBoxSelect
+  0x122c72: bs->IsActive
+  0x122c7f: EndMultiSelect() FocusScope mismatch!
+  0x122ca5: EndMultiSelect
+  0x122cb4: (ms->FocusScopeId == g.CurrentFocusScopeId) && "EndMultiSelect() FocusScope mismatch!"
+  0x122d0b: g.CurrentMultiSelect != __null && storage->Window == g.CurrentWindow
+  0x122d50: g.MultiSelectTempDataStacked > 0 && &g.MultiSelectTempData[g.MultiSelectTempDataStacked - 1] == g.CurrentMultiSelect
+  0x122dc5: [selection] EndMultiSelect: Reset RangeSrcItem.
+  0x122df6: [selection] EndMultiSelect: Reset NavIdItem.
+  0x122e24: ms->Flags & ImGuiMultiSelectFlags_ScopeWindow
+  0x122e52: MultiSelectItemHeader
+  0x122e68: g.NextItemData.FocusScopeId == g.CurrentFocusScopeId && "Forgot to call SetNextItemSelectionUserData() prior to item, required in BeginMultiSelect()/EndMultiSelect() scope"
+  0x122f15: id != 0 && (ms->KeyMods & ImGuiMod_Shift) != 0
+  0x122f44: storage->RangeSrcItem != ((ImGuiSelectionUserData)-1) && storage->RangeSelected != -1
+  0x122f9a: Mismatched BeginTabBar()/EndTabBar()!
+  0x122fc0: EndTabBar
+  0x122fca: (tab_bar != __null) && "Mismatched BeginTabBar()/EndTabBar()!"
+  0x123009: TabBarGetTabName
+  0x12301a: tab->NameOffset < tab_bar->TabsNames.Buf.Size
+  0x123048: MouseButtonToKey
+  0x123059: BoxSelectScrollWithMouseDrag
+  0x123076: bs->Window == window
+  0x12308b: [selection] %s: Request: SetAll %d (= %s)
+  0x1230b6: SelectAll
+  0x1230c0: [selection] %s: Request: SetRange %lld..%lld (0x%llX..0x%llX) = %d (dir %d)
+  0x12310d: TabBarLayout
+  0x12311a: tab->LastFrameVisible >= tab_bar->PrevFrameVisible
+  0x123159: imgui_impl_metal
+  0x12316a: ImGui_ImplMetal_NewFrame
+  0x123183: imgui_impl_metal.mm
+  0x123197: g_sharedMetalContext != nullptr && "No Metal context. Did you call ImGui_ImplMetal_Init() ?"
+
+== activate @ 0x125ff1 ==
+  0x124f80: T^{ImGuiContext=BB{ImGuiIO=ii{ImVec2=ff}ff**^v^{ImFontAtlas}fB^{ImFont}{ImVec2=ff}BBBBBBBBBBBBBBBBBffffffBBBBBBBBBB**^v^v^vBBBBBBBfiiii{ImVec2=ff}^{ImGuiContext}{ImVec2=ff}[5B]ffiBBBBi[154{ImGuiKeyDat
+  0x12651c: numberWithInteger:
+  0x12652f: setValue:forKey:
+  0x126540: CGImage
+  0x126548: initWithRenderPassDescriptor:
+  0x126566: setFramebufferDescriptor:
+  0x126580: renderDrawData:commandBuffer:commandEncoder:
+  0x1265ad: makeFontTextureWithDevice:
+  0x1265c8: fontTexture
+
+== activate @ 0x22237c3 ==
+  0x2222753: ^{ImGuiContext=BB{ImGuiIO=ii{ImVec2=ff}ff**^v^{ImFontAtlas}fB^{ImFont}{ImVec2=ff}BBBBBBBBBBBBBBBBBffffffBBBBBBBBBB**^v^v^vBBBBBBBfiiii{ImVec2=ff}^{ImGuiContext}{ImVec2=ff}[5B]ffiBBBBi[154{ImGuiKeyData
+  0x2223ce5: v24@0:8^{ImGuiContext=BB{ImGuiIO=ii{ImVec2=ff}ff**^v^{ImFontAtlas}fB^{ImFont}{ImVec2=ff}BBBBBBBBBBBBBBBBBffffffBBBBBBBBBB**^v^v^vBBBBBBBfiiii{ImVec2=ff}^{ImGuiContext}{ImVec2=ff}[5B]ffiBBBBi[154{ImGui
+
+candidate labels written: 2048

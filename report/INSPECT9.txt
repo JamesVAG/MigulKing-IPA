@@ -1,0 +1,31 @@
+binary: 36190832 bytes
+
+== e1d0 @0x8288 (before URLWithString) ==
+  addr 0x127418 len 52 seed_off 0x38 seed 0x903d378556a84e79
+  bytes: 68747470733a2f2f77696e652e666c756f726974652e696e666f2f6170692f736f6674776172652f617574682f6d6f6e69746500
+  ascii: 'https://wine.fluorite.info/api/software/auth/monite\x00'
+
+== e4f4 @0x8d2c ==
+  addr 0x1274b0 len 11 seed_off 0x10 seed 0x8988229b78d29429
+  bytes: 6f735f76657273696f6e00
+  ascii: 'os_version\x00'
+
+== e470 @0x8db0 ==
+  addr 0x127070 len 7 seed_off 0x8 seed 0x2211599b69d204c7
+  bytes: 726567696f6e00
+  ascii: 'region\x00'
+
+== e2e0 @0x8f34 ==
+  addr 0x127080 len 5 seed_off 0x8 seed 0x803d0d765b8168b1
+  bytes: 504f535400
+  ascii: 'POST\x00'
+
+== e57c @0x8fb0 ==
+  addr 0x1274c8 len 17 seed_off 0x18 seed 0x6302f82a8cd539e3
+  bytes: 6170706c69636174696f6e2f6a736f6e00
+  ascii: 'application/json\x00'
+
+== e604 @0x9000 ==
+  addr 0x1274e8 len 13 seed_off 0x10 seed 0x5a17f4d1826a7fb7
+  bytes: 436f6e74656e742d5479706500
+  ascii: 'Content-Type\x00'

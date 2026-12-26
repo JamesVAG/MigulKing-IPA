@@ -1,0 +1,176 @@
+== ZIP entries == 19
+       14451 Payload/External.app/AppIcon76x76@2x~ipad.png
+     1345924 Payload/External.app/icon.png
+        6516 Payload/External.app/_CodeSignature/CodeResources
+      270620 Payload/External.app/AppIcon1024x1024.png
+     1345924 Payload/External.app/icon@2x.png
+          61 Payload/External.app/SignedByEsign
+        6002 Payload/External.app/AppIcon20x20@3x.png
+        1808 Payload/External.app/Info.plist
+       16188 Payload/External.app/AppIcon83.5x83.5@2x~ipad.png
+        4757 Payload/External.app/AppIcon20x20@2x.png
+    11006784 Payload/External.app/External
+     1345924 Payload/External.app/icon@3x.png
+       17742 Payload/External.app/AppIcon60x60@3x.png
+        7961 Payload/External.app/AppIcon29x29@3x.png
+       19668 Payload/External.app/embedded.mobileprovision
+        7409 Payload/External.app/AppIcon40x40@2x.png
+       11010 Payload/External.app/AppIcon40x40@3x.png
+        5862 Payload/External.app/AppIcon29x29@2x.png
+       11010 Payload/External.app/AppIcon60x60@2x.png
+
+== plists ==
+  Payload/External.app/Info.plist {'CFBundleIdentifier': 'com.apple.mobile.MobileHouseArrest', 'CFBundleName': 'OG-ASSEMBLE', 'CFBundleDisplayName': 'OG-ASSEMBLE', 'CFBundleShortVersionString': '5.6', 'CFBundleVersion': '94', 'CFBundleExecutable': 'External', 'MinimumOSVersion': '10.0', 'UIFileSharingEnabled': True, 'LSSupportsOpeningDocumentsInPlace': True, 'UIDeviceFamily': [1, 2]}
+
+== macho binaries ==
+  Payload/External.app/External size 11006784 magic 0xfeedfacf libs ['/System/Library/Frameworks/UIKit.framework/UIKit', '/System/Library/Frameworks/Foundation.framework/Foundation', '/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation', '/usr/lib/libobjc.A.dylib', '/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics', '/System/Library/Frameworks/QuartzCore.framework/QuartzCore', '/System/Library/Frameworks/AVFoundation.framework/AVFoundation', '/System/Library/Frameworks/AVFAudio.framework/AVFAudio', '/System/Library/Frameworks/CoreMedia.framework/CoreMedia', '/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration', '/System/Library/Frameworks/CFNetwork.framework/CFNetwork', '/System/Library/Frameworks/Security.framework/Security', '/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication', '/System/Library/Frameworks/UniformTypeIdentifiers.framework/UniformTypeIdentifiers', '/usr/lib/libz.1.dylib', '/usr/lib/libSystem.B.dylib']
+    strings 8000 keywords 497
+      | /usr/lib/libobjc.A.dylib
+      | /System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication
+      | /usr/lib/libz.1.dylib
+      | /usr/lib/libSystem.B.dylib
+      | mainBundle
+      | CFBundleVersion
+      | CFBundleShortVersionString
+      | whitespaceAndNewlineCharacterSet
+      | downloadModDetailed:key:hwid:completion:
+      | downloadAndCachePayload:key:hwid:outData:outHeaders:outError:
+      | containerRootForBundle:
+      | documentsPathForBundle:
+      | activateMCMAccessForBundle:
+      | getHWID
+      | downloadAndCachePayload:key:hwid:outData:outError:
+      | accessReportForBundle:targetPath:
+      | inject
+      | inject_payload
+      | patch
+      | patch_bytes
+      | [ENGINE] MCM container access activated
+      | https://xenonkeys.sauravthapa601.workers.dev
+      | [ENGINE] signing identity mismatch: enable Match provisioning identifier in the signer / re-sign with bundle id matching the profile App ID
+      | Injection failed
+      | sandbox extension activation failed
+      | MCM object contained no sandbox token
+      | /usr/lib/system/libsystem_containermanager.dylib
+      | container_copy_sandbox_token
+      | container_object_sandbox_extension_activate
+      | activated
+      | setTokenPresent:
+      | tokenPresent
+      | setActivated:
+      | activate:
+      | _activation
+      | _tokenPresent
+      | _activated
+      | TB,N,V_tokenPresent
+      | TB,N,V_activated
+      | DEVICE PERMANENTLY BLACKLISTED.
+      | LeaseToken
+      | LeaseExpiresAt
+      | LicenseValid
+      | Tampering / cracking / IPA modification detected
+      | DYLIB
+      | [SECURITY] TAMPER detected: %@ - reporting device for permanent blacklist
+      | device
+      | device_name
+      | license_key
+      | ipa_tamper
+      | dylib_tamper
+      | suspicious_dylibs
+      | CFBundleDisplayName
+      | bundle_id
+      | [GUARD] server unreachable
+      | [GUARD] server flags this device: %@
+      | /Library/MobileSubstrate/MobileSubstrate.dylib
+      | /Library/MobileSubstrate/DynamicLibraries
+      | /var/lib/dpkg/info/mobilesubstrate.md5sums
+      | /usr/lib/libjailbreak.dylib
+      | /usr/lib/TweakInject.dylib
+      | substrate
+      | ellekit
+      | guardProofForHwid:key:event:tampered:
+      | currentDevice
+      | bundleIdentifier
+      | respondsToSelector:
+      | lastServerStatus
+      | lastServerMessage
+      | HWIDManager
+      | LicenseActivatedAt
+      | LicenseProduct
+      | LicenseExpiry
+      | Server required
+      | activationDate
+      | bundledConfig
+      | LicenseCore
+      | LiveSessionExpired
+      | LicensedFeatures
+      | LicenseRemaining
+      | LicenseSyncedAt
+      | BoundHWID
+      | [SECURITY] session seal / device binding mismatch - local session cleared
+      | LicenseIsTrial
+      | EXPIRED
+      | No license key
+      | [LIVE] offline and lease expired - locking features
+      | License no longer valid
+      | expires_at
+      | server_time
+      | ServerTimeAtAuth
+      | lease_expires_at
+      | LicensedProducts
+      | LicenseMessage
+      | DownloadToken
+      | setServerValidated:
+      | setLicensedFeatures:
+      | setExpiresAt:
+      | expiresAt
+      | sessionSealWithKey:hwid:valid:expiry:features:
+      | leaseActive
+      | leaseExpiresAt
+      | setLeaseActive:
+      | setLeaseExpiresAt:
+      | serverRejected
+      | serverValidated
+      | licensedFeatures
+      | applyAuthPayload:
+      | authKey:hwid:completion:
+      | isFeatureLicensed:
+      | _leaseActive
+      | _serverValidated
+      | _expiresAt
+      | _licensedFeatures
+      | _leaseExpiresAt
+      | TB,N,V_serverValidated
+      | T@"NSDate",&,N,V_expiresAt
+      | T@"NSArray",&,N,V_licensedFeatures
+      | TB,N,V_leaseActive
+      | T@"NSDate",&,N,V_leaseExpiresAt
+      | com.dts.freefireth
+      | MCM lease activated for %@
+      | No bundle id configured
+      | Game container not found (is Free Fire installed and launched once?)
+      | Free Fire container not found for %@
+      | bundle
+      | containerRootForBundleUnsafe:
+      | persistedContainerForBundle:
+      | rememberContainer:forBundle:
+      | cachedContainerForBundle:
+      | quickLookupBundle:
+      | gameBundleCandidates
+      | fullLookupBundle:
+      | quickContainerRootForBundle:
+      | diagnosticsForBundle:
+      | Device Storage
+      | [MCMFilza] disabled: signed code identifier %@ must be %@ (bundle=%@)
+      | systemgroup.com.apple.icloud.findmydevice.managed
+      | [MCMFilza] ready root=%@ active_leases=%lu entries=%@ list_error=%@
+      | MCM activation failed
+
+== url strings anywhere ==
+  http://www.apple.com/DTDs/PropertyList-1.0.dtd  <- Payload/External.app/_CodeSignature/CodeResources
+  https://esign.yyyue.xyz  <- Payload/External.app/SignedByEsign
+  http://ocsp.apple.com/ocsp03-aipca070/U  <- Payload/External.app/embedded.mobileprovision
+  http://crl.apple.com/aipca.crl0  <- Payload/External.app/embedded.mobileprovision
+  http://ocsp.apple.com/ocsp03-applerootca0.U  <- Payload/External.app/embedded.mobileprovision
+  http://crl.apple.com/root.crl0  <- Payload/External.app/embedded.mobileprovision
+  https://www.apple.com/appleca/0Ã+0¶³Reliance  <- Payload/External.app/embedded.mobileprovision

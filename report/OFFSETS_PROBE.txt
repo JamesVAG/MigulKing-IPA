@@ -1,0 +1,155 @@
+ipa: FreeFire-Vanguardia.ipa 1114991529
+  member Payload/FreeFire.app/Frameworks/UnityFramework.framework/UnityFramework 203761504
+  member Payload/FreeFire.app/FreeFire 67344
+  member Payload/FreeFire.app/Data/Managed/ 0
+  member Payload/FreeFire.app/Data/Managed/Resources/ 0
+  member Payload/FreeFire.app/Data/Managed/Resources/mscorlib.dll-resources.dat 337563
+  member Payload/FreeFire.app/Data/Managed/mono/ 0
+  member Payload/FreeFire.app/Data/Managed/mono/4.0/ 0
+  member Payload/FreeFire.app/Data/Managed/mono/4.0/machine.config 33598
+  member Payload/FreeFire.app/Data/Managed/Metadata/ 0
+  member Payload/FreeFire.app/Data/Managed/Metadata/global-metadata.dat 58856920
+  metadata Payload/FreeFire.app/Data/Managed/Metadata/global-metadata.dat size 58856920 magic 0xfab11baf version 31
+  header: 4205910959 31 256 405952 406208 1613652 2019860 16828712 18848572 3672 18852244 481100 19333344 13711520 33044864 160200 33205064 2844924 36049992 3757236 39807228 303912 40111140 3426348
+  UnityFramework size 203761504
+  mach magic 0xfeedfacf size 203761504
+  nsyms 13222 strsize 571256
+   sym _il2cpp_init = 0xa016094
+   sym _il2cpp_init_utf16 = 0xa0160c8
+  total wanted 2; matching names 379
+   m _APMDatabaseRawEventsMetadataMaxCount = 0xa3b0db0
+   m _APMPEModuleAppMetadata = 0xb09dc90
+   m _APMPEModuleRegisterCallback = 0xb09dc80
+   m _FIRCLSCompactUnwindComputeRegisters = 0xde3bc
+   m _FIRCLSContextRecordMetadata = 0xc21bc
+   m _FIRCLSDwarfCompareRegisters = 0xc6328
+   m _FIRCLSDwarfGetSavedRegister = 0xc6184
+   m _FIRCLSDwarfUnwindAssignRegisters = 0xc5fd4
+   m _FIRCLSDwarfUnwindComputeRegisters = 0xc5dc0
+   m _FIRCLSDwarfUnwindGetRegisterValue = 0xde450
+   m _FIRCLSDwarfUnwindSetRegisterValue = 0xde5a4
+   m _FIRCLSReportMetadataFile = 0xb099258
+   m _FIRCLSThreadContextGetLinkRegister = 0xddcb8
+   m _FIRCLSThreadContextSetLinkRegister = 0xddcd4
+   m _FIRMessagingTokenRegisterServer = 0x107e68
+   m _Firebase_App_CSharp_FirebaseApp_RegisterLibrariesInternal = 0x99fd2d0
+   m _GULLoggerRegisterVersion = 0x1d5fa4
+   m _OBJC_CLASS_$_AFSDKRCMetadata = 0xb61c130
+   m _OBJC_CLASS_$_APMAppMetadata = 0xb61fc68
+   m _OBJC_CLASS_$_APMPRegisterCallbackNativeFunctionValue = 0xb622198
+   m _OBJC_CLASS_$_FBSDKGraphRequestMetadata = 0xb635988
+   m _OBJC_CLASS_$_FBSDKMetadataIndexer = 0xb636040
+   m _OBJC_CLASS_$_GDTCORMetricsMetadata = 0xb622e68
+   m _OBJC_CLASS_$_GDTCORStorageMetadata = 0xb623048
+   m _OBJC_CLASS_$_HeMetadataModel = 0xb629638
+   m _OBJC_CLASS_$_MetadataModel = 0xb629228
+   m _OBJC_CLASS_$_TWTRSETweetURLAttachmentMetadata = 0xb633a48
+   m _OBJC_CLASS_$_TWTRVideoMetaData = 0xb631d38
+   m _OBJC_CLASS_$_TWTRVideoMetaDataVariant = 0xb631ce8
+   m _OBJC_CLASS_$_UnityPLCrashReportRegisterInfo = 0xb628148
+   m _OBJC_CLASS_$_UnityPLCrashReportUserMetadata = 0xb628008
+   m _OBJC_IVAR_$_AFSDKSKAdNetworkBaseImpl.registerSel = 0xb6155c0
+   m _OBJC_METACLASS_$_AFSDKRCMetadata = 0xb61c158
+   m _OBJC_METACLASS_$_APMAppMetadata = 0xb61fc90
+   m _OBJC_METACLASS_$_APMPRegisterCallbackNativeFunctionValue = 0xb6221c0
+   m _OBJC_METACLASS_$_FBSDKGraphRequestMetadata = 0xb6359b0
+   m _OBJC_METACLASS_$_FBSDKMetadataIndexer = 0xb636018
+   m _OBJC_METACLASS_$_GDTCORMetricsMetadata = 0xb622e90
+   m _OBJC_METACLASS_$_GDTCORStorageMetadata = 0xb623070
+   m _OBJC_METACLASS_$_HeMetadataModel = 0xb629610
+   m _OBJC_METACLASS_$_MetadataModel = 0xb629200
+   m _OBJC_METACLASS_$_TWTRSETweetURLAttachmentMetadata = 0xb633a70
+   m _OBJC_METACLASS_$_TWTRVideoMetaData = 0xb631d60
+   m _OBJC_METACLASS_$_TWTRVideoMetaDataVariant = 0xb631d10
+   m _OBJC_METACLASS_$_UnityPLCrashReportRegisterInfo = 0xb628170
+   m _OBJC_METACLASS_$_UnityPLCrashReportUserMetadata = 0xb628030
+   m _SWIGRegisterExceptionArgumentCallbacks_AppUtil = 0x99f5038
+   m _SWIGRegisterExceptionArgumentCallbacks_CrashlyticsInternal = 0x98ab30c
+   m _SWIGRegisterExceptionArgumentCallbacks_FirebaseAnalytics = 0x9a87ffc
+   m _SWIGRegisterExceptionArgumentCallbacks_FirebaseMessaging = 0x985a4ac
+   m _SWIGRegisterExceptionCallbacks_AppUtil = 0x99f4f94
+   m _SWIGRegisterExceptionCallbacks_CrashlyticsInternal = 0x98ab268
+   m _SWIGRegisterExceptionCallbacks_FirebaseAnalytics = 0x9a87f58
+   m _SWIGRegisterExceptionCallbacks_FirebaseMessaging = 0x985a408
+   m _SWIGRegisterStringCallback_AppUtil = 0x99f5070
+   m _SWIGRegisterStringCallback_CrashlyticsInternal = 0x98ab344
+   m _SWIGRegisterStringCallback_FirebaseAnalytics = 0x9a88034
+   m _SWIGRegisterStringCallback_FirebaseMessaging = 0x985a4e4
+   m _TWTRAPIConstantsStatusFieldMetadata = 0xb45b460
+   m _UnitySceneRegisterURLHandler = 0x57b8c
+   m _UnitySceneUnregisterURLHandler = 0x57c40
+   m _Unityplcrash__crash_report__thread__register_value__descriptor = 0xb109328
+   m _Unityplcrash__crash_report__thread__register_value__init = 0x13a81d8
+   m _Unityplcrash_async_cfe_entry_register_count = 0x13aca80
+   m _Unityplcrash_async_cfe_entry_register_list = 0x13aca88
+   m _Unityplcrash_async_cfe_entry_return_address_register = 0x13aca78
+   m _Unityplcrash_async_cfe_register_decode = 0x13ac2d4
+   m _Unityplcrash_async_cfe_register_encode = 0x13ac188
+   m __ZN11flatbuffers6Parser13ParseMetaDataEPNS_11SymbolTableINS_5ValueEEE = 0x99aa5f0
+   m __ZN2GG10GGPlatform13GGRegisterPayEv = 0x9b34420
+   m __ZN2GG10GGPlatform14GGPushRegisterEPhiS1_S1_ = 0x9b3c5a0
+   m __ZN2GG10GGPlatform15GGUnRegisterPayEv = 0x9b34520
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIjiE12set_registerEjNS1_28plcrash_dwarf_cfa_reg_rule_tEj = 0x13b2104
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIjiE15remove_registerEj = 0x13b2278
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIjiE16set_cfa_registerEjj = 0x13b2340
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIjiE17get_register_ruleEjPNS1_28plcrash_dwarf_cfa_reg_rule_tEPj = 0x13b21f0
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIjiE18get_register_countEv = 0x13b2330
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIjiE23set_cfa_register_signedEji = 0x13b235c
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIyxE12set_registerEjNS1_28plcrash_dwarf_cfa_reg_rule_tEy = 0x13b2568
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIyxE15remove_registerEj = 0x13b26d4
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIyxE16set_cfa_registerEjy = 0x13b279c
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIyxE17get_register_ruleEjPNS1_28plcrash_dwarf_cfa_reg_rule_tEPy = 0x13b264c
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIyxE18get_register_countEv = 0x13b278c
+   m __ZN7plcrash5Unity5async15dwarf_cfa_stateIyxE23set_cfa_register_signedEjx = 0x13b27bc
+   m __ZN8firebase10app_common15LibraryRegistry15RegisterLibraryEPKcS3_ = 0x9977354
+   m __ZN8firebase10app_common15LibraryRegistry25IsCommonLibraryRegisteredEv = 0x99778c4
+   m __ZN8firebase10app_common15LibraryRegistry26SetCommonLibraryRegisteredEv = 0x9977918
+   m __ZN8firebase10app_common15RegisterLibraryEPKcS2_ = 0x99772a0
+   m __ZN8firebase10app_common16RegisterSdkUsageEPv = 0x9977800
+   m __ZN8firebase10app_common30RegisterLibrariesFromUserAgentEPKc = 0x99775bc
+   m __ZN8firebase15CleanupNotifier13RegisterOwnerEPS0_Pv = 0x99876a0
+   m __ZN8firebase15CleanupNotifier13RegisterOwnerEPv = 0x99767d4
+   m __ZN8firebase15CleanupNotifier14RegisterObjectEPvPFvS1_E = 0x998730c
+   m __ZN8firebase15CleanupNotifier15UnregisterOwnerENSt3__114__map_iteratorINS1_15__tree_iteratorINS1_12__value_typeIPvPS0_EEPNS1_11__tree_nodeIS7_S5_EElEEEE = 0x99877dc
+   m __ZN8firebase15CleanupNotifier15UnregisterOwnerEPS0_Pv = 0x99875b4
+   m __ZN8firebase15CleanupNotifier16UnregisterObjectEPv = 0x99874d8
+   m __ZN8firebase15CleanupNotifier19UnregisterAllOwnersEv = 0x99871e4
+   m __ZN8firebase20TypedCleanupNotifierINS_10FutureBaseEE14RegisterObjectEPS1_PFvS3_E = 0x998a894
+   m __ZN8firebase20TypedCleanupNotifierINS_10FutureBaseEE16UnregisterObjectEPS1_ = 0x998a91c
+   m __ZN8firebase20TypedCleanupNotifierINS_12FutureHandleEE14RegisterObjectEPS1_PFvS3_E = 0x998bdb4
+   m __ZN8firebase20TypedCleanupNotifierINS_12FutureHandleEE16UnregisterObjectEPS1_ = 0x998be80
+   m __ZN8firebase26ReferenceCountedFutureImpl24RegisterFutureForCleanupEPNS_10FutureBaseE = 0x998a85c
+   m __ZN8firebase26ReferenceCountedFutureImpl26UnregisterFutureForCleanupEPNS_10FutureBaseE = 0x998a8ec
+   m __ZN8firebase3App15RegisterLibraryEPKcS2_Pv = 0x999876c
+   m __ZN8firebase6detail18RegisterForCleanupEPNS0_18FutureApiInterfaceEPNS_10FutureBaseE = 0x9855844
+   m __ZN8firebase6detail20UnregisterForCleanupEPNS0_18FutureApiInterfaceEPNS_10FutureBaseE = 0x98515b0
+   m __ZN8firebase7invites8internal17InvitesIosStartup10UnregisterEv = 0x999fe50
+   m __ZN8firebase7invites8internal17InvitesIosStartup8RegisterEv = 0x999fc6c
+   m __ZN8firebase9analytics8internal36RegisterTerminateOnDefaultAppDestroyEv = 0x9a8463c
+   m __ZN8firebase9analytics8internal38UnregisterTerminateOnDefaultAppDestroyEv = 0x9a846ec
+   m __ZN8firebase9messaging8internal36RegisterTerminateOnDefaultAppDestroyEv = 0x9847d70
+   m __ZN8firebase9messaging8internal38UnregisterTerminateOnDefaultAppDestroyEv = 0x9847e18
+   m _il2cpp_add_internal_call = 0xa0168ac
+   m _il2cpp_alloc = 0xa0168b4
+   m _il2cpp_allocation_granularity = 0xa0171e8
+   m _il2cpp_array_class_get = 0xa0168bc
+   m _il2cpp_array_element_size = 0xa0168d8
+   m _il2cpp_array_get_byte_length = 0xa0168c4
+   m _il2cpp_array_length = 0xa0168c0
+   m _il2cpp_array_new = 0xa0168c8
+   seg __TEXT 0x0 0xb08c000 0x0 0xb08c000
+   seg __DATA_CONST 0xb08c000 0x458000 0xb08c000 0x458000
+   seg __DATA 0xb4e4000 0xd68000 0xb4e4000 0x924000
+   seg __TEXT2 0xc24c000 0x4000 0xbe08000 0x4000
+   seg __DATA2 0xc250000 0x4000 0xbe0c000 0x4000
+   seg __LINKEDIT 0xc254000 0x444000 0xbe10000 0x442760
+   str Assembly-CSharp.dll hits ['0xae11ceb'] va ['0xae11ceb']
+     ptr refs ['0xb14aad8']
+   str mscorlib.dll hits ['0xad67662'] va ['0xad67662']
+     ptr refs ['0xb3cf668', '0xb673618']
+   str UnityEngine.CoreModule.dll hits ['0xad30f42'] va ['0xad30f42']
+     ptr refs ['0xb3d8058']
+  FreeFire size 67344
+  mach magic 0xfeedfacf size 67344
+  nsyms 13 strsize 296
+  total wanted 0; matching names 0

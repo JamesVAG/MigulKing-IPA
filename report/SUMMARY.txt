@@ -1,0 +1,121 @@
+== ipa ==
+sha256: db0e9c2babade7c1eb108df9d5d8e9869f6c598d2be00e9d5acd361a5b4176a3
+size: 1118536464 bytes
+app: FreeFire.app
+
+== bundle identity ==
+CFBundleIdentifier: com.dts.freefireth
+CFBundleName: Free Fire
+CFBundleDisplayName: Free Fire
+CFBundleExecutable: FreeFire
+CFBundleShortVersionString: 1.135.1
+CFBundleVersion: 2019121487
+MinimumOSVersion: 15.0
+Info.plist keys: 88
+
+== top-level bundle entries ==
+  AppIcon-179575372660x60@2x.png
+  AppIcon-179575372676x76@2x~ipad.png
+  Assets.car
+  BeeTalkSDK.bundle/
+  Data/
+  Frameworks/
+  FreeFire
+  GoogleService-Info.plist
+  GoogleSignIn.bundle/
+  Info.plist
+  LaunchScreen-iPad.storyboardc/
+  LaunchScreen-iPhone.storyboardc/
+  LineSDK.bundle/
+  PkgInfo
+  TwitterKitResources.bundle/
+  VKCaptchaSDKResources.bundle/
+  VKID-Core-Resources.bundle/
+  VKID-Resources.bundle/
+  _CodeSignature/
+  fflogo.wav
+  wine.zip
+
+== images (rel [arch] cryptid | non-system loads) ==
+Frameworks/DataDomeSDK.framework/DataDomeSDK [thin] cryptid=0 custom_loads=17
+    weak -> @rpath/libswiftAVFoundation.dylib
+    load -> @rpath/libswiftCore.dylib
+    weak -> @rpath/libswiftCoreAudio.dylib
+    load -> @rpath/libswiftCoreFoundation.dylib
+    weak -> @rpath/libswiftCoreImage.dylib
+    weak -> @rpath/libswiftCoreMedia.dylib
+    weak -> @rpath/libswiftDarwin.dylib
+    load -> @rpath/libswiftDispatch.dylib
+    weak -> @rpath/libswiftMetal.dylib
+    load -> @rpath/libswiftObjectiveC.dylib
+    weak -> @rpath/libswiftQuartzCore.dylib
+    weak -> @rpath/libswiftUIKit.dylib
+    weak -> @rpath/libswift_Concurrency.dylib
+    load -> @rpath/libswiftos.dylib
+    weak -> @rpath/libswiftsimd.dylib
+    load -> @rpath/libswiftCoreGraphics.dylib
+    load -> @rpath/libswiftFoundation.dylib
+    rpath -> /usr/lib/swift
+    rpath -> @executable_path/Frameworks
+    rpath -> @loader_path/Frameworks
+Frameworks/UnityFramework.framework/UnityFramework [thin] cryptid=0 custom_loads=2
+    load -> @rpath/DataDomeSDK.framework/DataDomeSDK
+    weak -> @rpath/libswift_Concurrency.dylib
+    rpath -> /usr/lib/swift
+    rpath -> @executable_path/Frameworks
+Frameworks/Wine.framework/Wine [thin] cryptid=0 custom_loads=0
+FreeFire [thin] cryptid=0 custom_loads=1
+    load -> @executable_path/Frameworks/Wine.framework/Wine
+    rpath -> /usr/lib/swift
+    rpath -> @executable_path/Frameworks
+
+== string scans ==
+Frameworks/Wine.framework/Wine: 3 urls -> Frameworks_Wine.framework_Wine.urls.txt
+Frameworks/Wine.framework/Wine: 260 keyword strings -> Frameworks_Wine.framework_Wine.keywords.txt
+
+== non-Apple bundle entries by extension ==
+  1428  <noext>
+  1406  .assets
+   298  .ress
+   123  .strings
+    77  .png
+    26  .plist
+    17  .xcprivacy
+    12  .pvr
+     8  .stringsdict
+     7  .json
+     5  .car
+     5  .nib
+     3  .ttf
+     2  .config
+     2  .dat
+     1  .5rq5qeyvvn9~2fqyormgz5m5jv8ng~3d
+     1  .8pviwwml564dgwwxjyxnisjtgbo~3d
+     1  .9sz8b0m6wjl5sgekilmw~2fzzfhyw~3d
+     1  .cfg
+     1  .dc~2b6snw~2f1qz~2filhxqfaz4adzldy~3d
+     1  .eejrhnomammn6g4cjh2vkpqylpm~3d
+     1  .f2emklsvxxd4ay2bcwkhh~2fdiy~2bo~3d
+     1  .fsxjfslk8fmwg8rtd4qthqfqcw8~3d
+     1  .gwre8~2bnnpfjy2b1bl1ja7lvxetw~3d
+     1  .kfuzvnfrkr98o7amzceqohudkzq~3d
+     1  .mom
+     1  .m~2fiebzdpvaqy7sxuhg~2blrbyx8ys~3d
+     1  .oqjt4eqp7nszrng1ayfo7cqck5e~3d
+     1  .resource
+     1  .sp4iagm5e~2b3a00up~2be16ea7samq~3d
+     1  .txt
+     1  .uhbmcvkbh3dqivosf1e4q7nlabw~3d
+     1  .uipvjgp6heaqnrkh~2bxqgy2xd~2fw8~3d
+     1  .v4y1nzu9x5qp3v59ke0nv0lswjm~3d
+     1  .vppesfs~2byisbvd2cxm2wb1cs1yu~3d
+     1  .wav
+     1  .whtonk5zc6stklvmvvwu4epn6kk~3d
+     1  .xxd2krdnj5c2es~2f3ufplzyvysus~3d
+     1  .zip
+     1  .ztzv6nvw95yev4xjvqvg4qxbvqa~3d
+
+== dylibs present ==
+
+== files named like the mod ==
+  none

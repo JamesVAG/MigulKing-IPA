@@ -1,0 +1,653 @@
+uf 203761504 meta 58856920
+magic 0xfab11baf version 31
+methods 342788 rem 0 stringTable 16828712
+images: 50
+types 44575 total method_count 342788 expected 342788
+covered: 342788 of 342788
+resolved: 71
+  R AimStartPosition = 0x5b8f52c (225039) inst COW.GamePlay.Player :: get_AimStartPostion
+  R ArmBoneLeft = 0x5cd9394 (228105) inst COW.GamePlay.Player :: get_ArmBoneLeft
+  R ArmBoneRight = 0x5cd9500 (228106) inst COW.GamePlay.Player :: get_ArmBoneRight
+  R AutoPickUpHelper_DoAutoPickUp = 0x68fdb04 (41621) inst COW.AutoPickUpHelper :: DoAutoPickUp
+  R BeforeCCTUpdate = 0x5b0d6a0 (224294) inst COW.GamePlay.Player :: COW.GamePlay.IPhysicalCharacter.BeforeCCTUpdate
+  R Camera_get_aspect = 0x8d425e4 (326582) inst UnityEngine.Camera :: get_aspect
+  R Camera_set_aspect = 0x8d42634 (326583) inst UnityEngine.Camera :: set_aspect
+  R ComponentGetTransform = 0x8d9aa20 (329268) inst UnityEngine.Component :: get_transform
+  R CurrentInGameUIScene = 0x5db5324 (38003) static COW.GameFacade :: CurrentInGameUIScene
+  R CurrentMatch = 0x5db7f50 (38048) static COW.GameFacade :: CurrentMatch
+  R FootBoneLeft = 0x5cd966c (228107) inst COW.GamePlay.Player :: get_FootBoneLeft
+  R FootBoneRight = 0x5cd97d8 (228108) inst COW.GamePlay.Player :: get_FootBoneRight
+  R GameObjectActiveInHierarchy = 0x8d9ce64 (329372) inst UnityEngine.GameObject :: get_activeInHierarchy
+  R GarenaResetGuest = 0x733f688 (290079) static GarenaMSDK.SDKBind :: GarenaMSDK_ResetGuest
+  R GetAimRotation = 0x5b09a1c (225025) inst COW.GamePlay.Player :: GetAimRotation
+  R GetCamera = 0x8d444b8 (326637) static UnityEngine.Camera :: get_main
+  R GetForward = 0x8daa85c (329772) inst UnityEngine.Transform :: get_forward
+  R GetGameObject = 0x5b40424 (224870) inst COW.GamePlay.Player :: GetGameObject
+  R GetHp = 0x5b93e38 (227442) inst COW.GamePlay.Player :: get_CurHP
+  R GetIsDieing = 0x5b03378 (224484) inst COW.GamePlay.Player :: get_IsDieing
+  R GetIsFiring = 0x5b05490 (225347) inst COW.GamePlay.Player :: IsFiring
+  R GetIsSighting = 0x5b0f4bc (227670) inst COW.GamePlay.Player :: get_IsSighting
+  R GetIsVisible = 0x5b21214 (224682) inst COW.GamePlay.Player :: IsVisible
+  R GetLocalPlayer = 0x5db5b98 (38052) static COW.GameFacade :: GetLocalPlayerOrObServer
+  R GetMaxHP = 0x5af5b4c (227444) inst COW.GamePlay.Player :: get_MaxHP
+  R GetPosition = 0x5bd035c (225453) inst COW.GamePlay.Player :: GetCameraTrackableEntityPosition
+  R GetWeaponOnHand1 = 0x5af9898 (224782) inst COW.GamePlay.Player :: GetWeaponOnHand
+  R GetWeaponSubType = 0x5bc07fc (225363) inst COW.GamePlay.Player :: GetWeaponSubType
+  R GetWeaponType = 0x5bc0748 (225362) inst COW.GamePlay.Player :: GetWeaponType
+  R HandBoneLeft = 0x5cd9944 (228109) inst COW.GamePlay.Player :: get_HandBoneLeft
+  R HandBoneRight = 0x5cd9ab0 (228110) inst COW.GamePlay.Player :: get_HandBoneRight
+  R HeadTF = 0x5bb5d34 (225266) inst COW.GamePlay.Player :: GetHeadTF
+  R HipTF = 0x5bb5ee4 (225267) inst COW.GamePlay.Player :: GetHipTF
+  R IsLocalPlayerAlive = 0x5f0e2dc (38665) inst COW.MatchGame :: IsLocalPlayerAlive
+  R LeftAnkleTF = 0x5bb632c (225269) inst COW.GamePlay.Player :: GetLeftAnkleTF
+  R LeftForeArmTF = 0x5b1b580 (224515) inst COW.GamePlay.Player :: get_LeftForeArmTF
+  R LeftHandTF = 0x5b1b378 (224514) inst COW.GamePlay.Player :: get_LeftHandTF
+  R LeftToeTF = 0x5bb6544 (225271) inst COW.GamePlay.Player :: GetLeftToeTF
+  R LegBoneLeft = 0x5cd90bc (228103) inst COW.GamePlay.Player :: get_LegBoneLeft
+  R LegBoneRight = 0x5cd9228 (228104) inst COW.GamePlay.Player :: get_LegBoneRight
+  R LocalPlayerUserID = 0x5db826c (38050) static COW.GameFacade :: GetLocalPlayerUserID
+  R Name = 0x5b15af4 (224380) inst COW.GamePlay.Player :: get_NickName
+  R NeckBone = 0x5cd9c1c (228111) inst COW.GamePlay.Player :: get_NeckBone
+  R PlayerAvatarInitialized = 0x5b1683c (224398) inst COW.GamePlay.Player :: get_IsAvatarInitialized
+  R PlayerFireColliders = 0x5b21a9c (224697) inst COW.GamePlay.Player :: get_FireColliders
+  R PlayerGetBadgeInfoInGame = 0x5b22728 (224717) inst COW.GamePlay.Player :: get_BadgeInfoInGame
+  R PlayerGetHeadCollider = 0x5b1a3a8 (224499) inst COW.GamePlay.Player :: get_HeadCollider
+  R PlayerIsFiring = 0x5b05490 (225347) inst COW.GamePlay.Player :: IsFiring
+  R PlayerIsInVehicle = 0x5b03640 (225442) inst COW.GamePlay.Player :: IsInVehicle
+  R PlayerReallyDead = 0x5b1dd60 (224589) inst COW.GamePlay.Player :: get_IsReallyDead
+  R PlayerUserID = 0x5b15580 (224356) inst COW.GamePlay.Player :: get_UserID
+  R RenderSettings_get_fog = 0x8d5d430 (327384) static UnityEngine.RenderSettings :: get_fog
+  R RenderSettings_get_fogDensity = 0x8d5d7d4 (327394) static UnityEngine.RenderSettings :: get_fogDensity
+  R RenderSettings_get_fogEndDist = 0x8d5d554 (327388) static UnityEngine.RenderSettings :: get_fogEndDistance
+  R RenderSettings_set_fog = 0x8d5d470 (327385) static UnityEngine.RenderSettings :: set_fog
+  R RenderSettings_set_fogDensity = 0x8d5d814 (327395) static UnityEngine.RenderSettings :: set_fogDensity
+  R RenderSettings_set_fogEndDist = 0x8d5d594 (327389) static UnityEngine.RenderSettings :: set_fogEndDistance
+  R ResetGuest = 0x7334e68 (289846) inst GarenaMSDK.GarenaMSDKMgr :: ResetGuest
+  R RightAnkleTF = 0x5bb6438 (225270) inst COW.GamePlay.Player :: GetRightAnkleTF
+  R RightForeArmTF = 0x5b1b684 (224516) inst COW.GamePlay.Player :: get_RightForeArmTF
+  R RightHandTF = 0x5b1b47c (224513) inst COW.GamePlay.Player :: get_RightHandTF
+  R RightToeTF = 0x5bb665c (225272) inst COW.GamePlay.Player :: GetRightToeTF
+  R RootTF = 0x5b1a104 (224497) inst COW.GamePlay.Player :: RootTF
+  R SetAim = 0x5b1c3e0 (224547) inst COW.GamePlay.Player :: SetAimRotation
+  R SpineTF = 0x5b13c70 (224646) inst COW.GamePlay.Player :: get_SpineBoneTransform
+  R TransformGetLocalRotation = 0x8daa400 (329776) inst UnityEngine.Transform :: get_localRotation
+  R TransformGetPosition = 0x8da9f3c (329760) inst UnityEngine.Transform :: get_position
+  R TransformGetRotation = 0x8daa22c (329774) inst UnityEngine.Transform :: get_rotation
+  R TransformSetLocalRotation = 0x8daa4d8 (329777) inst UnityEngine.Transform :: set_localRotation
+  R UnityFrameCount = 0x8da6f58 (329696) static UnityEngine.Time :: get_frameCount
+  R WorldToViewpoint = 0x8d43e38 (326627) inst UnityEngine.Camera :: WorldToViewportPoint
+ambiguous (gameplay/unity candidates):
+  A GetHeadPositions: total 1 pref 1
+      GetHeadPosition @Assembly-CSharp:COW.GamePlay.NetworkAIPawn pc0 0x69ce9f8 (261439)
+  A GetITransformNode: total 7 pref 4
+      GetTransformNode @Assembly-CSharp:COW.Gameplay.UGC.UGCV10UpToV11Adapter pc1 0x5971c10 (220394)
+      GetTransformNode @Assembly-CSharp:COW.GamePlay.Player pc1 0x5c260b4 (226314)
+      GetTransformNode @Assembly-CSharp:COW.GamePlay.Player pc1 0x5b3c1b8 (226316)
+      GetTransformNode @Assembly-CSharp:COW.GamePlay.Player pc2 0x5b3c12c (226317)
+  A GetIsLocalTeam: total 2 pref 1
+      IsLocalTeam @Assembly-CSharp:COW.UIHudCSLeaderboardItemController pc1 0x1cc07c8 (69547)
+      IsLocalTeam @Assembly-CSharp:COW.GamePlay.VerticleViewPlayer pc0 0x6e29b44 (274359)
+  A OnBtnDown: total 26 pref 4
+      OnBtnDown @Assembly-CSharp:COW.UIHudWeaponExpansionAbilityMeleeEnergyAttackController pc0 0x3a050f0 (142725)
+      OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudBRVehicleAutoDrive pc0 0x6ec5e80 (276105)
+      OnBtnDown @Assembly-CSharp:COW.UIHudCrouchController pc0 0x34a9368 (129942)
+      OnBtnDown @Assembly-CSharp:COW.UIHudButtonBaseController pc0 0x345a038 (129050)
+      OnBtnDown @Assembly-CSharp:COW.UIHudSkySurfingController pc0 0x38e9dc4 (139932)
+      OnBtnDown @Assembly-CSharp:COW.UIHudSwimmingSurfController pc0 0x3925dec (140576)
+      OnBtnDown @Assembly-CSharp:COW.UIHudActiveSkillController pc0 0x33d3eac (127651)
+      OnBtnDown @Assembly-CSharp:COW.UIHudAuxAimController pc0 0x33f9094 (128169)
+      OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudTowActionController pc0 0x6e9395c (275625)
+      OnBtnDown @Assembly-CSharp:COW.HUD.UIHudVehicleDriverFireController pc0 0x55a6a3c (210992)
+      OnBtnDown @Assembly-CSharp:COW.UIHudVehicleButtonBaseController pc0 0x39d4774 (142387)
+      OnBtnDown @Assembly-CSharp:COW.UIHudActionController pc0 0x33bcc9c (127540)
+      OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudSwingActionController pc0 0x6e897ec (275514)
+      OnBtnDown @Assembly-CSharp:COW.UIHudTechDeviceBtnController pc0 0x394ec48 (140989)
+      OnBtnDown @Assembly-CSharp:COW.UIHudSightController pc0 0x38d058c (139581)
+      OnBtnDown @Assembly-CSharp:COW.UIHudSpeedupAreaController pc0 0x3904d14 (140239)
+      OnBtnDown @Assembly-CSharp:COW.UIHudCombineWeaponController pc0 0x3479ab0 (129492)
+      OnBtnDown @Assembly-CSharp:COW.UIHudAuxFireController pc0 0x33fddec (128216)
+      OnBtnDown @Assembly-CSharp:COW.UIHudGrenadeDefenceBtnController pc0 0x359a5dc (131929)
+      OnBtnDown @Assembly-CSharp:COW.UIHudJumpController pc0 0x3693074 (134104)
+      OnBtnDown @Assembly-CSharp:COW.UIHudFireController pc0 0x350d6a4 (131047)
+      OnBtnDown @Assembly-CSharp:COW.UIHudCreepController pc0 0x34a03c4 (129648)
+      OnBtnDown @Assembly-CSharp:COW.UIHudReloadBtnController pc0 0x3830f0c (138098)
+      OnBtnDown @Assembly-CSharp:COW.UIHudGB_GPKickBallBtnController pc0 0x357a828 (131575)
+      OnBtnDown @Assembly-CSharp:COW.UIHudItemMarkCancelController pc0 0x3686570 (133752)
+      OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudVehicleHornController pc0 0x6e9927c (275711)
+  A OnBtnUp: total 15 pref 3
+      OnBtnUp @Assembly-CSharp:COW.GamePlay.UIHudVehicleHornController pc0 0x6e99374 (275712)
+      OnBtnUp @Assembly-CSharp:COW.UIHudTechDeviceBtnController pc0 0x394ebac (140988)
+      OnBtnUp @Assembly-CSharp:COW.UIHudActiveSkillController pc0 0x33d4aa4 (127653)
+      OnBtnUp @Assembly-CSharp:COW.UIHudFireController pc0 0x350db2c (131048)
+      OnBtnUp @Assembly-CSharp:COW.GamePlay.UIHudSwingActionController pc0 0x6e898e8 (275515)
+      OnBtnUp @Assembly-CSharp:COW.UIHudAuxAimController pc0 0x33f90f8 (128170)
+      OnBtnUp @Assembly-CSharp:COW.GamePlay.UIHudTowActionController pc0 0x6e93a58 (275626)
+      OnBtnUp @Assembly-CSharp:COW.HUD.UIHudVehicleDriverFireController pc0 0x55a6b54 (210993)
+      OnBtnUp @Assembly-CSharp:COW.UIHudReloadBtnController pc0 0x3830f70 (138099)
+      OnBtnUp @Assembly-CSharp:COW.UIHudVehicleButtonBaseController pc0 0x39d49ac (142388)
+      OnBtnUp @Assembly-CSharp:COW.UIHudGrenadeDefenceBtnController pc0 0x359a45c (131927)
+      OnBtnUp @Assembly-CSharp:COW.UIHudGB_GPKickBallBtnController pc0 0x357ada8 (131577)
+      OnBtnUp @Assembly-CSharp:COW.UIHudButtonBaseController pc0 0x345a104 (129051)
+      OnBtnUp @Assembly-CSharp:COW.UIHudJumpController pc0 0x3693230 (134105)
+      OnBtnUp @Assembly-CSharp:COW.UIHudSightController pc0 0x38d0684 (139582)
+  A PhysicsRaycast: total 40 pref 34
+      Raycast @UnityEngine:UnityEngine.PhysicsScene pc5 0x8e1229c (339336)
+      Raycast @UnityEngine:UnityEngine.PhysicsScene pc6 0x8e12a0c (339338)
+      Raycast @UnityEngine:UnityEngine.PhysicsScene pc6 0x8e15c40 (339342)
+      Raycast @UnityEngine:UnityEngine.Collider pc3 0x8e23438 (339238)
+      Raycast @UnityEngine:UnityEngine.Collider pc3 0x8e23570 (339239)
+      Raycast @UnityEngine:UnityEngine.PhysicsScene2D pc4 0x8e0df5c (341941)
+      Raycast @UnityEngine:UnityEngine.PhysicsScene2D pc4 0x8e0e2ec (341942)
+      Raycast @UnityEngine:UnityEngine.PhysicsScene2D pc5 0x8e0e4e0 (341944)
+      Raycast @UnityEngine:UnityEngine.PhysicsScene2D pc5 0x8e0e718 (341946)
+      Raycast @UnityEngine:UnityEngine.Plane pc2 0x8d4ce30 (326859)
+      Raycast @UnityEngine:UnityEngine.Physics2D pc2 0x8e0eff8 (341964)
+      Raycast @UnityEngine:UnityEngine.Physics2D pc3 0x8e0f108 (341965)
+      Raycast @UnityEngine:UnityEngine.Physics2D pc4 0x8e0f220 (341966)
+      Raycast @UnityEngine:UnityEngine.Physics2D pc5 0x8e0f364 (341967)
+      Raycast @UnityEngine:UnityEngine.Physics2D pc6 0x8e0f4a8 (341968)
+      Raycast @UnityEngine:UnityEngine.Physics2D pc4 0x8e0f5f4 (341969)
+      Raycast @UnityEngine:UnityEngine.Physics2D pc5 0x8e0f6d8 (341970)
+      Raycast @UnityEngine:UnityEngine.Physics pc5 0x8e12130 (338899)
+      Raycast @UnityEngine:UnityEngine.Physics pc4 0x8e12478 (338900)
+      Raycast @UnityEngine:UnityEngine.Physics pc6 0x8e12890 (338903)
+      Raycast @UnityEngine:UnityEngine.Physics pc3 0x8e125e0 (338901)
+      Raycast @UnityEngine:UnityEngine.Physics pc4 0x8e130d8 (338906)
+      Raycast @UnityEngine:UnityEngine.Physics pc3 0x8e13244 (338907)
+      Raycast @UnityEngine:UnityEngine.Physics pc4 0x8e133a8 (338908)
+      Raycast @UnityEngine:UnityEngine.Physics pc2 0x8e1273c (338902)
+      Raycast @UnityEngine:UnityEngine.Physics pc5 0x8e12f68 (338905)
+      Raycast @UnityEngine:UnityEngine.Physics pc3 0x8e134e4 (338909)
+      Raycast @UnityEngine:UnityEngine.Physics pc2 0x8e13614 (338910)
+      Raycast @UnityEngine:UnityEngine.Physics pc1 0x8e13740 (338911)
+      Raycast @UnityEngine:UnityEngine.Physics pc5 0x8e13864 (338912)
+  A RendererEnabled: total 55 pref 14
+      get_enabled @UnityEngine:UnityEngine.RenderTexture pc0 0x8d83f14 (328595)
+      set_enabled @UnityEngine:UnityEngine.RenderTexture pc1 0x8d83f1c (328596)
+      get_enabled @UnityEngine:UnityEngine.Collider pc0 0x8e22fb0 (339227)
+      set_enabled @UnityEngine:UnityEngine.Collider pc1 0x8e23000 (339228)
+      get_enabled @UnityEngine:UnityEngine.Behaviour pc0 0x8d99a0c (329251)
+      get_enabled @UnityEngine:UnityEngine.Renderer pc0 0x8d5bf8c (327331)
+      set_enabled @UnityEngine:UnityEngine.Renderer pc1 0x8d5bfdc (327332)
+      set_enabled @UnityEngine:UnityEngine.Behaviour pc1 0x8d99a5c (329252)
+      get_enabled @UnityEngine:UnityEngine.LODGroup pc0 0x8d6a190 (327875)
+      set_enabled @UnityEngine:UnityEngine.LODGroup pc1 0x8d6a1e0 (327876)
+      set_Enabled @UnityEngine:UnityEngine.Bindings.NativeConditionalAttribute pc1 0x8e2e190 (342348)
+      get_enabled @UnityEngine:UnityEngine.Gyroscope pc0 0x8de8b74 (341854)
+      set_enabled @UnityEngine:UnityEngine.Gyroscope pc1 0x8de8bc4 (341855)
+      set_enabled @UnityEngine:UnityEngine.AnimationState pc1 0x8d1ac70 (337517)
+missing candidates:
+  M ShowPopupNoAnim: pref 0 total 0
+  M MatchGetActivePlayers: pref 0 total 0
+  M OnCalcDamage: pref 0 total 0
+  M SilentMethod_LHNJLFOINDO: pref 0 total 0
+  M SilentMethod_CIHHEOKFADJ: pref 0 total 0
+  M SilentMethod_MOHAJFPNAAD: pref 0 total 0
+  M SilentMethod_CHBHFOIAMDE: pref 0 total 0
+  M NoRecoilBase: pref 0 total 0
+  M NoRecoilDerived: pref 0 total 0
+keyword diagnostics:
+== COW.GamePlay.Player /position/: 22 ==
+    224277 get_GulagBattleScenePosition pc0 0x5b08b98
+    224278 set_GulagBattleScenePosition pc1 0x5b08ba8
+    224281 get_KickedPosition pc0 0x5b08c78
+    225254 GetHudTopPosition pc0 0x5bb4ca4
+    225273 GetCharacterControllerTopPosition pc0 0x5bb6774
+    225371 GetOffVehiclePosition pc2 0x5bc35c8
+    225372 GetOffChairPosition pc0 0x5bc4f00
+    225439 GetOffLevelSwingPosition pc0 0x5bcf4d8
+    225453 GetCameraTrackableEntityPosition pc0 0x5bd035c
+    225455 GetCameraTrackableEntityTopPosition pc0 0x5bd0664
+    226058 GetHeadOverlayAnchorPosition pc1 0x5c1024c
+    226367 UpdateCarriedPosition pc1 0x5b87eec
+    226881 IsHighFrameUpdatePosition pc0 0x5c600f4
+    227044 TryGetDeadJSGhostPosition pc1 0x5c73fac
+    227331 get_OffsetPositionToMovePlatform pc0 0x5c8d898
+    227336 KeepLocalPositionAndDirectionWhenMovePlatformMove pc1 0x5c8dd20
+    227840 get_IIV1v1BattleScenePosition pc0 0x5cc50fc
+    227841 set_IIV1v1BattleScenePosition pc1 0x5cc510c
+    227842 get_IIV1v1HolePosition pc0 0x5cc511c
+    227843 set_IIV1v1HolePosition pc1 0x5cc512c
+    228327 MarkTeamFlightOffBoardWorldPositionForBind pc1 0x5cf2950
+    228328 TryConsumeTeamFlightOffBoardWorldPositionForBind pc1 0x5cf29f4
+== COW.GamePlay.Player /forward/: 17 ==
+    224304 COW.GamePlay.IPhysicalCharacter.APICCTForward pc1 0x5b11494
+    224485 get_IsKnockDownKeepForwardAsAiming pc0 0x5b19890
+    224585 get_IsRailStropForwardDir pc0 0x5b1dbe0
+    224586 set_IsRailStropForwardDir pc1 0x5b1dc38
+    225968 get_IsActSkillForwardFollowAimRot pc0 0x5c0848c
+    225969 set_IsActSkillForwardFollowAimRot pc1 0x5c08498
+    226390 set_LastJumpAscentCrossOverCommandForward pc1 0x5c2bf98
+    226391 get_LastJumpAscentCrossOverCommandForward pc0 0x5c2c030
+    226822 GetFootballAdjustAccForward pc0 0x5c5a6fc
+    227045 TryGetDeadJSGhostForward pc1 0x5c74128
+    227844 get_IIV1v1HoleForward pc0 0x5cc513c
+    227845 set_IIV1v1HoleForward pc1 0x5cc514c
+    228319 TryGetTeamFlightMapForward pc1 0x5cf2394
+    228411 get_IsUGCKeepForwardAsAim pc0 0x5cf8970
+    228412 set_IsUGCKeepForwardAsAim pc1 0x5cf897c
+    228413 get_IsUGCKeepTwoSideForward pc0 0x5cf8988
+    228414 set_IsUGCKeepTwoSideForward pc1 0x5cf8994
+== COW.GamePlay.Player /hp/: 102 ==
+    224078 HHGHPBFLCII pc1 0x5aedf8c
+    224083 DMKLLKLEHPH pc0 0x5af6aec
+    224088 OHPCOCAIBBC pc0 0x5aeb318
+    224141 KJHPLMAGGHH pc1 0x5af49ac
+    224160 FEHPJIGOAPO pc0 0x5adc9fc
+    224173 LCCPMHJMHPA pc3 0x5ae1164
+    224181 PNPNAGHPCIK pc0 0x5afe970
+    224235 InMaxHpChangeShowState pc0 0x5b018dc
+    224237 InMaxHpReduceHudShowState pc0 0x5b0193c
+    224238 MaxHpReduceHudAnimationDuration pc0 0x5b019d8
+    224241 InMaxHpReduceShowState pc0 0x5b01d14
+    224242 MaxHpShowBaseValue pc0 0x5b01e94
+    224243 MaxHpShowValue pc0 0x5b01f10
+    224245 ApplyMaxHpReduceShowRatio pc4 0x5af9964
+    224246 ClearMaxHpReduceShowRatio pc1 0x5af9c64
+    224362 HPLMLMHPHNO pc1 0x5b158ac
+    224379 ACHPBGLHNKI pc1 0x5b15a84
+    224441 AMIPFHPNPDJ pc0 0x5b172f0
+    224442 get_IsPlayingPCBooyahPresentationEmote pc0 0x5b173c0
+    224445 IKGMKHPLMEF pc1 0x5b173d8
+    224696 CHPMDAMBFJB pc1 0x5b21940
+    224789 RefrehPlayerInElectricZone pc1 0x5b362ac
+    224890 EABNCPNHHPF pc0 0x5b4b7c0
+    224909 AHPDEFJCOOG pc1 0x5b5c60c
+    224917 OnStayInHighPointPush pc3 0x5b66fec
+    224919 InHighPointPush pc0 0x5b671b4
+    224920 HPOPGJFJPME pc1 0x5b57d08
+    224928 MHPFEOLAIJJ pc1 0x5b663b8
+    224937 PIIEHLMHPEJ pc0 0x5b6847c
+    224995 OJHPBIEHNDP pc0 0x5b81e44
+    225016 DHPMBBIFKMM pc2 0x5b8ce28
+    225124 JJBHPEPABAB pc0 0x5b9eaec
+    225165 HPMAAEFNJND pc0 0x5ba39bc
+    225188 FKFDNHGCHPO pc0 0x5ba85b0
+    225221 PEPMBNMCBHP pc0 0x5baf548
+    225222 BLCHPOHOHNB pc0 0x5bafd08
+    225268 PGOACNHPOLI pc0 0x5bb6094
+    225276 NHPPCNBLCNM pc1 0x5b91730
+    225438 HMMHHFEAHPO pc2 0x5b63e88
+    225581 DEFAKFOHPBG pc0 0x5b45ad0
+    225641 DDPPHHHPGOF pc2 0x5b680e0
+    225703 ResetSimulationHP pc0 0x5bf0ce8
+    225746 IsFullHP pc0 0x5b95f50
+    225913 get_HEXBRBuildHpAddValue pc0 0x5c05fe4
+    225914 get_HEXBRBuildHpAddPct pc0 0x5c0603c
+    225943 get_HEXCSBuildHpAddValue pc0 0x5c06c94
+    225945 get_HEXCSBuildHpAddPct pc0 0x5c06ca4
+    225961 HPDCFHLKMCH pc0 0x5b29e9c
+    226072 EPDAHPJEJJP pc0 0x5b701a8
+    226081 ICPOFKDOHPH pc1 0x5c11e80
+    226087 GLGLNHPLCII pc2 0x5c11f94
+    226126 HPFJBAKPDGP pc0 0x5c16dfc
+    226128 LFHPFHFCCAC pc1 0x5c17080
+    226165 HGJCFFHPCNJ pc0 0x5c184e0
+    226180 PlayAshotWithPlayingID pc3 0x5c1a71c
+    226189 CLIHPEAHGDG pc0 0x5baf0f8
+    226238 JONHPMPGEAN pc1 0x5c1e060
+    226262 HPIPDPCAIJL pc3 0x5c213cc
+    226412 INELIHJHHPK pc1 0x5c2d0cc
+    226419 HPMKCNPHLGP pc0 0x5c2e53c
+    226445 CheckDamageConditionAttackGreaterHP pc1 0x5c32790
+    226446 CheckDamageConditionToLowHP pc1 0x5c32948
+    226476 HPIPOELHBCK pc0 0x5c358bc
+    226490 FNOLGHPCJGH pc1 0x5c36244
+    226492 MEHPBAPILPG pc1 0x5c3625c
+    226736 HAICHHPGDPA pc1 0x5c50b98
+    226775 PBHPNEKMDGD pc0 0x5c550b8
+    226785 NBNHPMLGGCL pc2 0x5c55c24
+    226857 PlayFPPLowHpSound pc0 0x5c5ec94
+    226871 KBHEMOHEHPF pc3 0x5c5fb48
+    226890 CFGIHPBBENK pc0 0x5c622d8
+    226986 MJMOHPMNMNE pc4 0x5c6c410
+    226994 ILBIANNHPCD pc1 0x5c6d56c
+    227072 COLJJBHPEIP pc0 0x5c7576c
+    227130 PAPAPMBHPCD pc1 0x5c7d074
+    227136 LKJJCPJKPHP pc0 0x5c7dc48
+    227162 HPJIFOCGFAD pc0 0x5c7f46c
+    227174 NLHPBPFMKEC pc1 0x5c7fe68
+    227326 ANLIHDHPCJP pc0 0x5b89aa0
+    227415 HLHPMAJMPDM pc0 0x5c958e8
+    227442 get_CurHP pc0 0x5b93e38
+    227443 set_CurHP pc1 0x5b44758
+    227444 get_MaxHP pc0 0x5af5b4c
+    227445 set_MaxHP pc1 0x5c98b30
+    227447 get_OriginalMaxHP pc0 0x5b01db4
+    227552 OJOIGEJLHPA pc2 0x5ca7718
+    227607 LGDHHPIBIIL pc2 0x5cadd90
+    227617 LJHKGIPNHPB pc2 0x5cae8ec
+    227707 LBPJHPMINNG pc2 0x5cba15c
+    227769 HOHPDLDAOMH pc2 0x5cbf76c
+    227888 GetLockFireFinishProgress pc0 0x5cc85a8
+    227897 get_IsServerAuthorizedPhysXStateSwitchPending pc0 0x5cc8efc
+    227899 SwitchPhysXStateByServerAuthorizedCascade pc2 0x5cc8fb0
+    227903 RequestOrSwitchPhysXState pc3 0x5cc926c
+    227943 EACHGHPPNFI pc1 0x5aefce4
+    228013 JHMBMPHPBPK pc0 0x5ccd3d8
+    228138 PMEOEBHPCEA pc0 0x5cdb71c
+    228162 SwitchPhysXState pc2 0x5cddd50
+    228167 SwitchPhysXPose pc1 0x5cdf250
+    228273 IANLHCIHPGF pc0 0x5baa30c
+    228451 AJAAHPGILGF pc1 0x5cf9e9c
+    228475 AAHHEOHPHCJ pc0 0x5b3b73c
+== COW.GamePlay.Player /team/: 89 ==
+    224152 ProcessBuffEcaTeamScan pc1 0x5af2ab4
+    224153 ProcessBuffEcaTeamReviveCardDiscount pc2 0x5af2c08
+    224321 get_CurTeamGatherState pc0 0x5b1247c
+    224322 set_CurTeamGatherState pc1 0x5b124d4
+    224323 get_IsTeamgatherRequesting pc0 0x5b12534
+    224324 set_IsTeamgatherRequesting pc1 0x5b1253c
+    224364 get_TeamIndex pc0 0x5b15994
+    224365 set_TeamIndex pc1 0x5b1599c
+    224701 get_LevelTeamGatherPointIAmIn pc0 0x5b21c0c
+    224806 HaveTeamFlight pc0 0x5b35ae0
+    224813 get_CurTeamFlightData pc0 0x5b37be0
+    224814 set_CurTeamFlightData pc1 0x5b37c38
+    224819 IsTeamFlightParachutingNeedSound pc0 0x5b37ec8
+    224820 IsTeamFlightParachuting pc0 0x5b351d4
+    224843 IsLocalTeammate pc1 0x5b3d6fc
+    224863 ShowBackWeaponEffectByQualityAndTeammate pc0 0x5b3f820
+    225331 RequestUseTeamGatherPoint pc0 0x5bbccb0
+    225332 CheckCanUseTeamGatherPoint pc0 0x5bbceb4
+    225333 CheckTeamGatherPointIAmInCanUse pc0 0x5bbcfac
+    225334 CheckTeamGatherCanUse pc1 0x5bbd20c
+    225537 get_IsWearingTeamGatherPointGun pc0 0x5bde23c
+    225545 RequestUsingTeamGatherPointGun pc0 0x5bdf440
+    226147 SendTeamParachutePOIChat pc1 0x5c176c8
+    226148 GetTeamParachuteMarkPOI_ID pc1 0x5c17778
+    226174 ShowLocalTeammateKnockDownTriggerMark pc0 0x5c19fd8
+    226176 CheckCanRecoverTeamGoalPin pc0 0x5c1a138
+    226197 PlayTeamParachutingSound pc0 0x5baf900
+    226648 get_FollowEmoteTeamID pc0 0x5c49730
+    226720 RequestDisbandFollowTeamAsLeader pc0 0x5c4d474
+    227087 CanSwitchFollowDeadJSGhostTeammate pc0 0x5c78788
+    227088 StartFollowDeadJSGhostTeammate pc0 0x5c78654
+    227089 SwitchNextFollowDeadJSGhostTeammate pc0 0x5c764a8
+    227090 StopFollowDeadJSGhostTeammate pc0 0x5c755d4
+    227214 IsUseTeamBuffSupporter pc0 0x5c84964
+    227218 TryRecoverTeamBuffSupporterPanel pc0 0x5c85338
+    227219 OnTeamBuffSupporterUseEndSent pc0 0x5c85580
+    227473 get_ResurrectTeammateCount pc0 0x5c99da0
+    227493 get_HasTeammateOB pc0 0x5c9aef8
+    227529 get_BRShopTokenGunTeamHitProgress pc0 0x5c9cc3c
+    227623 GetFootballGameTeamID pc0 0x5caf008
+    227721 get_EnergyStoneTeamIndex pc0 0x5cbb004
+    227722 set_EnergyStoneTeamIndex pc1 0x5cbb010
+    227753 get_PlayerFFWSCSOppoTeamFlag pc0 0x5cbdb10
+    227817 get_CSTeamSpawnPointIndex pc0 0x5cc39a0
+    227847 OnEighthTeamInfoIconChange pc2 0x5cc515c
+    227866 get_NextUseTeamGatherPointTime pc0 0x5cc6adc
+    227877 IsInUseTeamGatherPointCD pc0 0x5bbd86c
+    228248 get_TeamParachuteIndex pc0 0x5ce8cb4
+    228252 InitTeamParachuteInfo pc1 0x5ce8eec
+    228253 InitTeamParachuteInfo pc3 0x5ce9c84
+    228261 IsRestoreOnBoardAfterLeaveTeamFlight pc0 0x5cec5fc
+    228265 RestoreFrameTeamFlightOnBoardAnim pc0 0x5cecb40
+    228267 TryRebindTeamParachuteAfterTeamFlightExit pc0 0x5baa548
+    228268 ResetTeamParachuteFollowSimState pc1 0x5cece94
+    228280 IsSharedTeamFlightState pc0 0x5cedbc8
+    228281 HasSharedTeamFlightRelation pc0 0x5c982b4
+    228282 HasPersonalTeamFlightPresentation pc0 0x5cedc2c
+    228283 IsTeamFlightPresentationActive pc0 0x5b37f94
+    228296 SetTeamFlight pc5 0x5ceecec
+    228299 SetTeamParachuteLeaderID pc1 0x5ce9810
+    228308 OnRequestTeamParachuteLeader pc1 0x5cf1ae8
+    228311 ResetClientTeamParachuteState pc0 0x5cf1ce4
+    228318 IsFollowTeamFlight pc0 0x5ba65b0
+    228319 TryGetTeamFlightMapForward pc1 0x5cf2394
+    228320 ResetTeamFlightAnim pc0 0x5bac5b8
+    228321 GetTeamFlightAnim pc0 0x5cf2590
+    228322 GetTeamFlightId pc0 0x5b37618
+    228323 GetSharedTeamFlightId pc0 0x5cf2788
+    228324 IsSingleTeamFlight pc0 0x5cf27e0
+    228325 GetPersonalTeamFlight pc0 0x5cf287c
+    228326 SetTeamFlightOwner pc1 0x5cf28d4
+    228327 MarkTeamFlightOffBoardWorldPositionForBind pc1 0x5cf2950
+    228328 TryConsumeTeamFlightOffBoardWorldPositionForBind pc1 0x5cf29f4
+    228329 SetTeamFlightSeatIndex pc2 0x5ce94d4
+    228330 GetTeamFlightSeatIndex pc0 0x5ba6608
+    228331 GetSharedTeamFlightSeatIndex pc0 0x5cf2c0c
+    228332 RequestGetOffTeamFlight pc0 0x5cf2ce4
+    228333 IsTeamFlightOwner pc0 0x5cf2dd8
+    228334 IsTeamFlightDriver pc0 0x5b352e0
+    228335 GetTeamFlightOwner pc0 0x5cf2f14
+    228336 EquipTeamFlight pc1 0x5bac05c
+    228337 IsMultiSeatTeamFlightMove pc0 0x5ba64dc
+    228339 TrySyncTeamFlightMoveAnimFromView pc0 0x5ba4184
+    228347 HasTeamFlightAnimController pc0 0x5ceaad4
+    228348 IsRealTeamFlight pc0 0x5cecfa4
+    228349 UnEquipTeamFlight pc0 0x5b4503c
+    228358 ReInitTeamFlight pc1 0x5bae394
+    228359 ExitTeamflightUnfollowPlayer pc1 0x5cf4b68
+    228430 get_UGCTeamEntity pc0 0x5cf8ec0
+== COW.GamePlay.Player /head/: 19 ==
+    224206 GetBuffKingVisualHead pc0 0x5aff6f4
+    224499 get_HeadCollider pc0 0x5b1a3a8
+    224654 get_HeadBoneTransform pc0 0x5b200d4
+    225266 GetHeadTF pc0 0x5bb5d34
+    225525 GetHeadColliderForHitReport pc1 0x5bdd6c4
+    225552 PlayBigHeadHypeEffect pc0 0x5be0334
+    225554 PlayBigHeadLevelUpEffect pc0 0x5be0674
+    225652 IsInNoHeadShotState pc0 0x5bed9cc
+    226056 GetAdminAbuseShapeHudHeadMul pc0 0x5c10120
+    226057 GetHeadOverlayGap pc1 0x5c101c0
+    226058 GetHeadOverlayAnchorPosition pc1 0x5c1024c
+    226274 IsInBigHeadScale pc0 0x5bb4ea0
+    226275 GetBigHeadScale pc0 0x5c23430
+    226276 ApplyBigHeadScalePreHangLateUpdate pc0 0x5c23504
+    226440 CheckDamageHitHead pc1 0x5c321d8
+    227695 OnHEXBRHeadScaleChanged pc2 0x5cb8e08
+    228118 IsHeadScaleUp pc1 0x5cda158
+    228119 IsHeadScaleDown pc1 0x5cda1c0
+    228131 RequestBigHeadOrSocialLobbyDeformHangSetupAfterAvatarChanged pc0 0x5b307b0
+== COW.GamePlay.Player /camera/: 44 ==
+    224352 GetRuntimeMainCameraTransform pc0 0x5b14b68
+    224454 RequireFollowCameraRotationUpdateTracing pc0 0x5b1780c
+    224455 IsTracingFollowCameraRotationUpdate pc0 0x5b17874
+    224456 IsFollowCameraRotationUpdateTracingFinished pc0 0x5b178cc
+    224457 UpdateFollowCameraRotationUpdateTracing pc2 0x5b1792c
+    224483 GetSightCameraRot pc0 0x5b197d4
+    224494 get_MyFollowCamera pc0 0x5b19ddc
+    224495 set_MyFollowCamera pc1 0x5b19f10
+    225011 UpdateKnockdownIsInCamera pc0 0x5b89374
+    225257 GetAdminAbuseShapeCameraBackScale pc0 0x5bb5094
+    225258 GetAdminAbuseShapeCameraArmRightOffset pc0 0x5bb5168
+    225453 GetCameraTrackableEntityPosition pc0 0x5bd035c
+    225454 GetCameraTrackableEntityAimRotation pc0 0x5bd05d4
+    225455 GetCameraTrackableEntityTopPosition pc0 0x5bd0664
+    225456 GetCameraTrackableEntityTransfrom pc0 0x5bd0b14
+    225457 IsCameraTrackableEntityAlive pc0 0x5bd0c3c
+    225779 IsCameraUseTargetBackOffset pc0 0x5bfb6c0
+    225780 OnEnterFlightChangeCamera pc0 0x5bfb718
+    225781 OnExitFlightChangeCamera pc0 0x5bfb81c
+    225967 get_IsLockCameraRotationUpdate pc0 0x5b89a44
+    226035 PlayActiveSkillCameraAnim pc2 0x5c0c884
+    226036 ChangeCameraTypeFromActiveSkillToFollow pc0 0x5c0cdf4
+    226037 GetActiveSkillCameraReferenceTransform pc0 0x5c0cf44
+    226183 IsSceneEditFreeCameraHiddenPlayer pc0 0x5c1aacc
+    226408 UpdateClimbCamera pc2 0x5b89cc8
+    226493 get_IsPlayingEmoteWithCameraAnim pc0 0x5c36264
+    226527 PlayEmoteCameraAnimation pc1 0x5c3b10c
+    226528 StopEmoteCameraAnimation pc0 0x5bd32e0
+    226529 GetEmoteCameraReferenceTransform pc0 0x5c3b618
+    226530 GetEmoteCameraAnimator pc0 0x5c3b6f4
+    226551 GetExecutionCameraFinishLerpTime pc0 0x5c3e588
+    226582 GetCameraReferenceTransform pc0 0x5c42180
+    226763 ChangeFollowEmoteCamera pc1 0x5c3802c
+    226889 UpdateFollowEmoteCameraRotationWithInput pc1 0x5c629d8
+    226895 UpdateClimbCameraHighFrame pc2 0x5c60bf8
+    227957 get_SkateBoardCameraTarget pc0 0x5ccc724
+    227989 SetupSkateboardCamera pc0 0x5ccf028
+    228213 GetCameraViewPitchLimitsForFreeCamera pc2 0x5ce779c
+    228218 GetSuperEmoteCameraReferenceTransform pc0 0x5ce7b18
+    228219 GetSuperEmoteCameraAnimator pc0 0x5ce7bf4
+    228410 SetUGCFPSCameraSpecialState pc1 0x5cf890c
+    228423 get_CurrentCameraConfig pc0 0x5cf8c34
+    228425 get_CurrentUGCCamera pc0 0x5cf8cf0
+    228474 GetUGCCameraSensitivity pc0 0x5bb6be8
+== COW.GamePlay.Player /recoil/: 0 ==
+== COW.GamePlay.Player /damage/: 36 ==
+    224116 ProcessAddPlayerWeaponDamageScaleAction pc2 0x5aefa84
+    224121 CheckDamageFromWeapon pc1 0x5af8ff8
+    224217 GetDamageLabelIconForBuffECA pc1 0x5b00918
+    224218 GetDamageLabelIconColorForBuffECA pc1 0x5b00b20
+    224220 ConsumeDamageLabelIconTimesForBuffECA pc1 0x5b00ce4
+    224343 UpdateAutoFLihtDamageEffect pc3 0x5b132f0
+    224523 get_HaveDamageAdditionBuffForOni pc0 0x5b1b9b8
+    224540 NotifyPumpkinBossDamage pc0 0x5b1bfac
+    224785 RecordCurrentGrandElectricDamage pc1 0x5b35f9c
+    224787 get_LastElectricDamageRecord pc0 0x5b361ec
+    225048 TakeDamage pc4 0x5b92280
+    225049 TakeDamage pc9 0x5b923dc
+    225570 OnEnterDamageZone pc1 0x5b58c50
+    225571 OnExitDamageZone pc1 0x5b63a84
+    225584 ReviveClearDamageZone pc0 0x5be4c6c
+    225631 PlayDamageBlockEffect pc1 0x5bebf34
+    226440 CheckDamageHitHead pc1 0x5c321d8
+    226441 CanUseDamageReviseScaleLimitCount pc1 0x5c32244
+    226442 CheckDamageConditionByHeight pc1 0x5c32324
+    226443 CheckDamageConditionToMovingPlayer pc1 0x5c32464
+    226444 CheckDamageConditionAfterHold pc1 0x5c32700
+    226445 CheckDamageConditionAttackGreaterHP pc1 0x5c32790
+    226446 CheckDamageConditionToLowHP pc1 0x5c32948
+    226447 CheckPetSkillReduceDamageFromBack pc1 0x5c32ae8
+    226448 CheckTakeDamageByKnife pc1 0x5c32db0
+    226449 CheckTakeDamageFromFront pc1 0x5c32f44
+    226450 CheckDamageConditionToAIByMelee pc1 0x5c33308
+    226451 CheckDamageConditionToAIByShoot pc1 0x5c33394
+    227489 get_UGCWeaponDamageRate pc0 0x5c9aaa0
+    227629 OnPlayerTotalDamageChanged pc2 0x5cafe7c
+    227665 get_TotalCaseDamage pc0 0x5cb5928
+    227703 get_PlayerArmorReduceDamageIncrement pc0 0x5cb9ca0
+    227781 get_IIVTempleDamage pc0 0x5cc03e4
+    228145 GetDamageIconName pc2 0x5b94958
+    228446 get_ShowDamageNum pc0 0x5cf98e4
+    228583 <>iFixBaseProxy_TakeDamage pc4 0x5d04970
+== COW.GamePlay.Player /aim/: 44 ==
+    224472 set_IsAuxAiming pc1 0x5b18880
+    224473 get_IsAuxAiming pc0 0x5b18f48
+    224474 get_NeedLerpAuxAiming pc0 0x5b18fa0
+    224475 set_NeedLerpAuxAiming pc1 0x5b18ff8
+    224478 get_IsBanAimAssistState pc0 0x5b191bc
+    224480 get_EAimAssit pc0 0x5b19480
+    224481 SetEAimAssitMode pc1 0x5b195e0
+    224482 GetAimAssistOnSighting pc0 0x5b19718
+    224485 get_IsKnockDownKeepForwardAsAiming pc0 0x5b19890
+    224531 set_IgnoreAimAssistType pc1 0x5b1bca4
+    224532 get_IgnoreAimAssistType pc0 0x5b1bcac
+    224547 SetAimRotation pc2 0x5b1c3e0
+    224621 ShouldDisableAimAssistInVehicle pc0 0x5b1ea7c
+    225025 GetAimRotation pc0 0x5b09a1c
+    225026 GetAuxAimRotation pc0 0x5b8eb88
+    225027 ResetAuxAimRotation pc0 0x5b8ec40
+    225030 get_LastAimingInfoFromWeapon pc0 0x5b099c4
+    225031 get_LastAuxAimingInfoFromWeapon pc0 0x5b8ee9c
+    225032 get_LastAimingTargetFromWeapon pc0 0x5b8eefc
+    225033 set_LastAimingTargetFromWeapon pc1 0x5b8ef04
+    225039 get_AimStartPostion pc0 0x5b8f52c
+    225040 get_VMEAimStartPostion pc0 0x5b8f9f0
+    225042 UpdateAiming pc3 0x5b8fb34
+    225045 IsAimmingViewBlockTransparent pc1 0x5b91e10
+    225264 SetAimAssistIceWallParams pc4 0x5bb5c3c
+    225279 GetAimAssisYSensitivity pc1 0x5bb6d68
+    225280 GetAimAssistDampCoefficient pc1 0x5bb6ca0
+    225454 GetCameraTrackableEntityAimRotation pc0 0x5bd05d4
+    225465 IsLocalPlayerOutOfControlNeedUpdataAimRotaion pc0 0x5bd0fc4
+    225468 SetHasDriverForAim pc1 0x5bd1108
+    225697 IsNeedAimAssists pc0 0x5bf025c
+    225798 get_CanBeLockedByAimAssist pc0 0x5bfc65c
+    225968 get_IsActSkillForwardFollowAimRot pc0 0x5c0848c
+    225969 set_IsActSkillForwardFollowAimRot pc1 0x5c08498
+    226364 GetCarryMeleeAimDir pc0 0x5c298f4
+    226892 TryGetHorseAutoDriveSteerByAim pc2 0x5c62c78
+    227037 get_AimingInfoForVEM pc0 0x5c736c8
+    227046 TryGetDeadJSGhostAimRotation pc1 0x5c1863c
+    227166 GetBeAimAssistRangeScale pc1 0x5c7f62c
+    228164 CheckAuxAimStatusChanged pc0 0x5b189f8
+    228187 CanBeAimAssistByStealth pc0 0x5bf04f0
+    228411 get_IsUGCKeepForwardAsAim pc0 0x5cf8970
+    228412 set_IsUGCKeepForwardAsAim pc1 0x5cf897c
+    228587 <>iFixBaseProxy_get_CanBeLockedByAimAssist pc0 0x5d04990
+== exact get_position/get_forward everywhere ==
+    get_Position @Assembly-CSharp:COW.UGCTrainingPlayerRepItem pc0 0x77a8498 (46629)
+    get_Position @Assembly-CSharp:COW.Gameplay.UGC.UGCVFSBinarySerializer pc0 0x592cf48 (219740)
+    get_Position @Assembly-CSharp:COW.Gameplay.UGC.UGCUIWidget pc0 0x59c34e4 (221055)
+    get_Position @Assembly-CSharp:COW.GamePlay.FDAJGPHKDCE pc0 None (230573)
+    get_Position @Assembly-CSharp:COW.GamePlay.LevelDynamicColliderAttackScript pc0 0x6713b4c (254931)
+    get_Position @Assembly-CSharp:COW.GamePlay.StropRing pc0 0x6741338 (255499)
+    get_Position @Assembly-CSharp:COW.GamePlay.PhysicalCCT pc0 0x69fa0e8 (262105)
+    get_Position @Assembly-CSharp:COW.GamePlay.SceneEditObjectBase pc0 0x6bf5b5c (268966)
+    get_Position @Assembly-CSharp:COW.GamePlay.UGCAimAssistEntity pc0 0x6d4f0a4 (271980)
+    GetPosition @Assembly-CSharp:COW.GamePlay.UGCRuntime.IUGCTransform pc0 None (278567)
+    GetPosition @Assembly-CSharp:COW.GamePlay.UGCRuntime.IUGCMatchHumanPlayer pc0 None (278574)
+    GetForward @Assembly-CSharp:COW.GamePlay.UGCRuntime.IUGCMatchHumanPlayer pc0 None (278575)
+    get_Position @Assembly-CSharp:COW.GamePlay.UGCRuntime.DirectedPoint pc0 0x7074164 (279909)
+    get_Forward @Assembly-CSharp:COW.GamePlay.UGCRuntime.DirectedPoint pc0 0x707417c (279911)
+    get_position @UnityEngine:UnityEngine.BoundsInt pc0 0x8d4b5a0 (326836)
+    get_position @UnityEngine:UnityEngine.Rect pc0 0x8d4dd08 (326880)
+    get_position @UnityEngine:UnityEngine.RectInt pc0 0x8d4ee78 (326921)
+    GetPosition @UnityEngine:UnityEngine.TrailRenderer pc1 0x8d5719c (327150)
+    GetPosition @UnityEngine:UnityEngine.LineRenderer pc1 0x8d5920c (327227)
+    get_forward @UnityEngine:UnityEngine.Vector3 pc0 0x8d8e50c (328843)
+    get_position @UnityEngine:UnityEngine.Transform pc0 0x8da9f3c (329760)
+    get_forward @UnityEngine:UnityEngine.Transform pc0 0x8daa85c (329772)
+    get_position @Unity:UnityEngine.Timeline.AnimationPlayableAsset pc0 0x8cdb8c4 (335520)
+    get_position @Unity:UnityEngine.Timeline.AnimationTrack pc0 0x8cdd188 (335571)
+    get_position @UnityEngine:UnityEngine.Rigidbody pc0 0x8e207e4 (339115)
+    get_position @UnityEngine:UnityEngine.TextEditor pc0 0x8de7a98 (339656)
+    GetPosition @UnityEngine:UnityEngine.Microphone pc1 0x8d38740 (340963)
+    get_position @UnityEngine:UnityEngine.Touch pc0 0x8de85ac (341838)
+TOKEN lhnjlfoindo: methods [] types []
+TOKEN cihheokfadj: methods [] types []
+TOKEN mohajfpnaad: methods [] types []
+TOKEN chbhfoiamde: methods [] types []
+RESETGUEST methods: [(209118, 'get_ResetGuest', 'COW.GameConfig', '0x54d3060'), (209119, 'get_ResetGuestBeforeLogin', 'COW.GameConfig', '0x54d3134'), (289846, 'ResetGuest', 'GarenaMSDK.GarenaMSDKMgr', '0x7334e68'), (290078, 'ResetGuest', 'GarenaMSDK.SDKBind', '0x733f634'), (290079, 'GarenaMSDK_ResetGuest', 'GarenaMSDK.SDKBind', '0x733f688')]
+  SUB NoRecoilBase: 2 hits types [(21268, 'RecoilCrosshairBinding')]
+      StartGunFeelSpringRecoil @Assembly-CSharp:COW.GamePlay.CameraControllerBase pc4 0x5e027e0 (231023)
+      ResetGunFeelSpringRecoil @Assembly-CSharp:COW.GamePlay.CameraControllerBase pc0 0x5e029c4 (231024)
+  SUB NoRecoilDerived: 2 hits types [(21268, 'RecoilCrosshairBinding')]
+      StartGunFeelSpringRecoil @Assembly-CSharp:COW.GamePlay.CameraControllerBase pc4 0x5e027e0 (231023)
+      ResetGunFeelSpringRecoil @Assembly-CSharp:COW.GamePlay.CameraControllerBase pc0 0x5e029c4 (231024)
+  SUB OnCalcDamage: 0 hits
+  SUB MatchGetActivePlayers: 4 hits
+      GetActivePlayerdataAnimationController @Assembly-CSharp:COW.GamePlay.UGCRuntime.UGCPlayerBridge pc0 0x702f2b4 (279822)
+      GetActivePlayerdataAnimationBridge @Assembly-CSharp:COW.GamePlay.UGCRuntime.UGCUserAPI pc1 0x706da64 (280580)
+      GetActivePlayerdataAnimationBridge @Assembly-CSharp:COW.GamePlay.UGCRuntime.UGCUserAPI pc1 0x705f19c (280581)
+      IsActivePlayerdataAnimationController @Assembly-CSharp:COW.GamePlay.UGCRuntime.UGCUserAPI pc1 0x705e288 (280582)
+  SUB ShowPopupNoAnim: 0 hits types [(17374, 'COW.UILaunchTagShowPopupWndController')]
+  SUB GetITransformNode: 8 hits types [(15937, 'TransformNode'), (38555, 'COW.GamePlay.UGCRuntime.UGCTransformNode'), (38784, 'GCommon.ITransformNode'), (38785, 'GCommon.TransformNode')]
+      GetTransformNode @Assembly-CSharp:COW.Gameplay.UGC.UGCV10UpToV11Adapter pc1 0x5971c10 (220394)
+      GetTransformNode @Assembly-CSharp:COW.GamePlay.Player pc1 0x5c260b4 (226314)
+      GetTransformNode @Assembly-CSharp:COW.GamePlay.Player pc1 0x5b3c1b8 (226316)
+      GetTransformNode @Assembly-CSharp:COW.GamePlay.Player pc2 0x5b3c12c (226317)
+      <>iFixBaseProxy_GetTransformNode @Assembly-CSharp:COW.GamePlay.Player pc1 0x5d049a0 (228589)
+      ActiveWithTransformNode @Assembly-CSharp:COW.GamePlay.BoneNameRefManager pc2 0x66ffe10 (254691)
+      AddTransformNode @Assembly-CSharp:COW.GamePlay.UGCRuntime.UGCGameObjectManager pc2 0x6f9369c (278389)
+      OnTransformNodeCreated @Assembly-CSharp:COW.GamePlay.UGCRuntime.UGCTransformModule pc1 0x7082008 (280115)
+  SUB GetHeadPositions: 2 hits
+      get_PlayerHUDHeadPosition @Assembly-CSharp:COW.GamePlay.NetworkAIPawn pc0 0x69c5140 (261338)
+      GetHeadPosition @Assembly-CSharp:COW.GamePlay.NetworkAIPawn pc0 0x69ce9f8 (261439)
+  SUB OnBtnDown: 6 hits
+      OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudSwingActionController pc0 0x6e897ec (275514)
+      OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudTowActionController pc0 0x6e9395c (275625)
+      OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudVehicleHornController pc0 0x6e9927c (275711)
+      <>iFixBaseProxy_OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudVehicleHornController pc0 0x6e998e4 (275718)
+      OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudBRVehicleAutoDrive pc0 0x6ec5e80 (276105)
+      <>iFixBaseProxy_OnBtnDown @Assembly-CSharp:COW.GamePlay.UIHudBRVehicleAutoDrive pc0 0x6ec60e8 (276110)
+  SUB OnBtnUp: 6 hits
+      OnBtnUploadClicked @Assembly-CSharp:COW.Gameplay.UGC.UIUGCHudSceneEditLocalFileController pc0 0x59b319c (220796)
+      <OnBtnUploadClicked>b__64_0 @Assembly-CSharp:COW.Gameplay.UGC.UIUGCHudSceneEditLocalFileController pc0 0x59b4e74 (220807)
+      OnBtnUp @Assembly-CSharp:COW.GamePlay.UIHudSwingActionController pc0 0x6e898e8 (275515)
+      OnBtnUp @Assembly-CSharp:COW.GamePlay.UIHudTowActionController pc0 0x6e93a58 (275626)
+      OnBtnUp @Assembly-CSharp:COW.GamePlay.UIHudVehicleHornController pc0 0x6e99374 (275712)
+      <>iFixBaseProxy_OnBtnUp @Assembly-CSharp:COW.GamePlay.UIHudVehicleHornController pc0 0x6e998ec (275719)
+  SUB RendererEnabled: 3 hits
+      SetOriginalRendererEnabled @Assembly-CSharp:COW.UIHudPlayerSPItem pc1 0x37d3288 (137237)
+      SetEnabled @Assembly-CSharp:COW.GamePlay.BE_BodyBlock pc1 0x6ca6604 (270503)
+      setEnabled_Internal @UnityEngine:UnityEngine.Gyroscope pc2 0x8de8994 (341849)
+  SUB SilentMethod_LHNJLFOINDO: 0 hits
+  SUB SilentMethod_CIHHEOKFADJ: 0 hits
+  SUB SilentMethod_MOHAJFPNAAD: 0 hits
+  SUB SilentMethod_CHBHFOIAMDE: 0 hits
+OFFSETS_JSON={"AimStartPosition": 96007468, "ArmBoneLeft": 97358740, "ArmBoneRight": 97359104, "AutoPickUpHelper_DoAutoPickUp": 110091012, "BeforeCCTUpdate": 95475360, "Camera_get_aspect": 148121060, "Camera_set_aspect": 148121140, "ComponentGetTransform": 148482592, "CurrentInGameUIScene": 98259748, "CurrentMatch": 98271056, "FootBoneLeft": 97359468, "FootBoneRight": 97359832, "GameObjectActiveInHierarchy": 148491876, "GarenaResetGuest": 120845960, "GetAimRotation": 95459868, "GetCamera": 148128952, "GetForward": 148547676, "GetGameObject": 95683620, "GetHp": 96026168, "GetIsDieing": 95433592, "GetIsFiring": 95442064, "GetIsSighting": 95483068, "GetIsVisible": 95556116, "GetLocalPlayer": 98261912, "GetMaxHP": 95378252, "GetPosition": 96273244, "GetWeaponOnHand1": 95393944, "GetWeaponSubType": 96208892, "GetWeaponType": 96208712, "HandBoneLeft": 97360196, "HandBoneRight": 97360560, "HeadTF": 96165172, "HipTF": 96165604, "IsLocalPlayerAlive": 99672796, "LeftAnkleTF": 96166700, "LeftForeArmTF": 95532416, "LeftHandTF": 95531896, "LeftToeTF": 96167236, "LegBoneLeft": 97358012, "LegBoneRight": 97358376, "LocalPlayerUserID": 98271852, "Name": 95509236, "NeckBone": 97360924, "PlayerAvatarInitialized": 95512636, "PlayerFireColliders": 95558300, "PlayerGetBadgeInfoInGame": 95561512, "PlayerGetHeadCollider": 95527848, "PlayerIsFiring": 95442064, "PlayerIsInVehicle": 95434304, "PlayerReallyDead": 95542624, "PlayerUserID": 95507840, "RenderSettings_get_fog": 148231216, "RenderSettings_get_fogDensity": 148232148, "RenderSettings_get_fogEndDist": 148231508, "RenderSettings_set_fog": 148231280, "RenderSettings_set_fogDensity": 148232212, "RenderSettings_set_fogEndDist": 148231572, "ResetGuest": 120802920, "RightAnkleTF": 96166968, "RightForeArmTF": 95532676, "RightHandTF": 95532156, "RightToeTF": 96167516, "RootTF": 95527172, "SetAim": 95536096, "SpineTF": 95501424, "TransformGetLocalRotation": 148546560, "TransformGetPosition": 148545340, "TransformGetRotation": 148546092, "TransformSetLocalRotation": 148546776, "UnityFrameCount": 148533080, "WorldToViewpoint": 148127288}

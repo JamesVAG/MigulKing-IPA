@@ -1,0 +1,8 @@
+string 'Master Switch': ['0x112b22']
+string 'Enemy ESP': ['0x112ba9']
+string 'Streamproof': ['0x112cbf']
+string 'ESP master switch is off': ['0x112235']
+string 'ESP projection active': ['0x1122ae']
+string 'Waiting for master switch, weapon config or trigger': ['0x11212d']
+
+== xrefs ==

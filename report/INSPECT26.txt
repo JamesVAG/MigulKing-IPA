@@ -1,0 +1,476 @@
+== offset names A @ 0x2229148 (124 entries) ==
+  [  0] dest=0x2235498 name='PlayerAvatarInitialized'
+  [  1] dest=0x22354a0 name='TransformGetRotation'
+  [  2] dest=0x22354a8 name='PlayerReallyDead'
+  [  3] dest=0x22354b0 name='LocalPlayerUserID'
+  [  4] dest=0x22354b8 name='PlayerUserID'
+  [  5] dest=0x22354c0 name='CurrentMatch'
+  [  6] dest=0x22354c8 name='GetHp'
+  [  7] dest=0x22354d0 name='IsLocalPlayerAlive'
+  [  8] dest=0x22354d8 name='GetLocalPlayer'
+  [  9] dest=0x22354e0 name='GetHeadPositions'
+  [ 10] dest=0x22354e8 name='GetPosition'
+  [ 11] dest=0x22354f0 name='ComponentGetTransform'
+  [ 12] dest=0x22354f8 name='GetCamera'
+  [ 13] dest=0x2235500 name='WorldToViewpoint'
+  [ 14] dest=0x2235508 name='GetIsVisible'
+  [ 15] dest=0x2235510 name='GetIsLocalTeam'
+  [ 16] dest=0x2235518 name='GetIsDieing'
+  [ 17] dest=0x2235520 name='GetMaxHP'
+  [ 18] dest=0x2235528 name='GetForward'
+  [ 19] dest=0x2235530 name='GetIsSighting'
+  [ 20] dest=0x2235538 name='GetIsFiring'
+  [ 21] dest=0x2235540 name='Name'
+  [ 22] dest=0x2235548 name='ShowPopupNoAnim'
+  [ 23] dest=0x2235550 name='GetGameObject'
+  [ 24] dest=0x2235558 name='GetITransformNode'
+  [ 25] dest=0x2235560 name='SetAim'
+  [ 26] dest=0x2235568 name='GetWeaponOnHand1'
+  [ 27] dest=0x2235570 name='GetWeaponType'
+  [ 28] dest=0x2235578 name='GetWeaponSubType'
+  [ 29] dest=0x2235580 name='GetAimRotation'
+  [ 30] dest=0x2235588 name='PlayerIsInVehicle'
+  [ 31] dest=0x2235590 name='PlayerFireColliders'
+  [ 32] dest=0x2235598 name='HeadTF'
+  [ 33] dest=0x22355a0 name='HipTF'
+  [ 34] dest=0x22355a8 name='RootTF'
+  [ 35] dest=0x22355b0 name='NeckBone'
+  [ 36] dest=0x22355b8 name='LeftAnkleTF'
+  [ 37] dest=0x22355c0 name='RightAnkleTF'
+  [ 38] dest=0x22355c8 name='LeftToeTF'
+  [ 39] dest=0x22355d0 name='RightToeTF'
+  [ 40] dest=0x22355d8 name='LeftHandTF'
+  [ 41] dest=0x22355e0 name='RightHandTF'
+  [ 42] dest=0x22355e8 name='LeftForeArmTF'
+  [ 43] dest=0x22355f0 name='RightForeArmTF'
+  [ 44] dest=0x22355f8 name='ArmBoneLeft'
+  [ 45] dest=0x2235600 name='ArmBoneRight'
+  [ 46] dest=0x2235608 name='LegBoneLeft'
+  [ 47] dest=0x2235610 name='LegBoneRight'
+  [ 48] dest=0x2235618 name='FootBoneLeft'
+  [ 49] dest=0x2235620 name='FootBoneRight'
+  [ 50] dest=0x2235628 name='HandBoneLeft'
+  [ 51] dest=0x2235630 name='HandBoneRight'
+  [ 52] dest=0x2235638 name='SpineTF'
+  [ 53] dest=0x2235640 name='PhysicsRaycast'
+  [ 54] dest=0x2235648 name='PlayerGetHeadCollider'
+  [ 55] dest=0x2235650 name='TransformGetPosition'
+  [ 56] dest=0x2235658 name='TransformGetLocalRotation'
+  [ 57] dest=0x2235660 name='TransformSetLocalRotation'
+  [ 58] dest=0x2235668 name='CurrentInGameUIScene'
+  [ 59] dest=0x2235670 name='OnBtnDown'
+  [ 60] dest=0x2235678 name='OnBtnUp'
+  [ 61] dest=0x2235680 name='AutoPickUpHelper_DoAutoPickUp'
+  [ 62] dest=0x2235688 name='RenderSettings_set_fog'
+  [ 63] dest=0x2235690 name='RenderSettings_get_fog'
+  [ 64] dest=0x2235698 name='RenderSettings_set_fogDensity'
+  [ 65] dest=0x22356a0 name='RenderSettings_set_fogEndDist'
+  [ 66] dest=0x22356a8 name='RenderSettings_get_fogEndDist'
+  [ 67] dest=0x22356b0 name='RenderSettings_get_fogDensity'
+  [ 68] dest=0x22356b8 name='Camera_set_aspect'
+  [ 69] dest=0x22356c0 name='Camera_get_aspect'
+  [ 70] dest=0x22356c8 name='AimStartPosition'
+  [ 71] dest=0x22356d0 name='PlayerIsFiring'
+  [ 72] dest=0x22356d8 name='UnityFrameCount'
+  [ 73] dest=0x22356e0 name='BeforeCCTUpdate'
+  [ 74] dest=0x22356e8 name='MatchGetActivePlayers'
+  [ 75] dest=0x22356f0 name='GameObjectActiveInHierarchy'
+  [ 76] dest=0x22356f8 name='RendererEnabled'
+  [ 77] dest=0x2235700 name='OnCalcDamage'
+  [ 78] dest=0x2235708 name='SilentMethod_LHNJLFOINDO'
+  [ 79] dest=0x2235710 name='SilentMethod_CIHHEOKFADJ'
+  [ 80] dest=0x2235718 name='SilentMethod_MOHAJFPNAAD'
+  [ 81] dest=0x2235720 name='SilentMethod_CHBHFOIAMDE'
+  [ 82] dest=0x2235728 name='NoRecoilBase'
+  [ 83] dest=0x2235730 name='NoRecoilDerived'
+  [ 84] dest=0x2235738 name='PlayerGetBadgeInfoInGame'
+  [ 85] dest=0x2235488 name='GarenaResetGuest'
+  [ 86] dest=0x2235490 name='ResetGuest'
+  [ 87] dest=0x2235448 name='SvcStat64PostSite'
+  [ 88] dest=0x2235360 name='GgpHashXXH64'
+  [ 89] dest=0x2235368 name='StubFstat'
+  [ 90] dest=0x2235370 name='StubStatfs'
+  [ 91] dest=0x2235378 name='StubFcntl'
+  [ 92] dest=0x2235380 name='StubLstat'
+  [ 93] dest=0x2235388 name='StubOpen'
+  [ 94] dest=0x2235390 name='StubStat'
+  [ 95] dest=0x2235398 name='StubAccess'
+  [ 96] dest=0x22353a0 name='StubTaskInfo'
+  [ 97] dest=0x22353a8 name='StubCC_MD5'
+  [ 98] dest=0x22353b0 name='StubDyldHeader'
+  [ 99] dest=0x22353b8 name='StubDyldName'
+  [100] dest=0x22353c0 name='StubDyldCount'
+  [101] dest=0x22353c8 name='StubFopen'
+  [102] dest=0x22353d0 name='StubOpendir'
+  [103] dest=0x22353d8 name='StubReaddir'
+  [104] dest=0x22353e0 name='StubClosedir'
+  [105] dest=0x22353e8 name='StubCC_SHA256'
+  [106] dest=0x22353f0 name='StubVmReadOverwrite'
+  [107] dest=0x22353f8 name='StubDladdr'
+  [108] dest=0x2235400 name='StubSysctl'
+  [109] dest=0x2235408 name='StubSysctlbyname'
+  [110] dest=0x2235410 name='StubDyldSlide'
+  [111] dest=0x2235418 name='StubDlopen'
+  [112] dest=0x2235420 name='StubDlsym'
+  [113] dest=0x2235428 name='StubObjcCopyImageNames'
+  [114] dest=0x2235430 name='StubMethodGetImplementation'
+  [115] dest=0x2235438 name='StubClassGetMethodImplementation'
+  [116] dest=0x2235440 name='StubRealpath'
+  [117] dest=0x2235458 name='XxhText9567020'
+  [118] dest=0x2235460 name='XxhUpdate969C144'
+  [119] dest=0x2235468 name='Xxh64_0x96814fc'
+  [120] dest=0x2235470 name='SilentGdkBase'
+  [121] dest=0x2235478 name='SilentGdkOverride'
+  [122] dest=0x2235480 name='GgpObjcCheck'
+  [123] dest=0x2235450 name='GgpVmBlrX8'
+
+== offset names B @ 0x2228908 (10 entries) ==
+  [  0] dest=0x0 name=None
+  [  1] dest=0x5b0c name=None
+  [  2] dest=0x5938 name=None
+  [  3] dest=0x0 name=None
+  [  4] dest=0x6200 name=None
+  [  5] dest=0x6204 name=None
+  [  6] dest=0x0 name=None
+  [  7] dest=0x6200 name=None
+  [  8] dest=0x62c4 name=None
+  [  9] dest=0x554c name=None
+
+== call sites of keychain stubs ==
+  0x71d0: bl SecItemCopyMatching
+  0x7548: bl SecItemDelete
+  0x75ac: bl SecItemAdd
+  0x7968: bl SecItemDelete
+  0x7c88: bl SecKeyCopyAttributes
+  0x7ddc: bl SecKeyCopyExternalRepresentation
+  0xb744: bl SecRandomCopyBytes
+
+== around SecItemDelete @ 0x7548 ==
+  0x7428: add x8, x8, #1
+  0x742c: cmp x8, #0x13
+  0x7430: b.ne #0x7424
+  0x7434: b #0x743c
+  0x7438: mov x21, x0
+  0x743c: mov x0, x19
+  0x7440: bl #0x107ca0
+  0x7444: mov x0, x21
+  0x7448: bl #0x1077f0
+  0x744c: brk #1
+  0x7450: sub sp, sp, #0x80
+  0x7454: stp x24, x23, [sp, #0x40]
+  0x7458: stp x22, x21, [sp, #0x50]
+  0x745c: stp x20, x19, [sp, #0x60]
+  0x7460: stp x29, x30, [sp, #0x70]
+  0x7464: add x29, sp, #0x70
+  0x7468: mov x20, x1
+  0x746c: adrp x8, #0x2228000
+  0x7470: ldr x8, [x8, #0xc8]
+  0x7474: ldr x8, [x8]
+  0x7478: str x8, [sp, #0x38]
+  0x747c: bl #0x107cac
+  0x7480: mov x19, x0
+  0x7484: mov x0, x20
+  0x7488: bl #0x107cac
+  0x748c: mov x20, x0
+  0x7490: adrp x8, #0x2234000
+  0x7494: ldr x1, [x8, #0x1d8]
+  0x7498: mov x0, x20
+  0x749c: bl #0x107c88
+  0x74a0: cbz x0, #0x75c8
+  0x74a4: adrp x8, #0x2234000
+  0x74a8: ldr x1, [x8, #0x348]
+  0x74ac: mov x0, x20
+  0x74b0: mov w2, #4
+  0x74b4: bl #0x107c88
+  0x74b8: mov x29, x29
+  0x74bc: bl #0x107cd0
+  0x74c0: mov x21, x0
+  0x74c4: adrp x8, #0x2228000
+  0x74c8: ldr x8, [x8, #0x140]
+  0x74cc: ldr x8, [x8]
+  0x74d0: adrp x9, #0x2228000
+  0x74d4: ldr x9, [x9, #0x148]
+  0x74d8: ldr x9, [x9]
+  0x74dc: str x9, [sp, #0x20]
+  0x74e0: adrp x9, #0x2228000
+  0x74e4: ldr x9, [x9, #0x138]
+  0x74e8: ldr x9, [x9]
+  0x74ec: stp x8, x9, [sp, #8]
+  0x74f0: bl #0xd9d8
+  0x74f4: bl #0x107cac
+  0x74f8: mov x23, x0
+  0x74fc: adrp x8, #0x2228000
+  0x7500: ldr x8, [x8, #0x110]
+  0x7504: ldr x8, [x8]
+  0x7508: str x8, [sp, #0x18]
+  0x750c: stp x0, x19, [sp, #0x28]
+  0x7510: adrp x8, #0x2234000
+  0x7514: ldr x0, [x8, #0xe00]
+  0x7518: nop 
+  0x751c: ldr x1, [x8, #0x2d8]
+  0x7520: add x2, sp, #0x20
+  0x7524: add x3, sp, #8
+  0x7528: mov w4, #3
+  0x752c: bl #0x107c88
+  0x7530: mov x29, x29
+  0x7534: bl #0x107cd0
+  0x7538: mov x22, x0
+  0x753c: mov x0, x23
+  0x7540: bl #0x107ca0
+  0x7544: mov x0, x22
+  0x7548: bl #0x107778
+  0x754c: adrp x8, #0x2234000
+  0x7550: ldr x1, [x8, #0x3d8]
+  0x7554: mov x0, x22
+  0x7558: bl #0x107c88
+  0x755c: mov x23, x0
+  0x7560: adrp x8, #0x2228000
+  0x7564: ldr x8, [x8, #0x170]
+  0x7568: ldr x3, [x8]
+  0x756c: adrp x8, #0x2234000
+  0x7570: ldr x24, [x8, #0x390]
+  0x7574: mov x1, x24
+  0x7578: mov x2, x21
+  0x757c: bl #0x107c88
+  0x7580: adrp x8, #0x2228000
+  0x7584: ldr x8, [x8, #0x108]
+  0x7588: ldr x2, [x8]
+  0x758c: adrp x8, #0x2228000
+  0x7590: ldr x8, [x8, #0x100]
+  0x7594: ldr x3, [x8]
+  0x7598: mov x0, x23
+  0x759c: mov x1, x24
+  0x75a0: bl #0x107c88
+  0x75a4: mov x0, x23
+  0x75a8: mov x1, #0
+  0x75ac: bl #0x107760
+  0x75b0: mov x0, x23
+  0x75b4: bl #0x107ca0
+  0x75b8: mov x0, x22
+  0x75bc: bl #0x107ca0
+  0x75c0: mov x0, x21
+  0x75c4: bl #0x107ca0
+  0x75c8: mov x0, x20
+  0x75cc: bl #0x107ca0
+  0x75d0: mov x0, x19
+  0x75d4: bl #0x107ca0
+
+== around SecItemAdd @ 0x75ac ==
+  0x748c: mov x20, x0
+  0x7490: adrp x8, #0x2234000
+  0x7494: ldr x1, [x8, #0x1d8]
+  0x7498: mov x0, x20
+  0x749c: bl #0x107c88
+  0x74a0: cbz x0, #0x75c8
+  0x74a4: adrp x8, #0x2234000
+  0x74a8: ldr x1, [x8, #0x348]
+  0x74ac: mov x0, x20
+  0x74b0: mov w2, #4
+  0x74b4: bl #0x107c88
+  0x74b8: mov x29, x29
+  0x74bc: bl #0x107cd0
+  0x74c0: mov x21, x0
+  0x74c4: adrp x8, #0x2228000
+  0x74c8: ldr x8, [x8, #0x140]
+  0x74cc: ldr x8, [x8]
+  0x74d0: adrp x9, #0x2228000
+  0x74d4: ldr x9, [x9, #0x148]
+  0x74d8: ldr x9, [x9]
+  0x74dc: str x9, [sp, #0x20]
+  0x74e0: adrp x9, #0x2228000
+  0x74e4: ldr x9, [x9, #0x138]
+  0x74e8: ldr x9, [x9]
+  0x74ec: stp x8, x9, [sp, #8]
+  0x74f0: bl #0xd9d8
+  0x74f4: bl #0x107cac
+  0x74f8: mov x23, x0
+  0x74fc: adrp x8, #0x2228000
+  0x7500: ldr x8, [x8, #0x110]
+  0x7504: ldr x8, [x8]
+  0x7508: str x8, [sp, #0x18]
+  0x750c: stp x0, x19, [sp, #0x28]
+  0x7510: adrp x8, #0x2234000
+  0x7514: ldr x0, [x8, #0xe00]
+  0x7518: nop 
+  0x751c: ldr x1, [x8, #0x2d8]
+  0x7520: add x2, sp, #0x20
+  0x7524: add x3, sp, #8
+  0x7528: mov w4, #3
+  0x752c: bl #0x107c88
+  0x7530: mov x29, x29
+  0x7534: bl #0x107cd0
+  0x7538: mov x22, x0
+  0x753c: mov x0, x23
+  0x7540: bl #0x107ca0
+  0x7544: mov x0, x22
+  0x7548: bl #0x107778
+  0x754c: adrp x8, #0x2234000
+  0x7550: ldr x1, [x8, #0x3d8]
+  0x7554: mov x0, x22
+  0x7558: bl #0x107c88
+  0x755c: mov x23, x0
+  0x7560: adrp x8, #0x2228000
+  0x7564: ldr x8, [x8, #0x170]
+  0x7568: ldr x3, [x8]
+  0x756c: adrp x8, #0x2234000
+  0x7570: ldr x24, [x8, #0x390]
+  0x7574: mov x1, x24
+  0x7578: mov x2, x21
+  0x757c: bl #0x107c88
+  0x7580: adrp x8, #0x2228000
+  0x7584: ldr x8, [x8, #0x108]
+  0x7588: ldr x2, [x8]
+  0x758c: adrp x8, #0x2228000
+  0x7590: ldr x8, [x8, #0x100]
+  0x7594: ldr x3, [x8]
+  0x7598: mov x0, x23
+  0x759c: mov x1, x24
+  0x75a0: bl #0x107c88
+  0x75a4: mov x0, x23
+  0x75a8: mov x1, #0
+  0x75ac: bl #0x107760
+  0x75b0: mov x0, x23
+  0x75b4: bl #0x107ca0
+  0x75b8: mov x0, x22
+  0x75bc: bl #0x107ca0
+  0x75c0: mov x0, x21
+  0x75c4: bl #0x107ca0
+  0x75c8: mov x0, x20
+  0x75cc: bl #0x107ca0
+  0x75d0: mov x0, x19
+  0x75d4: bl #0x107ca0
+  0x75d8: ldr x8, [sp, #0x38]
+  0x75dc: adrp x9, #0x2228000
+  0x75e0: ldr x9, [x9, #0xc8]
+  0x75e4: ldr x9, [x9]
+  0x75e8: cmp x9, x8
+  0x75ec: b.ne #0x7608
+  0x75f0: ldp x29, x30, [sp, #0x70]
+  0x75f4: ldp x20, x19, [sp, #0x60]
+  0x75f8: ldp x22, x21, [sp, #0x50]
+  0x75fc: ldp x24, x23, [sp, #0x40]
+  0x7600: add sp, sp, #0x80
+  0x7604: ret 
+  0x7608: bl #0x10794c
+  0x760c: b #0x7610
+  0x7610: mov x23, x0
+  0x7614: b #0x764c
+  0x7618: mov x8, x23
+  0x761c: mov x23, x0
+  0x7620: mov x0, x8
+  0x7624: b #0x7650
+  0x7628: mov x23, x0
+  0x762c: b #0x7654
+  0x7630: b #0x7634
+  0x7634: mov x23, x0
+  0x7638: b #0x765c
+
+== around SecItemDelete @ 0x7968 ==
+  0x7848: mov x0, x19
+  0x784c: bl #0x107ca0
+  0x7850: mov x0, x20
+  0x7854: bl #0x1077f0
+  0x7858: brk #1
+  0x785c: sub sp, sp, #0x70
+  0x7860: stp x22, x21, [sp, #0x40]
+  0x7864: stp x20, x19, [sp, #0x50]
+  0x7868: stp x29, x30, [sp, #0x60]
+  0x786c: add x29, sp, #0x60
+  0x7870: adrp x8, #0x2228000
+  0x7874: ldr x8, [x8, #0xc8]
+  0x7878: ldr x8, [x8]
+  0x787c: stur x8, [x29, #-0x28]
+  0x7880: adrp x8, #0x127000
+  0x7884: add x8, x8, #0x248
+  0x7888: ldr q0, [x8]   ; "license_key"
+  0x788c: str q0, [sp, #0x20]
+  0x7890: ldr x8, [x8, #0x10]
+  0x7894: str x8, [sp, #0x30]
+  0x7898: add x19, sp, #8
+  0x789c: add x0, sp, #8
+  0x78a0: add x1, sp, #0x20
+  0x78a4: bl #0xdb24
+  0x78a8: adrp x8, #0x2234000
+  0x78ac: ldr x0, [x8, #0xdb8]
+  0x78b0: nop 
+  0x78b4: ldr x1, [x8, #0x3b8]
+  0x78b8: add x2, sp, #8
+  0x78bc: bl #0x107c88
+  0x78c0: mov x29, x29
+  0x78c4: bl #0x107cd0
+  0x78c8: mov x8, #0
+  0x78cc: strb wzr, [x19, x8]
+  0x78d0: add x8, x8, #1
+  0x78d4: cmp x8, #0xc
+  0x78d8: b.ne #0x78cc
+  0x78dc: bl #0x107cac
+  0x78e0: mov x19, x0
+  0x78e4: adrp x8, #0x2228000
+  0x78e8: ldr x8, [x8, #0x140]
+  0x78ec: ldr x8, [x8]
+  0x78f0: adrp x9, #0x2228000
+  0x78f4: ldr x9, [x9, #0x148]
+  0x78f8: ldr x9, [x9]
+  0x78fc: str x9, [sp, #0x20]
+  0x7900: adrp x9, #0x2228000
+  0x7904: ldr x9, [x9, #0x138]
+  0x7908: ldr x9, [x9]
+  0x790c: stp x8, x9, [sp, #8]
+  0x7910: bl #0xd9d8
+  0x7914: bl #0x107cac
+  0x7918: mov x20, x0
+  0x791c: adrp x8, #0x2228000
+  0x7920: ldr x8, [x8, #0x110]
+  0x7924: ldr x8, [x8]
+  0x7928: str x8, [sp, #0x18]
+  0x792c: stp x0, x19, [sp, #0x28]
+  0x7930: adrp x8, #0x2234000
+  0x7934: ldr x0, [x8, #0xe00]
+  0x7938: nop 
+  0x793c: ldr x1, [x8, #0x2d8]
+  0x7940: add x2, sp, #0x20
+  0x7944: add x3, sp, #8
+  0x7948: mov w4, #3
+  0x794c: bl #0x107c88
+  0x7950: mov x29, x29
+  0x7954: bl #0x107cd0
+  0x7958: mov x21, x0
+  0x795c: mov x0, x20
+  0x7960: bl #0x107ca0
+  0x7964: mov x0, x21
+  0x7968: bl #0x107778
+  0x796c: mov x0, x21
+  0x7970: bl #0x107ca0
+  0x7974: mov x0, x19
+  0x7978: bl #0x107ca0
+  0x797c: mov x0, x19
+  0x7980: bl #0x107ca0
+  0x7984: adrp x8, #0x2234000
+  0x7988: ldr x0, [x8, #0xdc0]
+  0x798c: nop 
+  0x7990: ldr x1, [x8, #0x1e8]
+  0x7994: bl #0x107c88
+  0x7998: mov x29, x29
+  0x799c: bl #0x107cd0
+  0x79a0: mov x19, x0
+  0x79a4: bl #0x731c
+  0x79a8: mov x29, x29
+  0x79ac: bl #0x107cd0
+  0x79b0: mov x20, x0
+  0x79b4: adrp x8, #0x2234000
+  0x79b8: ldr x1, [x8, #0x200]
+  0x79bc: mov x0, x19
+  0x79c0: mov x2, x20
+  0x79c4: mov x3, #0
+  0x79c8: bl #0x107c88
+  0x79cc: mov x0, x20
+  0x79d0: bl #0x107ca0
+  0x79d4: mov x0, x19
+  0x79d8: bl #0x107ca0
+  0x79dc: ldur x8, [x29, #-0x28]
+  0x79e0: adrp x9, #0x2228000
+  0x79e4: ldr x9, [x9, #0xc8]
+  0x79e8: ldr x9, [x9]
+  0x79ec: cmp x9, x8
+  0x79f0: b.ne #0x7a08
+  0x79f4: ldp x29, x30, [sp, #0x60]

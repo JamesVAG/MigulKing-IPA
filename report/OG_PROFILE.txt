@@ -1,0 +1,53 @@
+== profile Payload/External.app/embedded.mobileprovision 19668
+  Name: 00008030-000C64C43C05402EZNLTDU
+  TeamIdentifier: ['ZYVN84RRCJ']
+  TeamName: cesar terrero
+  UUID: 3136da40-f9f4-4f38-8de0-b84dc1ce3193
+  ExpirationDate: 2027-10-04 16:27:57
+  ProvisionedDevices: 1 devices
+  ApplicationIdentifierPrefix: ['ZYVN84RRCJ']
+  Entitlements:
+    application-identifier: ZYVN84RRCJ.app.salmon632.kumquat9999
+    aps-environment: production
+    com.apple.developer.ClassKit-environment: ['production']
+    com.apple.developer.applesignin: ['Default']
+    com.apple.developer.associated-domains: *
+    com.apple.developer.authentication-services.autofill-credential-provider: True
+    com.apple.developer.avfoundation.multitasking-camera-access: True
+    com.apple.developer.coremedia.hls.low-latency: True
+    com.apple.developer.devicecheck.appattest-environment: ['development', 'production']
+    com.apple.developer.game-center: True
+    com.apple.developer.healthkit: True
+    com.apple.developer.healthkit.access: ['health-records']
+    com.apple.developer.healthkit.background-delivery: True
+    com.apple.developer.healthkit.recalibrate-estimates: True
+    com.apple.developer.homekit: True
+    com.apple.developer.icloud-container-development-container-identifiers: []
+    com.apple.developer.icloud-container-identifiers: []
+    com.apple.developer.icloud-services: *
+    com.apple.developer.in-app-payments: []
+    com.apple.developer.kernel.extended-virtual-addressing: True
+    com.apple.developer.kernel.increased-debugging-memory-limit: True
+    com.apple.developer.kernel.increased-memory-limit: True
+    com.apple.developer.networking.HotspotConfiguration: True
+    com.apple.developer.networking.multipath: True
+    com.apple.developer.networking.networkextension: ['app-proxy-provider', 'content-filter-provider', 'packet-tunnel-provider', 'dns-proxy', 'dns-settings', 'relay', 'url-filter-provider', 'hotspot-provider']
+    com.apple.developer.networking.vpn.api: ['allow-vpn']
+    com.apple.developer.networking.wifi-info: True
+    com.apple.developer.nfc.readersession.formats: ['NDEF', 'TAG', 'PACE']
+    com.apple.developer.pass-type-identifiers: ['ZYVN84RRCJ.*']
+    com.apple.developer.siri: True
+    com.apple.developer.system-extension.install: True
+    com.apple.developer.team-identifier: ZYVN84RRCJ
+    com.apple.developer.ubiquity-container-identifiers: []
+    com.apple.developer.ubiquity-kvstore-identifier: ZYVN84RRCJ.*
+    com.apple.developer.user-fonts: ['app-usage', 'system-installation']
+    com.apple.developer.usernotifications.communication: True
+    com.apple.developer.usernotifications.time-sensitive: True
+    com.apple.developer.weatherkit: True
+    com.apple.developer.wifi-aware: ['Publish', 'Subscribe']
+    com.apple.external-accessory.wireless-configuration: True
+    com.apple.security.application-groups: ['group.f1e90402f34a0f11.4', 'group.f1e90402f34a0f11.3', 'group.f1e90402f34a0f11.2', 'group.f1e90402f34a0f11.5', 'group.f1e90402f34a0f11.1']
+    get-task-allow: False
+    inter-app-audio: True
+    keychain-access-groups: ['ZYVN84RRCJ.*', 'com.apple.token']
