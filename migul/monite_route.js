@@ -112,7 +112,7 @@ async function moniteAuth(req, env) {
       }
     }
   }
-  if (!ok) return jres({ valid: false, detail: why });
+  if (!ok) return jres({ valid: false, detail: why }, 401);
   let act = now;
   if (rec) {
     if (!Array.isArray(rec.devices)) rec.devices = [];
@@ -143,7 +143,7 @@ async function moniteAuth(req, env) {
     offsets_enabled: offsets_enabled,
     offset_revision: offset_revision,
     offsets: {},
-    features: {},
+    features: { guest_reset: true, menu_gesture: true, running_badge: true, telemetry_ingest: true },
     disabled: [],
     state: "ACTIVE",
     plan: "ACTIVE",
