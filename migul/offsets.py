@@ -100,56 +100,54 @@ def main(argv):
         end = md.find(b"\0", s_off + rel)
         return md[s_off + rel : end].decode("utf-8", "replace")
 
-    for esz in (32, 28):
-        n = m_size // esz
-        print(f"try esz {esz}: {n} methods")
-        hits = {}
-        for i in range(n):
-            q = m_off + i * esz
-            if q + esz > len(md):
+    esz = 32
+    n = m_size // esz
+    exact = {}
+    like = {}
+    TL = [t.lower() for t in TARGETS]
+    for i in range(n):
+        q = m_off + i * esz
+        name_idx = struct.unpack_from("<i", md, q)[0]
+        if not (0 <= name_idx < s_size):
+            continue
+        nm = cstr(name_idx)
+        if nm in TARGETS:
+            exact.setdefault(nm, []).append(i)
+        low = nm.lower()
+        for t in TL:
+            if t in low:
+                like.setdefault(t, []).append((nm, i))
                 break
-            name_idx = struct.unpack_from("<i", md, q)[0]
-            if not (0 <= name_idx < s_size):
-                continue
-            nm = cstr(name_idx)
-            if nm in TARGETS or nm == "Update":
-                hits.setdefault(nm, []).append(i)
-        matched = sum(1 for t in TARGETS if t in hits)
-        print(f"  matched targets {matched}/{len(TARGETS)}; sample: {list(hits.items())[:3]}")
-        if matched > 40:
-            # inspect token of first GetHp
-            if "GetHp" in hits:
-                i = hits["GetHp"][0]
-                q = m_off + i * esz
-                vals = struct.unpack_from("<" + "i" * 6, md, q)
-                print("  GetHp idx", i, "fields", vals)
-            break
+    print("exact matched:", sorted(exact.keys()))
+    print("like counts:", {k: len(v) for k, v in like.items()})
+    for k in sorted(like.keys()):
+        if k not in exact:
+            print("  like", k, like[k][:4])
 
     # module struct
     mod_str = b"Assembly-CSharp.dll\0"
     o = uf.find(mod_str)
-    print("Assembly-CSharp.dll at", hex(o))
     va = off2va(o)
     pat = struct.pack("<Q", va)
-    refs = []
-    q = 0
-    while True:
-        r = uf.find(pat, q)
-        if r < 0:
-            break
-        refs.append(r)
-        q = r + 1
-    print("module struct refs", [hex(x) for x in refs])
-    for r in refs[:1]:
-        cnt = struct.unpack_from("<I", uf, r + 8)[0]
-        mp = struct.unpack_from("<Q", uf, r + 0x10)[0]
-        mp_off = va2off(mp)
-        print(f"  module @ {r:#x} va {off2va(r):#x}: methodPointerCount {cnt}, methodPointers {mp:#x} off {mp_off:#x}")
-        first = struct.unpack_from("<Q", uf, mp_off)[0]
-        last = struct.unpack_from("<Q", uf, mp_off + (cnt - 1) * 8)[0]
-        print(f"   first {first:#x} last {last:#x}")
-        # dump a few words after moduleName to see layout
-        print("   module words:", [hex(x) for x in struct.unpack_from("<8Q", uf, r)])
+    mod = uf.find(pat)
+    cnt = struct.unpack_from("<I", uf, mod + 8)[0]
+    mp = struct.unpack_from("<Q", uf, mod + 0x10)[0]
+    mp_off = va2off(mp)
+    print(f"module @ {mod:#x}: count {cnt} ptrs {mp:#x} off {mp_off:#x}")
+
+    def ptr(k):
+        if 0 <= k < cnt:
+            return struct.unpack_from("<Q", uf, mp_off + k * 8)[0]
+        return None
+
+    for name, idxs in sorted(exact.items()):
+        for i in idxs[:3]:
+            v = struct.unpack_from("<6i4H", md, m_off + i * esz)
+            tok = v[5]
+            c1 = ptr(i)
+            c2 = ptr(tok & 0xFFFFFF)
+            c3 = ptr((tok >> 8) & 0xFFFFFF)
+            print(f"  {name} idx {i} decl {v[1]} token {tok:#x}: ptr[i]={c1 if c1 is None else hex(c1)} tok24={c2 if c2 is None else hex(c2)} tok>>8={c3 if c3 is None else hex(c3)}")
     return 0
 
 
