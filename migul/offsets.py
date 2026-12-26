@@ -96,9 +96,9 @@ def main(argv):
 
     m_off, m_size = H["methods"]
     s_off, s_size = H["string"]
-    esz = 32
+    esz = 40
     n = m_size // esz
-    print("methods", n, "esz32 rem", m_size % 32, "esz36 div", m_size % 36, "stringTable", s_size)
+    print("methods", n, "esz40 rem", m_size % 40, "stringTable", s_size)
 
     def cstr(rel):
         if not (0 <= rel < s_size):
@@ -195,9 +195,9 @@ def main(argv):
             if v == 0:
                 zero += 1
         print(f"  +{o}: tok6 {tok6} small {small} ffff {ffff} zero {zero}")
-    print("orphan sample (idx 342786..342800):")
-    for i in list(range(342786, 342801)):
-        print(f"  {i}: name {mnames[i]!r} raw {[hex(x) for x in struct.unpack_from('<8I', md, m_off + i * esz)]}")
+    print("sample methods:")
+    for i in list(range(0, 6)):
+        print(f"  {i}: name {mnames[i]!r} raw {[hex(x) for x in struct.unpack_from('<10I', md, m_off + i * esz)]}")
     # find the string-table offsets of a few raw names and search for references in methods
     raw_str_bytes = md[s_off : s_off + s_size]
     for needle in (b"get_NeckBone", b"GetHeadTF", b"get_HeadTF"):
@@ -304,7 +304,7 @@ def main(argv):
                 pv = method_ptr(i)
                 print(f"  {nm} idx {i} img {im['name'] if im else '?'} token {tokens[i]:#x} ptr {hex(pv) if pv else pv}")
                 if nm == "CurrentMatch":
-                    print("    raw", [hex(x) for x in struct.unpack_from("<8I", md, m_off + i * esz)])
+                    print("    raw", [hex(x) for x in struct.unpack_from("<10I", md, m_off + i * esz)])
                 break
 
     # ---- index names ----
