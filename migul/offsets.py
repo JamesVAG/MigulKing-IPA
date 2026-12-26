@@ -119,6 +119,7 @@ def main(argv):
                 like.setdefault(t, []).append((nm, i))
                 break
     print("exact matched:", sorted(exact.keys()))
+    print("exact counts:", {k: len(v) for k, v in exact.items()})
     print("like counts:", {k: len(v) for k, v in like.items()})
     for k in sorted(like.keys()):
         if k not in exact:
