@@ -146,9 +146,46 @@ def main(argv):
             v = struct.unpack_from("<6i4H", md, m_off + i * esz)
             tok = v[5]
             c1 = ptr(i)
-            c2 = ptr(tok & 0xFFFFFF)
-            c3 = ptr((tok >> 8) & 0xFFFFFF)
-            print(f"  {name} idx {i} decl {v[1]} token {tok:#x}: ptr[i]={c1 if c1 is None else hex(c1)} tok24={c2 if c2 is None else hex(c2)} tok>>8={c3 if c3 is None else hex(c3)}")
+            print(f"  {name} idx {i} token {tok:#x} ptr[i]={c1 if c1 is None else hex(c1)}")
+
+    # fuzzy resolution for every Wine name
+    name_idx = {}
+    for i in range(cnt):
+        q = m_off + i * esz
+        ni = struct.unpack_from("<i", md, q)[0]
+        if 0 <= ni < s_size:
+            nm = cstr(ni)
+            name_idx.setdefault(nm, []).append(i)
+    lower = {}
+    for nm, idxs in name_idx.items():
+        lower.setdefault(nm.lower(), []).extend(idxs)
+
+    resolved = {}
+    amb = {}
+    for T in TARGETS:
+        variants = [T, T.lower(), "get_" + T, "get_" + T.lower(), "get" + T, "set_" + T.lower()]
+        seen = {}
+        for v in variants:
+            if v in name_idx:
+                for i in name_idx[v]:
+                    seen[i] = v
+            else:
+                for i in lower.get(v.lower(), []):
+                    seen[i] = v
+        if len(seen) == 1:
+            i = list(seen)[0]
+            p = ptr(i)
+            if p:
+                resolved[T] = p
+        elif len(seen) > 1:
+            amb[T] = [(i, hex(ptr(i) or 0)) for i in list(seen)[:6]]
+    print("resolved:", len(resolved))
+    for k, v in sorted(resolved.items()):
+        print(f"  R {k} = {v:#x}")
+    print("ambiguous:")
+    for k, v in sorted(amb.items()):
+        print(f"  A {k}: {v}")
+    print("OFFSETS_JSON=" + json.dumps({k: v for k, v in sorted(resolved.items())}))
     return 0
 
 
