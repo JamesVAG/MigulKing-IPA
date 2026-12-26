@@ -162,8 +162,18 @@ def main(argv):
 
     resolved = {}
     amb = {}
+    missing = []
     for T in TARGETS:
         variants = [T, T.lower(), "get_" + T, "get_" + T.lower(), "get" + T, "set_" + T.lower()]
+        if T.startswith("Get") and len(T) > 3:
+            rest = T[3:]
+            variants += [rest, rest.lower(), "get_" + rest, "get_" + rest.lower(), "get__" + rest.lower()]
+        if T.startswith("Is") and len(T) > 2:
+            rest = T[2:]
+            variants += ["get_" + T, "get_" + T.lower(), "get_" + rest.lower(), "get_Is" + rest]
+        if T.startswith("Player") and len(T) > 6:
+            rest = T[6:]
+            variants += ["get_" + rest, "get_" + rest.lower(), "get_Is" + rest]
         seen = {}
         for v in variants:
             if v in name_idx:
@@ -178,13 +188,16 @@ def main(argv):
             if p:
                 resolved[T] = p
         elif len(seen) > 1:
-            amb[T] = [(i, hex(ptr(i) or 0)) for i in list(seen)[:6]]
+            amb[T] = [(i, hex(ptr(i) or 0)) for i in list(seen)[:8]]
+        else:
+            missing.append(T)
     print("resolved:", len(resolved))
     for k, v in sorted(resolved.items()):
         print(f"  R {k} = {v:#x}")
     print("ambiguous:")
     for k, v in sorted(amb.items()):
         print(f"  A {k}: {v}")
+    print("missing:", missing)
     print("OFFSETS_JSON=" + json.dumps({k: v for k, v in sorted(resolved.items())}))
     return 0
 
