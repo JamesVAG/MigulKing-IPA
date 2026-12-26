@@ -33,6 +33,10 @@ jobs:
           mkdir -p out/report
           python3 migul/og_inspect.py og.ipa 2>&1 | tee out/report/OG_INSPECT.txt | head -n 200
 
+      - name: Profile entitlements
+        run: |
+          python3 migul/og_profile.py og.ipa 2>&1 | tee out/report/OG_PROFILE.txt | head -n 200
+
       - name: Publish report
         if: always()
         run: |
