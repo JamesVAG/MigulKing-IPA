@@ -127,9 +127,9 @@ jobs:
         run: |
           python3 migul/inspect13.py work/Payload out/report
 
-      - name: Probe the real Wine auth endpoint
+      - name: Fourteenth pass (selector table)
         run: |
-          python3 migul/probe.py out/report/PROBE.txt
+          python3 migul/inspect14.py work/Payload out/report
 
       - name: Publish the report to the report branch
         if: always()
