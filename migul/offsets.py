@@ -36,6 +36,69 @@ TARGETS = [
 UNITY_CLASSES = ["Transform", "Component", "GameObject", "RenderSettings", "Camera", "Physics",
                  "Time", "Screen", "Application", "Input", "QualitySettings", "Behaviour"]
 
+# (declaring type, method name) chosen by hand from the candidate report
+PICK = {
+    "Camera_get_aspect": ("UnityEngine.Camera", "get_aspect"),
+    "Camera_set_aspect": ("UnityEngine.Camera", "set_aspect"),
+    "RenderSettings_get_fog": ("UnityEngine.RenderSettings", "get_fog"),
+    "RenderSettings_set_fog": ("UnityEngine.RenderSettings", "set_fog"),
+    "RenderSettings_get_fogDensity": ("UnityEngine.RenderSettings", "get_fogDensity"),
+    "RenderSettings_set_fogDensity": ("UnityEngine.RenderSettings", "set_fogDensity"),
+    "RenderSettings_get_fogEndDist": ("UnityEngine.RenderSettings", "get_fogEndDist"),
+    "RenderSettings_set_fogEndDist": ("UnityEngine.RenderSettings", "set_fogEndDist"),
+    "LocalPlayerUserID": ("COW.GameFacade", "LocalPlayerUserID"),
+    "GetWeaponType": ("COW.GamePlay.Player", "GetWeaponType"),
+    "GetWeaponSubType": ("COW.GamePlay.Player", "GetWeaponSubType"),
+    "GetAimRotation": ("COW.GamePlay.Player", "GetAimRotation"),
+    "GetMaxHP": ("COW.GamePlay.Player", "GetMaxHP"),
+    "GetIsVisible": ("COW.GamePlay.Player", "GetIsVisible"),
+    "GetGameObject": ("COW.GamePlay.Player", "GetGameObject"),
+    "PlayerUserID": ("COW.GamePlay.Player", "PlayerUserID"),
+    "HeadTF": ("COW.GamePlay.Player", "GetHeadTF"),
+    "HipTF": ("COW.GamePlay.Player", "GetHipTF"),
+    "RootTF": ("COW.GamePlay.Player", "RootTF"),
+    "BeforeCCTUpdate": ("COW.GamePlay.Player", "COW.GamePlay.IPhysicalCharacter.BeforeCCTUpdate"),
+}
+
+PREF = ("COW.GamePlay.", "COW.Gameplay.", "COW.GameFacade", "COW.MatchGame", "UnityEngine.",
+        "GarenaMSDK.", "COW.GameConfig")
+
+EXTRA = {
+    "WorldToViewpoint": ["WorldToViewportPoint", "WorldToScreenPoint", "WorldToViewpoint"],
+    "PhysicsRaycast": ["Raycast"],
+    "UnityFrameCount": ["get_frameCount", "get_frameCount64", "get_renderFrameCount"],
+    "RendererEnabled": ["get_enabled", "set_enabled", "get_enabledInHierarchy"],
+    "PlayerIsInVehicle": ["IsInVehicle", "get_IsInVehicle", "PlayerIsInVehicle", "IsPlayerInVehicle"],
+    "PlayerIsFiring": ["IsFiring", "get_IsFiring"],
+    "AimStartPosition": ["AimStartPosition", "get_AimStartPosition", "GetAimStartPosition"],
+    "GetHeadPositions": ["GetHeadPositions", "GetHeadPosition", "get_HeadPosition", "GetHeadPoint"],
+    "SpineTF": ["SpineTF", "get_SpineTF", "GetSpineTF", "SpineBone"],
+    "GetITransformNode": ["GetITransformNode", "get_ITransformNode", "GetTransformNode", "GetITransform"],
+    "GetWeaponOnHand1": ["GetWeaponOnHand1", "get_WeaponOnHand1", "GetWeaponOnHand", "GetCurrentWeapon"],
+    "ShowPopupNoAnim": ["ShowPopupNoAnim", "get_ShowPopupNoAnim", "ShowPopup"],
+    "PlayerGetHeadCollider": ["GetHeadCollider", "get_HeadCollider", "PlayerGetHeadCollider"],
+    "PlayerGetBadgeInfoInGame": ["GetBadgeInfoInGame", "get_BadgeInfoInGame", "GetBadgeInfo"],
+    "MatchGetActivePlayers": ["GetActivePlayers", "get_ActivePlayers", "GetMatchActivePlayers", "GetAllPlayers"],
+    "GarenaResetGuest": ["GarenaResetGuest", "ResetGuest", "ResetGarenaGuest"],
+    "ResetGuest": ["ResetGuest", "Cmd_ResetGuest", "get_ResetGuest"],
+    "OnCalcDamage": ["OnCalcDamage", "CalcDamage"],
+    "NoRecoilBase": ["NoRecoilBase", "NoRecoil"],
+    "NoRecoilDerived": ["NoRecoilDerived"],
+    "GetHp": ["GetHp", "get_Hp", "GetHP"],
+    "GetPosition": ["GetPosition", "get_Position", "GetPos"],
+    "GetForward": ["GetForward", "get_Forward", "GetForwardVector"],
+    "Name": ["GetName", "get_Name", "Name"],
+    "GetCamera": ["GetCamera", "get_Camera"],
+    "GetLocalPlayer": ["GetLocalPlayer", "get_LocalPlayer"],
+    "GetIsLocalTeam": ["GetIsLocalTeam", "IsLocalTeam", "get_IsLocalTeam"],
+    "TransformGetRotation": ["get_rotation"],
+    "TransformGetPosition": ["get_position"],
+    "TransformGetLocalRotation": ["get_localRotation"],
+    "TransformSetLocalRotation": ["set_localRotation"],
+    "ComponentGetTransform": ["get_transform"],
+    "GameObjectActiveInHierarchy": ["get_activeInHierarchy"],
+}
+
 
 def find_ipa(root: Path):
     best = None
@@ -98,7 +161,7 @@ def main(argv):
     s_off, s_size = H["string"]
     esz = 40
     n = m_size // esz
-    print("methods", n, "esz40 rem", m_size % 40, "stringTable", s_size)
+    print("methods", n, "rem", m_size % esz, "stringTable", s_size)
 
     def cstr(rel):
         if not (0 <= rel < s_size):
@@ -108,23 +171,19 @@ def main(argv):
             end = s_off + s_size
         return md[s_off + rel : end].decode("utf-8", "replace")
 
-    # ---- images ----
     i_off, i_size = H["images"]
     istride = 40
     images = []
     for k in range(i_size // istride):
         ni, ai, ts, tc, ets, etc, ep, tok = struct.unpack_from("<8I", md, i_off + k * istride)
         images.append({"idx": k, "name": cstr(ni), "typeStart": ts, "typeCount": tc})
-    print("images:", len(images), [im["name"] for im in images[:3]], "...")
+    print("images:", len(images))
 
-    # ---- type definitions (v31 layout: nameIndex@0, methodStart@36, method_count@64) ----
     t_off, t_size = H["typeDefinitions"]
     tstride = 88
     tcnt = t_size // tstride
-    print("types", tcnt, "rem", t_size % tstride)
     types = []
     total_mc = 0
-    bad = 0
     for k in range(tcnt):
         q = t_off + k * tstride
         ni, nsi, byval, decl, parent, elem, gc, flags, fstart, mstart, estart, pstart, nstart, istart, vstart, iostart = struct.unpack_from("<16I", md, q)
@@ -132,12 +191,8 @@ def main(argv):
         bitfield, ttok = struct.unpack_from("<2I", md, q + 80)
         types.append((ni, nsi, mstart, mc))
         total_mc += mc
-        if mc and not (0 <= mstart < n):
-            bad += 1
-    print("types total method_count", total_mc, "expected", n, "bad starts", bad)
-    print("type sample:", [(cstr(t[0]), cstr(t[1]) if t[1] >= 0 else None, t[2], t[3]) for t in types[:5]])
+    print("types", tcnt, "total method_count", total_mc, "expected", n)
 
-    # ---- map methods to images via types ----
     type_of_method = [-1] * n
     method_image = [-1] * n
     for im in images:
@@ -145,84 +200,32 @@ def main(argv):
         cnt = 0
         first = None
         last = None
-        overlap = 0
         if 0 <= ts and ts + tc <= tcnt:
             for ti in range(ts, ts + tc):
                 _, _, ms, mc = types[ti]
                 if mc <= 0 or ms < 0 or ms + mc > n:
                     continue
                 for mi in range(ms, ms + mc):
-                    if type_of_method[mi] != -1:
-                        overlap += 1
-                    else:
-                        type_of_method[mi] = ti
-                        method_image[mi] = im["idx"]
+                    type_of_method[mi] = ti
+                    method_image[mi] = im["idx"]
                 cnt += mc
                 first = ms if first is None else min(first, ms)
                 last = ms + mc if last is None else max(last, ms + mc)
-        im.update({"first": first, "last": last, "mcount": cnt, "overlap": overlap})
-    covered = sum(1 for x in type_of_method if x != -1)
-    print("methods covered by types:", covered, "of", n)
-    prev = 0
-    for im in images:
-        if im["mcount"]:
-            print(f"  image[{im['idx']:2}] {im['name']}: types {im['typeStart']}+{im['typeCount']} "
-                  f"methods {im['first']}..{im['last']} cnt {im['mcount']} ovl {im['overlap']}")
+        im.update({"first": first, "last": last, "mcount": cnt})
+    print("covered:", sum(1 for x in type_of_method if x != -1), "of", n)
 
-    # ---- method names ----
     mnames = [""] * n
     tokens = [0] * n
-    word0 = [0] * n
+    pcounts = [0] * n
     for i in range(n):
         q = m_off + i * esz
         ni = struct.unpack_from("<i", md, q)[0]
-        word0[i] = ni
         s = cstr(ni)
         mnames[i] = s if s is not None else ""
         tokens[i] = struct.unpack_from("<I", md, q + 28)[0]
+        pcounts[i] = struct.unpack_from("<H", md, q + 38)[0]
 
-    print("token offset stats (0x06xxxxxx count / small / ffff / zero):")
-    for o in (12, 16, 20, 24, 28):
-        tok6 = small = ffff = zero = 0
-        for i in range(0, n, 7):
-            v = struct.unpack_from("<I", md, m_off + i * esz + o)[0]
-            if (v & 0xFF000000) == 0x06000000:
-                tok6 += 1
-            if (v & 0xFFFFFF) != 0 and (v & 0xFFFFFF) <= 400000:
-                small += 1
-            if v == 0xFFFFFFFF:
-                ffff += 1
-            if v == 0:
-                zero += 1
-        print(f"  +{o}: tok6 {tok6} small {small} ffff {ffff} zero {zero}")
-    print("sample methods:")
-    for i in list(range(0, 6)):
-        print(f"  {i}: name {mnames[i]!r} raw {[hex(x) for x in struct.unpack_from('<10I', md, m_off + i * esz)]}")
-    # find the string-table offsets of a few raw names and search for references in methods
-    raw_str_bytes = md[s_off : s_off + s_size]
-    for needle in (b"get_NeckBone", b"GetHeadTF", b"get_HeadTF"):
-        pos = raw_str_bytes.find(needle + b"\0")
-        if pos < 0:
-            continue
-        hits = [i for i in range(n) if word0[i] == pos]
-        print(f"str {needle.decode()} @ {pos}: method word0 hits {hits[:10]}")
-
-    # type COW.GamePlay.Player detail
-    for ti, (ni, nsi, ms, mc) in enumerate(types):
-        tn = cstr(ni)
-        ns = cstr(nsi) if nsi >= 0 else None
-        if tn == "Player" and ns and "GamePlay" in ns:
-            print(f"type {ns}.{tn} idx {ti} methodStart {ms} count {mc}")
-            if 0 <= ms and ms + mc <= n:
-                names = mnames[ms:ms + mc]
-                kw = re.compile(r"bone|tf|head|hip|root|neck|spine|hand|foot|leg|arm|hp|health|dead|alive|visible|team|fire|vehicle|position|rotation|camera|aim|weapon|name|guest|recoil|damage|render|transform|avatar", re.I)
-                sel = [(j, nm) for j, nm in enumerate(names) if kw.search(nm)]
-                print("  matching methods:", len(sel), "of", mc)
-                for j, nm in sel[:80]:
-                    print(f"    {ms + j} {nm} tok {tokens[ms + j]:#x}")
-            break
-
-    # ---- find codegen modules ----
+    # module lookup
     def find_modules(im):
         name = im["name"]
         if not name:
@@ -247,10 +250,9 @@ def main(argv):
                 po = va2off(ptrs)
                 if po is None or cnt == 0 or cnt > 2000000:
                     continue
-                out.append({"strva": va, "mod": r, "count": cnt, "ptrs": ptrs, "po": po})
+                out.append({"mod": r, "count": cnt, "ptrs": ptrs, "po": po})
         return out
 
-    token_offset = 20
     for im in images:
         im["mod"] = None
         cands = find_modules(im)
@@ -261,58 +263,23 @@ def main(argv):
         k = method_image[i]
         if k < 0:
             return None
-        im = images[k]
-        mod = im.get("mod")
+        mod = images[k].get("mod")
         if not mod:
             return None
         tk = tokens[i] & 0xFFFFFF
-        if tk == 0 or tk == 0xFFFFFF:
+        if tk == 0 or tk == 0xFFFFFF or tk > mod["count"]:
             return None
-        j = tk - 1
-        if not (0 <= j < mod["count"]):
-            return None
-        return struct.unpack_from("<Q", uf, mod["po"] + j * 8)[0]
+        return struct.unpack_from("<Q", uf, mod["po"] + (tk - 1) * 8)[0]
 
-    print("module summary:")
-    for im in images:
-        mod = im.get("mod")
-        if mod or im["mcount"]:
-            # token validity within this image's methods
-            ok = 0
-            none = 0
-            badt = 0
-            if im["first"] is not None:
-                for i in range(im["first"], im["last"]):
-                    if method_image[i] != im["idx"]:
-                        continue
-                    tk = tokens[i] & 0xFFFFFF
-                    if tk == 0 or tk == 0xFFFFFF:
-                        none += 1
-                    elif mod and 1 <= tk <= mod["count"]:
-                        ok += 1
-                    else:
-                        badt += 1
-            print(f"  image[{im['idx']:2}] {im['name']}: meta_cnt {im['mcount']} module_cnt "
-                  f"{mod['count'] if mod else None} tok_ok {ok} tok_none {none} tok_bad {badt}")
-
-    print("sanity:")
-    for nm in ("CurrentMatch", "GetCamera", "SetAim", "get_FootBoneRight"):
-        for i, v in enumerate(mnames):
-            if v == nm:
-                k = method_image[i]
-                im = images[k] if k >= 0 else None
-                pv = method_ptr(i)
-                print(f"  {nm} idx {i} img {im['name'] if im else '?'} token {tokens[i]:#x} ptr {hex(pv) if pv else pv}")
-                if nm == "CurrentMatch":
-                    print("    raw", [hex(x) for x in struct.unpack_from("<10I", md, m_off + i * esz)])
-                break
-
-    # ---- index names ----
+    # indexes
     by_name = {}
     lower = {}
+    unq = {}
     for i, nm in enumerate(mnames):
         by_name.setdefault(nm, []).append(i)
         lower.setdefault(nm.lower(), []).append(i)
+        u = nm.rsplit(".", 1)[-1].lower()
+        unq.setdefault(u, []).append(i)
 
     def tname(ti):
         if ti is None or ti < 0 or ti >= tcnt:
@@ -322,49 +289,42 @@ def main(argv):
         ns = cstr(nsi) if nsi >= 0 else None
         return (ns + "." + nm) if ns else nm
 
+    tnames = [None] * tcnt
+
+    def tn(ti):
+        if ti < 0 or ti >= tcnt:
+            return "?"
+        v = tnames[ti]
+        if v is None:
+            ni, nsi = types[ti][0], types[ti][1]
+            nm = cstr(ni) or "?"
+            ns = cstr(nsi) if nsi >= 0 else None
+            v = (ns + "." + nm) if ns else nm
+            tnames[ti] = v
+        return v
+
+    def mtype(i):
+        return tn(type_of_method[i]) if type_of_method[i] >= 0 else "?"
+
+    def ptr_hex(i):
+        pv = method_ptr(i)
+        return hex(pv) if pv else "None"
+
     def info(i):
         k = method_image[i]
         inm = images[k]["name"] if k >= 0 else "?"
-        tv = type_of_method[i]
-        pv = method_ptr(i)
-        return f"{i}:{inm.split('.')[0]}:{tname(tv)}:t{tokens[i]:#x}:{hex(pv) if pv else pv}"
+        return f"{mnames[i]} @{inm.split('.')[0]}:{mtype(i)} pc{pcounts[i]} {ptr_hex(i)} ({i})"
 
-    def candidates_for(variants, cls=None):
-        seen = {}
-        for v in variants:
-            for i in by_name.get(v, []):
-                seen[i] = True
-            for i in lower.get(v.lower(), []):
-                seen[i] = True
-        if cls:
-            out = []
-            for i in seen:
-                tv = type_of_method[i]
-                if tv >= 0:
-                    tn = tname(tv)
-                    if tn == cls or tn.endswith("." + cls):
-                        out.append(i)
-            return out
-        return list(seen)
+    def is_pref(i):
+        t = mtype(i)
+        return any(t.startswith(p) for p in PREF) or ("Player" in t)
 
-    def class_variants(target):
-        for c in UNITY_CLASSES:
-            if target.startswith(c) and len(target) > len(c):
-                rest = target[len(c):]
-                vs = [rest, rest.lower()]
-                if rest.startswith("Get") and len(rest) > 3:
-                    x = rest[3:]
-                    vs += ["get_" + x, "get_" + x.lower(), "get" + x, x, x.lower()]
-                if rest.startswith("Set") and len(rest) > 3:
-                    x = rest[3:]
-                    vs += ["set_" + x, "set_" + x.lower(), "set" + x, x, x.lower()]
-                if "_" in rest:
-                    pre, _, x = rest.partition("_")
-                    vs += [pre + "_" + x[0].lower() + x[1:]]
-                if rest[0].isupper() and not rest.startswith("Get") and not rest.startswith("Set"):
-                    vs += ["get_" + rest[0].lower() + rest[1:], "get" + rest]
-                return c, vs
-        return None, []
+    def method_by_type_name(t, nm):
+        hits = []
+        for i, n2 in enumerate(mnames):
+            if n2 == nm and mtype(i) == t and method_ptr(i):
+                hits.append(i)
+        return hits
 
     resolved = {}
     amb = {}
@@ -373,74 +333,86 @@ def main(argv):
         variants = [T, T.lower(), "get_" + T, "get_" + T.lower(), "get" + T, "set_" + T.lower()]
         if T.startswith("Get") and len(T) > 3:
             rest = T[3:]
-            variants += [rest, rest.lower(), "get_" + rest, "get_" + rest.lower(), "get__" + rest.lower()]
+            variants += [rest, rest.lower(), "get_" + rest, "get_" + rest.lower()]
         if T.startswith("Is") and len(T) > 2:
             rest = T[2:]
-            variants += ["get_" + T, "get_" + T.lower(), "get_" + rest.lower(), "get_Is" + rest]
+            variants += ["get_" + rest.lower(), "get_Is" + rest]
         if T.startswith("Player") and len(T) > 6:
             rest = T[6:]
             variants += ["get_" + rest, "get_" + rest.lower(), "get_Is" + rest]
         if "_" in T:
-            head, _, tail = T.partition("_")
+            tail = T.partition("_")[2]
             variants += [tail, tail.lower(), "get_" + tail, "Do" + tail]
-        seen = candidates_for(variants)
-        cls, cvs = class_variants(T)
-        if cls:
-            seen += [i for i in candidates_for(cvs, cls) if i not in seen]
-        if len(seen) == 1:
-            pv = method_ptr(seen[0])
-            if pv:
-                resolved[T] = pv
-        elif len(seen) > 1:
-            amb[T] = seen
+        variants += EXTRA.get(T, [])
+        seen = set()
+        for v in variants:
+            seen.update(by_name.get(v, []))
+            seen.update(lower.get(v.lower(), []))
+            seen.update(unq.get(v.rsplit(".", 1)[-1].lower(), []))
+        # class-prefixed forms like Camera_set_aspect / TransformGetRotation
+        for c in UNITY_CLASSES:
+            if T.startswith(c) and len(T) > len(c):
+                rest = T[len(c):].lstrip("_")
+                vs = [rest, rest.lower()]
+                if rest.startswith("Get") and len(rest) > 3:
+                    x = rest[3:]
+                    vs += ["get_" + x, "get_" + x.lower(), "get" + x, x, x.lower()]
+                if rest.startswith("Set") and len(rest) > 3:
+                    x = rest[3:]
+                    vs += ["set_" + x, "set_" + x.lower(), "set" + x, x, x.lower()]
+                if rest[0].isupper():
+                    vs += ["get_" + rest[0].lower() + rest[1:]]
+                for v in vs:
+                    for i in by_name.get(v, []) + lower.get(v.lower(), []):
+                        if mtype(i) == "UnityEngine." + c:
+                            seen.add(i)
+        # explicit picks
+        if T in PICK:
+            t, nm = PICK[T]
+            pv = [nm, nm.rsplit(".", 1)[-1], nm.lower()]
+            if nm.rsplit(".", 1)[-1][:1].isupper():
+                pv += ["get_" + nm, "get_" + nm.rsplit(".", 1)[-1], "get_" + nm.rsplit(".", 1)[-1].lower()]
+            hits = []
+            for v in pv:
+                for i in method_by_type_name(t, v):
+                    if i not in hits:
+                        hits.append(i)
+            if hits:
+                resolved[T] = hits[0]
+                continue
+        cands = [i for i in seen if method_ptr(i)]
+        if len(cands) == 1:
+            resolved[T] = cands[0]
+        elif len(cands) > 1:
+            amb[T] = cands
         else:
             missing.append(T)
 
     print("resolved:", len(resolved))
     for k, v in sorted(resolved.items()):
-        print(f"  R {k} = {v:#x}")
-    print("ambiguous:")
+        print(f"  R {k} = {ptr_hex(v)} ({v}) {mtype(v)} :: {mnames[v]}")
+    print("ambiguous (gameplay/unity candidates):")
     for k, v in sorted(amb.items()):
-        print(f"  A {k}: " + ", ".join(info(i) for i in v[:12]))
-
-    # raw string lookup for missing names
-    raw = md[s_off : s_off + s_size]
-    raw_low = raw.lower()
-    nameidx_used_by_methods = set(struct.unpack_from("<i", md, m_off + i * esz)[0] for i in range(n))
-    print("missing analysis:")
+        sel = [i for i in v if is_pref(i)]
+        print(f"  A {k}: total {len(v)} pref {len(sel)}")
+        for i in (sel if sel else v)[:25]:
+            print(f"      {info(i)}")
+        if not sel:
+            for i in v[:8]:
+                print(f"      all {info(i)}")
+    print("missing candidates:")
     for T in missing:
-        tl = T.lower()
-        hits = []
-        if len(tl) >= 4:
-            start = 0
-            cnt = 0
-            while cnt < 5:
-                pos = raw_low.find(tl.encode(), start)
-                if pos < 0:
-                    break
-                cnt += 1
-                st = raw.rfind(b"\0", 0, pos) + 1
-                en = raw.find(b"\0", pos)
-                hits.append(raw[st:en].decode("utf-8", "replace"))
-                start = pos + 1
-        # substring hints in method names
-        hints = []
-        cores = {tl}
-        if T.startswith("Get"):
-            cores.add(T[3:].lower())
-        if T.startswith("Is"):
-            cores.add(T[2:].lower())
-        if "_" in T:
-            cores.add(T.partition("_")[2].lower())
-        for i, nm in enumerate(mnames):
-            nl = nm.lower()
-            for c in cores:
-                if len(c) >= 4 and c in nl and len(hints) < 6:
-                    hints.append(info(i))
-                    break
-        print(f"  M {T} raw={hits[:3]} hints={hints}")
+        cands = []
+        for v in EXTRA.get(T, []) + [T, T.lower()]:
+            for i in unq.get(v.rsplit(".", 1)[-1].lower(), []):
+                if i not in cands and method_ptr(i):
+                    cands.append(i)
+        sel = [i for i in cands if is_pref(i)]
+        print(f"  M {T}: pref {len(sel)} total {len(cands)}")
+        for i in (sel if sel else cands)[:15]:
+            print(f"      {info(i)}")
 
-    print("OFFSETS_JSON=" + json.dumps(dict(sorted(resolved.items()))))
+    print("OFFSETS_JSON=" + json.dumps({k: method_ptr(v) for k, v in sorted(resolved.items()) if method_ptr(v)}))
     return 0
 
 
