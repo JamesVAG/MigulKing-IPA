@@ -98,7 +98,7 @@ def main(argv):
     s_off, s_size = H["string"]
     esz = 32
     n = m_size // esz
-    print("methods", n, "stringTable", s_size)
+    print("methods", n, "esz32 rem", m_size % 32, "esz36 div", m_size % 36, "stringTable", s_size)
 
     def cstr(rel):
         if not (0 <= rel < s_size):
@@ -110,102 +110,92 @@ def main(argv):
 
     # ---- images ----
     i_off, i_size = H["images"]
-    best_stride = None
-    for stride in (40, 32, 48):
-        if i_size % stride:
-            continue
-        cnt = i_size // stride
-        ok = 0
-        for k in range(cnt):
-            ni = struct.unpack_from("<i", md, i_off + k * stride)[0]
-            s = cstr(ni)
-            if s and s.endswith(".dll"):
-                ok += 1
-        print(f"images stride {stride}: {cnt} entries, {ok} valid")
-        if ok == cnt and cnt > 0:
-            best_stride = stride
-            break
+    istride = 40
     images = []
-    stride = best_stride or 40
-    for k in range(i_size // stride):
-        ni, ai, ts, tc, ets, etc, ep, tok = struct.unpack_from("<8i", md, i_off + k * stride)
+    for k in range(i_size // istride):
+        ni, ai, ts, tc, ets, etc, ep, tok = struct.unpack_from("<8I", md, i_off + k * istride)
         images.append({"idx": k, "name": cstr(ni), "typeStart": ts, "typeCount": tc})
-    print("images:", len(images))
+    print("images:", len(images), [im["name"] for im in images[:3]], "...")
 
-    # ---- type definitions ----
+    # ---- type definitions (v31 layout: nameIndex@0, methodStart@36, method_count@64) ----
     t_off, t_size = H["typeDefinitions"]
-    best_ts = None
-    for stride in (88, 92, 84):
-        if t_size % stride:
-            continue
-        cnt = t_size // stride
-        ok = 0
-        lim = min(cnt, 500)
-        for k in range(lim):
-            q = t_off + k * stride
-            ni, nsi = struct.unpack_from("<ii", md, q)
-            ms, = struct.unpack_from("<i", md, q + 40)
-            mc, = struct.unpack_from("<H", md, q + 68)
-            if cstr(ni) is not None and -1 <= nsi < s_size and 0 <= ms <= n and mc < 60000:
-                ok += 1
-        print(f"types stride {stride}: {cnt} entries, {ok}/{lim} valid")
-        if best_ts is None or ok > best_ts[1]:
-            best_ts = (stride, ok)
-    tstride = best_ts[0]
+    tstride = 88
     tcnt = t_size // tstride
+    print("types", tcnt, "rem", t_size % tstride)
     types = []
+    total_mc = 0
+    bad = 0
     for k in range(tcnt):
         q = t_off + k * tstride
-        ni, nsi = struct.unpack_from("<ii", md, q)
-        ms, = struct.unpack_from("<i", md, q + 40)
-        mc, = struct.unpack_from("<H", md, q + 68)
-        types.append((ni, nsi, ms, mc))
-    print("types:", tcnt, "first:", [(cstr(t[0]), cstr(t[1]) if t[1] >= 0 else None, t[2], t[3]) for t in types[:4]])
-
-    # ---- method names ----
-    mnames = [""] * n
-    for i in range(n):
-        ni = struct.unpack_from("<i", md, m_off + i * esz)[0]
-        s = cstr(ni)
-        mnames[i] = s if s is not None else ""
+        ni, nsi, byval, decl, parent, elem, gc, flags, fstart, mstart, estart, pstart, nstart, istart, vstart, iostart = struct.unpack_from("<16I", md, q)
+        mc, pc, fc, ec, ntc, vtc, ic, ioc = struct.unpack_from("<8H", md, q + 64)
+        bitfield, ttok = struct.unpack_from("<2I", md, q + 80)
+        types.append((ni, nsi, mstart, mc))
+        total_mc += mc
+        if mc and not (0 <= mstart < n):
+            bad += 1
+    print("types total method_count", total_mc, "expected", n, "bad starts", bad)
+    print("type sample:", [(cstr(t[0]), cstr(t[1]) if t[1] >= 0 else None, t[2], t[3]) for t in types[:5]])
 
     # ---- map methods to images via types ----
     type_of_method = [-1] * n
     method_image = [-1] * n
-    for k, im in enumerate(images):
+    for im in images:
         ts, tc = im["typeStart"], im["typeCount"]
-        if ts < 0 or tc < 0 or ts + tc > tcnt:
-            im["ok"] = False
-            continue
         cnt = 0
         first = None
         last = None
         overlap = 0
-        for ti in range(ts, ts + tc):
-            _, _, ms, mc = types[ti]
-            if mc <= 0 or ms < 0 or ms + mc > n:
-                continue
-            for mi in range(ms, ms + mc):
-                if type_of_method[mi] != -1:
-                    overlap += 1
-                else:
-                    type_of_method[mi] = ti
-                    method_image[mi] = k
-            cnt += mc
-            first = ms if first is None else min(first, ms)
-            last = ms + mc if last is None else max(last, ms + mc)
-        im["first"] = first
-        im["last"] = last
-        im["mcount"] = cnt
-        im["overlap"] = overlap
-        im["ok"] = True
+        if 0 <= ts and ts + tc <= tcnt:
+            for ti in range(ts, ts + tc):
+                _, _, ms, mc = types[ti]
+                if mc <= 0 or ms < 0 or ms + mc > n:
+                    continue
+                for mi in range(ms, ms + mc):
+                    if type_of_method[mi] != -1:
+                        overlap += 1
+                    else:
+                        type_of_method[mi] = ti
+                        method_image[mi] = im["idx"]
+                cnt += mc
+                first = ms if first is None else min(first, ms)
+                last = ms + mc if last is None else max(last, ms + mc)
+        im.update({"first": first, "last": last, "mcount": cnt, "overlap": overlap})
     covered = sum(1 for x in type_of_method if x != -1)
     print("methods covered by types:", covered, "of", n)
+    prev = 0
     for im in images:
-        print(f"  image[{im['idx']:2}] {im['name']}: types {im['typeStart']}+{im['typeCount']} "
-              f"methods {im.get('first')}..{im.get('last')} cnt {im.get('mcount')} ovl {im.get('overlap')}")
+        if im["mcount"]:
+            print(f"  image[{im['idx']:2}] {im['name']}: types {im['typeStart']}+{im['typeCount']} "
+                  f"methods {im['first']}..{im['last']} cnt {im['mcount']} ovl {im['overlap']}")
 
-    # ---- find codegen module for every image ----
+    # ---- method names ----
+    mnames = [""] * n
+    tokens = [0] * n
+    for i in range(n):
+        q = m_off + i * esz
+        ni = struct.unpack_from("<i", md, q)[0]
+        s = cstr(ni)
+        mnames[i] = s if s is not None else ""
+        tokens[i] = struct.unpack_from("<I", md, q + 20)[0]
+
+    # token offset statistics
+    print("token offset stats (offset: small, ffff, zero, other):")
+    for o in (12, 16, 20, 24):
+        small = ffff = zero = other = 0
+        for i in range(0, n, 7):
+            v = struct.unpack_from("<I", md, m_off + i * esz + o)[0]
+            if v == 0xFFFFFFFF:
+                ffff += 1
+            elif v == 0:
+                zero += 1
+            elif v <= 400000:
+                small += 1
+            else:
+                other += 1
+        print(f"  +{o}: small {small} ffff {ffff} zero {zero} other {other}")
+
+    # ---- find codegen modules ----
     def find_modules(im):
         name = im["name"]
         if not name:
@@ -230,24 +220,15 @@ def main(argv):
                 po = va2off(ptrs)
                 if po is None or cnt == 0 or cnt > 2000000:
                     continue
-                if po + 8 > len(uf):
-                    continue
                 out.append({"strva": va, "mod": r, "count": cnt, "ptrs": ptrs, "po": po})
         return out
 
+    token_offset = 20
     for im in images:
         im["mod"] = None
-        if not im.get("ok"):
-            continue
         cands = find_modules(im)
-        good = [c for c in cands if c["count"] == im.get("mcount") and (im.get("first") or 0) + c["count"] <= (im.get("last") or 0) + 1]
-        if not good:
-            good = cands
-        if good:
-            im["mod"] = good[0]
         if cands:
-            print(f"module[{im['idx']:2}] {im['name']}: cands " +
-                  ", ".join(f"@{c['mod']:#x} cnt {c['count']} ptrs {c['ptrs']:#x}" for c in cands[:4]))
+            im["mod"] = cands[0]
 
     def method_ptr(i):
         k = method_image[i]
@@ -255,19 +236,48 @@ def main(argv):
             return None
         im = images[k]
         mod = im.get("mod")
-        if not mod or im.get("first") is None:
+        if not mod:
             return None
-        j = i - im["first"]
+        tk = tokens[i] & 0xFFFFFF
+        if tk == 0 or tk == 0xFFFFFF:
+            return None
+        j = tk - 1
         if not (0 <= j < mod["count"]):
             return None
         return struct.unpack_from("<Q", uf, mod["po"] + j * 8)[0]
 
-    # sanity table
-    for nm in ("CurrentMatch", "GetCamera", "SetAim"):
+    print("module summary:")
+    for im in images:
+        mod = im.get("mod")
+        if mod or im["mcount"]:
+            # token validity within this image's methods
+            ok = 0
+            none = 0
+            badt = 0
+            if im["first"] is not None:
+                for i in range(im["first"], im["last"]):
+                    if method_image[i] != im["idx"]:
+                        continue
+                    tk = tokens[i] & 0xFFFFFF
+                    if tk == 0 or tk == 0xFFFFFF:
+                        none += 1
+                    elif mod and 1 <= tk <= mod["count"]:
+                        ok += 1
+                    else:
+                        badt += 1
+            print(f"  image[{im['idx']:2}] {im['name']}: meta_cnt {im['mcount']} module_cnt "
+                  f"{mod['count'] if mod else None} tok_ok {ok} tok_none {none} tok_bad {badt}")
+
+    print("sanity:")
+    for nm in ("CurrentMatch", "GetCamera", "SetAim", "get_FootBoneRight"):
         for i, v in enumerate(mnames):
             if v == nm:
-                print(f"sanity {nm} idx {i} img {images[method_image[i]]['name'] if method_image[i] >= 0 else '?'} "
-                      f"ptr {method_ptr(i) if method_ptr(i) is None else hex(method_ptr(i))}")
+                k = method_image[i]
+                im = images[k] if k >= 0 else None
+                pv = method_ptr(i)
+                print(f"  {nm} idx {i} img {im['name'] if im else '?'} token {tokens[i]:#x} ptr {hex(pv) if pv else pv}")
+                if nm == "CurrentMatch":
+                    print("    raw", [hex(x) for x in struct.unpack_from("<8I", md, m_off + i * esz)])
                 break
 
     # ---- index names ----
@@ -290,7 +300,7 @@ def main(argv):
         inm = images[k]["name"] if k >= 0 else "?"
         tv = type_of_method[i]
         pv = method_ptr(i)
-        return f"{i}:{inm.split('.')[0]}:{tname(tv)}:{hex(pv) if pv else pv}"
+        return f"{i}:{inm.split('.')[0]}:{tname(tv)}:t{tokens[i]:#x}:{hex(pv) if pv else pv}"
 
     def candidates_for(variants, cls=None):
         seen = {}
@@ -366,11 +376,28 @@ def main(argv):
     for k, v in sorted(amb.items()):
         print(f"  A {k}: " + ", ".join(info(i) for i in v[:12]))
 
-    # substring hints for missing names
-    print("missing hints:")
+    # raw string lookup for missing names
+    raw = md[s_off : s_off + s_size]
+    raw_low = raw.lower()
+    nameidx_used_by_methods = set(struct.unpack_from("<i", md, m_off + i * esz)[0] for i in range(n))
+    print("missing analysis:")
     for T in missing:
-        hints = []
         tl = T.lower()
+        hits = []
+        if len(tl) >= 4:
+            start = 0
+            cnt = 0
+            while cnt < 5:
+                pos = raw_low.find(tl.encode(), start)
+                if pos < 0:
+                    break
+                cnt += 1
+                st = raw.rfind(b"\0", 0, pos) + 1
+                en = raw.find(b"\0", pos)
+                hits.append(raw[st:en].decode("utf-8", "replace"))
+                start = pos + 1
+        # substring hints in method names
+        hints = []
         cores = {tl}
         if T.startswith("Get"):
             cores.add(T[3:].lower())
@@ -381,24 +408,12 @@ def main(argv):
         for i, nm in enumerate(mnames):
             nl = nm.lower()
             for c in cores:
-                if len(c) >= 4 and c in nl and len(hints) < 8:
+                if len(c) >= 4 and c in nl and len(hints) < 6:
                     hints.append(info(i))
                     break
-        # raw string table lookup
-        raw_hit = None
-        if len(tl) >= 5:
-            raw = md[s_off : s_off + s_size]
-            pos = raw.lower().find(tl.encode())
-            if pos >= 0:
-                st = raw.rfind(b"\0", 0, pos) + 1
-                en = raw.find(b"\0", pos)
-                raw_hit = raw[st:en].decode("utf-8", "replace")
-        print(f"  M {T} raw={raw_hit!r} hints={hints[:6]}")
+        print(f"  M {T} raw={hits[:3]} hints={hints}")
 
-    out = {}
-    for k, v in sorted(resolved.items()):
-        out[k] = v
-    print("OFFSETS_JSON=" + json.dumps(out))
+    print("OFFSETS_JSON=" + json.dumps(dict(sorted(resolved.items()))))
     return 0
 
 
