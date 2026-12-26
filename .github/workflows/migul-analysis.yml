@@ -171,6 +171,10 @@ jobs:
         run: |
           python3 migul/inspect24.py work/Payload out/report
 
+      - name: Twenty-fifth pass (global state xrefs, blocks, storage helpers)
+        run: |
+          python3 migul/inspect25.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
