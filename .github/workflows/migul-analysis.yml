@@ -139,6 +139,10 @@ jobs:
         run: |
           python3 migul/inspect16.py work/Payload out/report
 
+      - name: Seventeenth pass (enc salt arg build)
+        run: |
+          python3 migul/inspect17.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
