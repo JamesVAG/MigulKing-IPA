@@ -159,6 +159,10 @@ jobs:
         run: |
           python3 migul/inspect21.py work/Payload out/report
 
+      - name: Twenty-second pass (helpers, request xrefs, handler callers)
+        run: |
+          python3 migul/inspect22.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
