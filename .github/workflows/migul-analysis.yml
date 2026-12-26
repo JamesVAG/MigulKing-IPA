@@ -135,6 +135,10 @@ jobs:
         run: |
           python3 migul/inspect15.py work/Payload out/report
 
+      - name: Sixteenth pass (JSON selector xrefs)
+        run: |
+          python3 migul/inspect16.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
