@@ -36,7 +36,7 @@ jobs:
           open('art_url.txt', 'w').write(url)
           PY
           test -s art_url.txt || { echo "no artifact"; exit 1; }
-          curl -sL -H "Authorization: Bearer $GH_TOKEN" -o art.zip "$(cat art_url.txt)"
+          curl -sL --retry 3 --retry-delay 2 --max-time 900 -H "Authorization: Bearer $GH_TOKEN" -o art.zip "$(cat art_url.txt)"
           ls -l art.zip
           unzip -o -q art.zip
           ls -l
