@@ -103,6 +103,10 @@ jobs:
         run: |
           python3 migul/inspect7.py work/Payload out/report
 
+      - name: Eighth pass (string helper functions)
+        run: |
+          python3 migul/inspect8.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
