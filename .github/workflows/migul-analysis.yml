@@ -191,6 +191,10 @@ jobs:
         run: |
           python3 migul/inspect29.py work/Payload out/report
 
+      - name: Thirtieth pass (game base global, il2cpp API usage)
+        run: |
+          python3 migul/inspect30.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
