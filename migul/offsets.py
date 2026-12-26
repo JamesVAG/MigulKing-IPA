@@ -172,28 +172,55 @@ def main(argv):
     # ---- method names ----
     mnames = [""] * n
     tokens = [0] * n
+    word0 = [0] * n
     for i in range(n):
         q = m_off + i * esz
         ni = struct.unpack_from("<i", md, q)[0]
+        word0[i] = ni
         s = cstr(ni)
         mnames[i] = s if s is not None else ""
-        tokens[i] = struct.unpack_from("<I", md, q + 20)[0]
+        tokens[i] = struct.unpack_from("<I", md, q + 28)[0]
 
-    # token offset statistics
-    print("token offset stats (offset: small, ffff, zero, other):")
-    for o in (12, 16, 20, 24):
-        small = ffff = zero = other = 0
+    print("token offset stats (0x06xxxxxx count / small / ffff / zero):")
+    for o in (12, 16, 20, 24, 28):
+        tok6 = small = ffff = zero = 0
         for i in range(0, n, 7):
             v = struct.unpack_from("<I", md, m_off + i * esz + o)[0]
+            if (v & 0xFF000000) == 0x06000000:
+                tok6 += 1
+            if (v & 0xFFFFFF) != 0 and (v & 0xFFFFFF) <= 400000:
+                small += 1
             if v == 0xFFFFFFFF:
                 ffff += 1
-            elif v == 0:
+            if v == 0:
                 zero += 1
-            elif v <= 400000:
-                small += 1
-            else:
-                other += 1
-        print(f"  +{o}: small {small} ffff {ffff} zero {zero} other {other}")
+        print(f"  +{o}: tok6 {tok6} small {small} ffff {ffff} zero {zero}")
+    print("orphan sample (idx 342786..342800):")
+    for i in list(range(342786, 342801)):
+        print(f"  {i}: name {mnames[i]!r} raw {[hex(x) for x in struct.unpack_from('<8I', md, m_off + i * esz)]}")
+    # find the string-table offsets of a few raw names and search for references in methods
+    raw_str_bytes = md[s_off : s_off + s_size]
+    for needle in (b"get_NeckBone", b"GetHeadTF", b"get_HeadTF"):
+        pos = raw_str_bytes.find(needle + b"\0")
+        if pos < 0:
+            continue
+        hits = [i for i in range(n) if word0[i] == pos]
+        print(f"str {needle.decode()} @ {pos}: method word0 hits {hits[:10]}")
+
+    # type COW.GamePlay.Player detail
+    for ti, (ni, nsi, ms, mc) in enumerate(types):
+        tn = cstr(ni)
+        ns = cstr(nsi) if nsi >= 0 else None
+        if tn == "Player" and ns and "GamePlay" in ns:
+            print(f"type {ns}.{tn} idx {ti} methodStart {ms} count {mc}")
+            if 0 <= ms and ms + mc <= n:
+                names = mnames[ms:ms + mc]
+                kw = re.compile(r"bone|tf|head|hip|root|neck|spine|hand|foot|leg|arm|hp|health|dead|alive|visible|team|fire|vehicle|position|rotation|camera|aim|weapon|name|guest|recoil|damage|render|transform|avatar", re.I)
+                sel = [(j, nm) for j, nm in enumerate(names) if kw.search(nm)]
+                print("  matching methods:", len(sel), "of", mc)
+                for j, nm in sel[:80]:
+                    print(f"    {ms + j} {nm} tok {tokens[ms + j]:#x}")
+            break
 
     # ---- find codegen modules ----
     def find_modules(im):
