@@ -46,6 +46,10 @@ jobs:
           mkdir -p out/report
           python3 migul/ffprobe.py . 2>&1 | tee out/report/OFFSETS_PROBE.txt | head -n 200
 
+      - name: Compute offsets
+        run: |
+          python3 migul/offsets.py . 2>&1 | tee out/report/OFFSETS.txt | head -n 250
+
       - name: Publish the report to the report branch
         if: always()
         run: |
