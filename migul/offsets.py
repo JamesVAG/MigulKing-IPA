@@ -77,14 +77,16 @@ PICK_IDX = {
     "SpineTF": 224646,
     "AimStartPosition": 225039,
     "GetLocalPlayer": 38052,
+    "GetCamera": 326637,
+    "GarenaResetGuest": 290079,
+    "ResetGuest": 289846,
 }
 
 PENDING = {
-    "GetHeadPositions", "GetCamera", "GetHp", "GetPosition", "GetIsLocalTeam", "PhysicsRaycast",
+    "GetHeadPositions", "GetHp", "GetPosition", "GetIsLocalTeam", "PhysicsRaycast",
     "RendererEnabled", "OnBtnDown", "OnBtnUp", "MatchGetActivePlayers", "GetITransformNode",
     "NoRecoilBase", "NoRecoilDerived", "OnCalcDamage", "ShowPopupNoAnim", "SilentMethod_LHNJLFOINDO",
     "SilentMethod_CIHHEOKFADJ", "SilentMethod_MOHAJFPNAAD", "SilentMethod_CHBHFOIAMDE",
-    "GarenaResetGuest", "ResetGuest",
 }
 
 PREF = ("COW.GamePlay.", "COW.Gameplay.", "COW.GameFacade", "COW.MatchGame", "UnityEngine.",
@@ -468,10 +470,12 @@ def main(argv):
             print(f"    {i} {mnames[i]} pc{pcounts[i]} {ptr_hex(i)}")
 
     for pat in [r"position", r"forward", r"hp", r"team", r"head", r"camera", r"recoil", r"damage", r"aim"]:
-        dump_kw("COW.GamePlay.Player", pat)
-    dump_kw("COW.GameFacade", r"player|camera")
-    dump_kw("COW.MatchGame", r"player|camera|list")
-    dump_kw("UnityEngine.Camera", r"main|current")
+        dump_kw("COW.GamePlay.Player", pat, 130)
+    print("== exact get_position/get_forward everywhere ==")
+    for i in range(n):
+        u = mlow[i].rsplit(".", 1)[-1]
+        if u in ("get_position", "getposition", "get_forward", "getforward") and is_pref(i):
+            print(f"    {info(i)}")
     for tok in ("lhnjlfoindo", "cihheokfadj", "mohajfpnaad", "chbhfoiamde"):
         hm = [i for i in range(n) if tok in mlow[i]]
         ht = [(ti, tn(ti)) for ti in range(tcnt) if tok in tn(ti).lower()]
