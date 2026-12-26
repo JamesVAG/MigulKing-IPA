@@ -151,6 +151,10 @@ jobs:
         run: |
           python3 migul/inspect19.py work/Payload out/report
 
+      - name: Twentieth pass (annotated auth request/response path)
+        run: |
+          python3 migul/inspect20.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
