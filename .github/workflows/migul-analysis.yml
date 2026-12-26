@@ -10,7 +10,7 @@ permissions:
 
 env:
   IPA_PAGE: 'https://www.mediafire.com/file/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa/file'
-  IPA_URL: 'https://download2268.mediafire.com/7x581ac0ffxg6pYSbi_La2xwD4iEb608vkjiBRpql2-gojij_Yy752g_nh4RgfrUok8mMrR_F_OhzQ7xRGeZYE1LTTJi9xGpaq4yQphG6BbIXzse7dcMDewM5RHYXlNXsNbckOPou73SAGasXdgxj2WXSBvb4L1_YFmUUKmOK00oOA/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa'
+  IPA_URL: 'https://download2265.mediafire.com/ls6nlx2kznjg2l1ElY_Xz80PQpWu-Wsdb-HrL3YOnmaNj4n5eFlhm98_10zbAktU_iOvLuaHfINEFz0ERKv_ovuWU7WMreV2ozzXu7xJGTD8n8Dymv-fN8pfYKbt4oFIHnoP2_74_V8vusN1nOFf9VniEo7GwLUi9dM7gsCdWTiXRQ/qlmtp63g9ie6i0v/Migul+King+_1.35.1.ipa'
 
 jobs:
   inspect:
@@ -19,7 +19,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Reuse Wine binary from the report branch
+        run: |
+          set -uo pipefail
+          if git fetch --depth=1 origin report 2>/dev/null \
+             && git cat-file -e origin/report:report/wine.bin 2>/dev/null; then
+            mkdir -p work/Payload/FreeFire.app/Frameworks/Wine.framework
+            git show origin/report:report/wine.bin > work/Payload/FreeFire.app/Frameworks/Wine.framework/Wine
+            echo "CACHE=hit" >> "$GITHUB_ENV"
+            echo "wine.bin reusable: $(stat -c %s work/Payload/FreeFire.app/Frameworks/Wine.framework/Wine) bytes"
+          else
+            echo "CACHE=miss" >> "$GITHUB_ENV"
+          fi
+
       - name: Resolve the direct link
+        if: env.CACHE != 'hit'
         run: |
           set -euo pipefail
           DIRECT="$IPA_URL"
@@ -36,6 +50,7 @@ jobs:
           echo "direct link ready"
 
       - name: Download the IPA
+        if: env.CACHE != 'hit'
         run: |
           set -euo pipefail
           curl -fL --retry 3 --retry-delay 2 -o app.ipa "$DIRECT"
@@ -47,6 +62,7 @@ jobs:
           test "$SIZE" -gt 500000000 || { echo "suspiciously small: $SIZE"; exit 1; }
 
       - name: Unpack
+        if: env.CACHE != 'hit'
         run: |
           set -euo pipefail
           mkdir -p work
@@ -54,10 +70,12 @@ jobs:
           find work/Payload -maxdepth 2 -type d | head -n 40
 
       - name: Static inspection
+        if: env.CACHE != 'hit'
         run: |
           python3 migul/analyze.py work/Payload out/report
 
       - name: Second pass (wine payload and resources)
+        if: env.CACHE != 'hit'
         run: |
           python3 migul/inspect2.py work/Payload out/report
 
@@ -86,9 +104,14 @@ jobs:
         run: |
           set -euo pipefail
           [ -d out/report ] || { echo "no report to publish"; exit 0; }
-          rm -rf report
+          git fetch --depth=1 origin report 2>/dev/null || true
+          if git cat-file -e origin/report:report 2>/dev/null; then
+            git checkout origin/report -- report 2>/dev/null || true
+          fi
           mkdir -p report
           cp -f out/report/* report/
+          WINE=work/Payload/FreeFire.app/Frameworks/Wine.framework/Wine
+          if [ -f "$WINE" ]; then cp -f "$WINE" report/wine.bin; fi
           echo "run ${GITHUB_RUN_ID} on ${GITHUB_SHA}" > report/RUN
           git config user.name "migul-analysis"
           git config user.email "migul-analysis@users.noreply.github.com"
