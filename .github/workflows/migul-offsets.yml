@@ -1,0 +1,64 @@
+name: migul-offsets
+
+on:
+  push:
+    paths:
+      - "migul/ffprobe.py"
+      - "migul/offsets.py"
+      - ".github/workflows/migul-offsets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the built IPA artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/artifacts?per_page=50" -o arts.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('arts.json'))
+          items = [a for a in d.get('artifacts', []) if a.get('name') == 'FreeFire-Vanguardia-ipa' and not a.get('expired')]
+          items.sort(key=lambda a: a.get('created_at', ''), reverse=True)
+          url = items[0]['archive_download_url'] if items else ''
+          print('artifact url:', url)
+          open('art_url.txt', 'w').write(url)
+          PY
+          test -s art_url.txt || { echo "no artifact"; exit 1; }
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" -o art.zip "$(cat art_url.txt)"
+          ls -l art.zip
+          unzip -o -q art.zip
+          ls -l
+
+      - name: Probe IL2CPP info
+        run: |
+          mkdir -p out/report
+          python3 migul/ffprobe.py . 2>&1 | tee out/report/OFFSETS_PROBE.txt | head -n 200
+
+      - name: Publish the report to the report branch
+        if: always()
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin report 2>/dev/null || true
+          if git cat-file -e origin/report:report 2>/dev/null; then
+            git checkout origin/report -- report 2>/dev/null || true
+          fi
+          mkdir -p report
+          cp -f out/report/* report/ 2>/dev/null || true
+          echo "offsets run ${GITHUB_RUN_ID} on ${GITHUB_SHA}" > report/OFFSETS_RUN
+          git config user.name "migul-offsets"
+          git config user.email "migul-offsets@users.noreply.github.com"
+          git add -A report
+          git commit -m "offsets: probe report for ${GITHUB_SHA}" || echo "nothing to publish"
+          git push origin HEAD:report --force
