@@ -147,6 +147,10 @@ jobs:
         run: |
           python3 migul/inspect18.py work/Payload out/report
 
+      - name: Nineteenth pass (pasteboard and key parser)
+        run: |
+          python3 migul/inspect19.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
