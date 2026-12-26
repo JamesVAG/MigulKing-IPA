@@ -143,6 +143,10 @@ jobs:
         run: |
           python3 migul/inspect17.py work/Payload out/report
 
+      - name: Eighteenth pass (pasteboard / prefix code)
+        run: |
+          python3 migul/inspect18.py work/Payload out/report
+
       - name: Publish the report to the report branch
         if: always()
         run: |
