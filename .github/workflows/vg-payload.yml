@@ -27,6 +27,7 @@ jobs:
           set -euo pipefail
           clang --target=arm64-apple-ios14.0 -dynamiclib -nostdlib -fuse-ld=lld \
             -Wl,-platform_version,ios,14.0,14.0 \
+            -Wl,-undefined,dynamic_lookup \
             -Wl,-install_name,@rpath/VanguardiaPayload.dylib \
             -o VanguardiaPayload.dylib migul/vg_payload.c
           ls -l VanguardiaPayload.dylib
